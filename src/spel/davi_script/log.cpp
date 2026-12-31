@@ -1,9 +1,14 @@
 // The error messages of the script runtime. The original has no path of this file; its name and
 // all the names in it are ours.
-#include <iostream>
-
 #include "log.h"
 #include "stream.h"
+
+// <iostream> is not included: it gives a file two objects of its own that start the library, and this one has none.
+// How the original declared cout is not known.
+namespace std
+{
+extern ostream cout;
+}
 
 // A copy of std::cout.
 // GLOBAL: SPEL 0x0059b3a8

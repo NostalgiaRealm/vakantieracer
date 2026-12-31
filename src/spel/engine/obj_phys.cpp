@@ -62,10 +62,12 @@ Vector3 TurnVector(Vector3 vector, int angle)
 }
 
 // Not written yet. The comparison of HandleCollision needs it.
+#pragma auto_inline(off) // else the compiler copies the empty stub into its callers
 // STUB: SPEL 0x0047a6c0
 void CollideWithObject(Collision* collision)
 {
 }
+#pragma auto_inline(on)
 
 // Pushes the object off the rail when it moves towards it.
 // FUNCTION: SPEL 0x0047af10

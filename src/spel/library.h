@@ -146,6 +146,9 @@
 // GLOBAL: SPEL 0x0059bdb4
 // ??_B?1???id@?$ctype@G@std@@$D@@9@51
 
+// GLOBAL: SPEL 0x0059b4e0
+// std::cout
+
 // The exceptions of <stdexcept>. The code comes from the objects of the game, like that of <string>.
 // LIBRARY: SPEL 0x0049d020
 // ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z

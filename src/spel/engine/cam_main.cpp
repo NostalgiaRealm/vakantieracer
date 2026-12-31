@@ -176,10 +176,12 @@ void Camera::UnlockTarget()
 
 // The comparison needs this stub: the functions that place a camera call two that are not written
 // yet.
+#pragma auto_inline(off) // else the compiler copies the empty stub into its callers
 // STUB: SPEL 0x0047f440
 void Camera::Update()
 {
 }
+#pragma auto_inline(on)
 
 // TEMPLATE: SPEL 0x0047fd30
 // T_ARRAY<_D3DVECTOR>::New

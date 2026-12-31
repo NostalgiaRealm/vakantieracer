@@ -24,9 +24,18 @@ MSVC = ROOT / 'tools' / 'build' / 'msvc.sh'
 
 # docs/COMPILER.md has the evidence for each option.
 CFLAGS = ['/O2', '/ML', '/W3', '/Zi', '/DWIN32', '/DNDEBUG', '/D_WINDOWS']
-# Folders of src/ whose files were not compiled with /O2: the option that takes its place. The game's own
-# files keep every copy of a string, and the libraries keep one. /O2 is /Ox /Gy with /GF, which merges them.
-OPTIMIZE = {'spel/game': ['/Ox', '/Gy']}
+# Folders of src/ and single files that were not compiled with /O2, with the options that take its place; a
+# file goes before its folder. The game's own files keep every copy of a string, and the libraries keep one: /O2
+# is /Ox /Gy with /GF, which merges them. /Ob2 also puts the parts of a start-up function together. The files of
+# those folders that do not have it yet, and why, are in docs/COMPILER.md.
+OPTIMIZE = {
+    'spel/game': ['/Ox', '/Gy'],
+    'spel/davi_script': ['/O2', '/Ob2'],
+    **{f'spel/davi_script/{name}.cpp': ['/O2'] for name in ('binary_instruction', 'calculate', 'function', 'stack')},
+    **{f'spel/engine/{name}.cpp': ['/O2', '/Ob2'] for name in (
+        'cam_main', 'ifc_main', 'obj_dmg', 'obj_mstx', 'obj_mstx_cache', 'obj_phys', 'rd_chunk', 'rd_drmap', 'rd_main',
+        'rd_plane', 'rd_rail', 'rd_triangle', 'tmg_main')},
+}
 LIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'winmm.lib', 'advapi32.lib']
 TARGETS = {
     'spel': {'exe': 'spel.exe', 'flags': [*CFLAGS, '/GX', '/GR'],
@@ -56,8 +65,9 @@ def local_includes(path, src, seen):
 
 def options(cpp, flags):
     """The compiler options of one source file."""
-    folder = cpp.parent.relative_to(ROOT / 'src').as_posix()
-    return [*OPTIMIZE.get(folder, ['/O2']), *(f for f in flags if f != '/O2')]
+    file = cpp.relative_to(ROOT / 'src')
+    option = OPTIMIZE.get(file.as_posix()) or OPTIMIZE.get(file.parent.as_posix(), ['/O2'])
+    return [*option, *(f for f in flags if f != '/O2')]
 
 
 def compile_one(cpp, src, out, flags):

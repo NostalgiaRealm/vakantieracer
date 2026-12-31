@@ -5,7 +5,7 @@
 
 // GLOBAL: SPEL 0x005697c0
 // g_damages
-T_ARRAY<Damage*> g_damages("g_damages", "c_damage*");
+T_ARRAY<Damage*> g_damages("c_damage*", "g_damages"); // the name and the type are the wrong way round
 
 // FUNCTION: SPEL 0x004800e0
 void CreateDamages(int count)
