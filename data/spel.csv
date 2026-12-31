@@ -2868,8 +2868,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0047fd30|140|game||||cam_main.cpp-obj_mstx.cpp|1|||
 0047fdc0|351|game||||cam_main.cpp-obj_mstx.cpp|2|||
 0047ff20|123|game||||cam_main.cpp-obj_mstx.cpp|1|||
-0047ffa0|128|game||||cam_main.cpp-obj_mstx.cpp|3|||
-00480020|82|game||||cam_main.cpp-obj_mstx.cpp|0|||
+0047ffa0|210|game||||cam_main.cpp-obj_mstx.cpp|1|||
 00480080|96|game||||cam_main.cpp-obj_mstx.cpp|1|00406920||
 004800e0|476|game||||cam_main.cpp-obj_mstx.cpp|2|||
 004802c0|134|game||||cam_main.cpp-obj_mstx.cpp|1|||

@@ -203,16 +203,21 @@ class Analyzer:
             return True
         return False
 
-    def inside_insn(self, a, code):
-        """True if a is in the middle of an instruction of code (instruction addresses)."""
-        return a not in code and any(x in code and x + self.insn(x).size > a for x in range(a - 14, a))
+    def inside_code(self, a, code):
+        """True if a is in the middle of an instruction of code (instruction addresses), or if the
+        instruction before it goes on there."""
+        for x in range(a - 15, a):
+            if x in code:
+                ins = self.insn(x)
+                end = x + ins.size
+                if end > a and a not in code or end == a and ins.mnemonic not in ('jmp', 'ret', 'call', 'int3', 'nop'):
+                    return True
+        return False
 
     def run(self, vtable_entries):
         starts, pointed = self.seeds(vtable_entries)
         funcs, code = {}, set()
         todo = deque(sorted(starts))
-        # Addresses that are not a multiple of 16 come last: the compiler starts its functions on one.
-        rounds = [{t for t in pointed if t % 16 == 0}, {t for t in pointed if t % 16}]
         while todo:
             a = todo.popleft()
             if a in funcs:
@@ -223,14 +228,14 @@ class Analyzer:
             for c in calls:
                 if c not in starts:
                     starts.add(c); todo.append(c)
-            while not todo and rounds:
-                # Data can look like a pointer: the key name "ESC" reads as 0x00435345. Such an
-                # address in the middle of an instruction found so far is not a function. Neither is
-                # one between two instructions of a function, like 0x00424154, which is "TAB".
-                more = {t for t in rounds.pop(0) if t not in starts and not self.inside_insn(t, code)
-                        and (t % 16 == 0 or t not in code)}
-                starts |= more
-                todo.extend(sorted(more))
+            while not todo and pointed:
+                # Data can look like a pointer: the key name "ESC" reads as 0x00435345, and "TAB" as
+                # 0x00424154. Such an address in the code found so far is not a function. One at a time and
+                # from the lowest up, because the code around it can also be known from a pointer only.
+                t = min(pointed)
+                pointed.remove(t)
+                if t not in starts and not self.inside_code(t, code):
+                    starts.add(t); todo.append(t)
         self.split_far_jumps(funcs, starts)
         # Retrace now that all starts are known, so functions stop at their neighbours.
         for a in sorted(funcs):
