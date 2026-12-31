@@ -211,6 +211,8 @@ class Analyzer:
         starts, pointed = self.seeds(vtable_entries)
         funcs, code = {}, set()
         todo = deque(sorted(starts))
+        # Addresses that are not a multiple of 16 come last: the compiler starts its functions on one.
+        rounds = [{t for t in pointed if t % 16 == 0}, {t for t in pointed if t % 16}]
         while todo:
             a = todo.popleft()
             if a in funcs:
@@ -221,11 +223,12 @@ class Analyzer:
             for c in calls:
                 if c not in starts:
                     starts.add(c); todo.append(c)
-            if not todo and pointed:
+            while not todo and rounds:
                 # Data can look like a pointer: the key name "ESC" reads as 0x00435345. Such an
-                # address in the middle of an instruction found so far is not a function.
-                more = {t for t in pointed if t not in starts and not self.inside_insn(t, code)}
-                pointed = set()
+                # address in the middle of an instruction found so far is not a function. Neither is
+                # one between two instructions of a function, like 0x00424154, which is "TAB".
+                more = {t for t in rounds.pop(0) if t not in starts and not self.inside_insn(t, code)
+                        and (t % 16 == 0 or t not in code)}
                 starts |= more
                 todo.extend(sorted(more))
         self.split_far_jumps(funcs, starts)

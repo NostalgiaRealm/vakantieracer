@@ -755,8 +755,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004237b0|729|game|car_whl.CPP||||5|||
 00423a90|896|game|car_whl.CPP||||4|||
 00423e10|780|game|car_whl.CPP||||5||traffic_turn_wheels|turns a traffic car's wheels (only visible)
-00424120|52|game|car_whl.CPP||||0|||
-00424154|734|game|car_whl.CPP||||5|||
+00424120|786|game|car_whl.CPP||||5|||
 00424440|540|game|car_whl.CPP||||3|||
 00424660|780|game|car_whl.CPP||||6|||
 00424970|611|game|car_whl.CPP||||4|||
@@ -3249,8 +3248,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00494210|213|game|Rcpcx.cpp||||5|||
 004942f0|356|game|Rcpcx.cpp||||2|||
 00494460|120|game|Rcpcx.cpp||||2|||
-004944e0|890|game|Rcpcx.cpp||||13|||
-0049485a|139|game|Rcpcx.cpp||||5|||
+004944e0|1029|game|Rcpcx.cpp||||11|||
 004948f0|1016|game|Rcpcx.cpp||||10|||
 00494cf0|1042|game|Rcpcx.cpp||||12|||
 00495110|27|game|Rcpcx.cpp||||0|||
