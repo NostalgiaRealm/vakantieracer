@@ -17,18 +17,18 @@ Vehicles g_vehicles;
 // FUNCTION: SPEL 0x00415060
 void Vehicles::Print()
 {
-    Log("Number of vehicles: %d\n", GetCount());
-    int count = GetCount();
+    Log("Number of vehicles: %d\n", m_vehicles.GetCount());
+    int count = m_vehicles.GetCount();
     for (int i = 0; i < count; i++)
     {
         Log("Vehicle %d\n", i);
-        Log("RefName %s\n", (*m_items)[i].m_name.c_str());
-        Log("AnimName %s\n", (*m_items)[i].m_model.c_str());
-        Log("DriverName%s\n", (*m_items)[i].m_driver.c_str());
-        Log("SoundType %s\n", (*m_items)[i].m_sound.c_str());
-        Log("Mass %.2f\n", (*m_items)[i].m_mass);
-        Log("CarType %d\n", (*m_items)[i].m_type);
-        Log("Price%d\n", (*m_items)[i].m_price);
+        Log("RefName %s\n", m_vehicles[i].m_name.c_str());
+        Log("AnimName %s\n", m_vehicles[i].m_model.c_str());
+        Log("DriverName%s\n", m_vehicles[i].m_driver.c_str());
+        Log("SoundType %s\n", m_vehicles[i].m_sound.c_str());
+        Log("Mass %.2f\n", m_vehicles[i].m_mass);
+        Log("CarType %d\n", m_vehicles[i].m_type);
+        Log("Price%d\n", m_vehicles[i].m_price);
     }
 }
 
@@ -67,7 +67,7 @@ void Vehicles::Read(const std::string& file, const std::string& section)
         vehicle.m_mass = mass;
         vehicle.m_type = get_ini_argument_value(5);
         vehicle.m_price = get_ini_argument_value(6);
-        g_vehicles.m_items->push_back(vehicle);
+        g_vehicles.m_vehicles.Add(vehicle);
     }
 }
 
@@ -82,9 +82,9 @@ void Vehicles::ReadLeague(const std::string& file, int league)
 // FUNCTION: SPEL 0x00415850
 int Vehicles::Find(const std::string& name)
 {
-    int count = GetCount();
+    int count = m_vehicles.GetCount();
     for (int i = 0; i < count; i++)
-        if (strcmpi((*m_items)[i].m_name.c_str(), name.c_str()) == 0)
+        if (strcmpi(m_vehicles[i].m_name.c_str(), name.c_str()) == 0)
             return i;
     return -1;
 }
@@ -95,11 +95,26 @@ Vehicle& Vehicles::Get(const std::string& name)
     int index = Find(name);
     if (index == -1)
         FatalError("%s (%d) Cannot find vehicle named %s in vehicle data list!", SOURCE, 193, name.c_str());
-    return (*m_items)[index];
+    return m_vehicles[index];
 }
+
+// SYNTHETIC: SPEL 0x00415940
+// Vehicles::~Vehicles
+
+// SYNTHETIC: SPEL 0x00415a10
+// Vehicles::Vehicles
 
 // SYNTHETIC: SPEL 0x00415a50
 // Vehicle::~Vehicle
+
+// TEMPLATE: SPEL 0x00415bc0
+// ?GetCount@?$VectorList@UVehicle@@@@UAEHXZ
+
+// TEMPLATE: SPEL 0x00415bf0
+// ?GetLast@?$VectorList@UVehicle@@@@UAEAAUVehicle@@XZ
+
+// TEMPLATE: SPEL 0x00415c10
+// ?Clear@?$VectorList@UVehicle@@@@UAEXXZ
 
 // Template code of <vector> for the cars.
 // TEMPLATE: SPEL 0x00415cd0
@@ -110,3 +125,6 @@ Vehicle& Vehicles::Get(const std::string& name)
 
 // SYNTHETIC: SPEL 0x00416170
 // Vehicle::operator=
+
+// VTABLE: SPEL 0x004e040c
+// class VectorList<Vehicle>

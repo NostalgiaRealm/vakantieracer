@@ -228,6 +228,7 @@ class Analyzer:
                 pointed = set()
                 starts |= more
                 todo.extend(sorted(more))
+        self.split_far_jumps(funcs, starts)
         # Retrace now that all starts are known, so functions stop at their neighbours.
         for a in sorted(funcs):
             _, _, funcs[a] = self.trace(a, starts)
@@ -240,6 +241,8 @@ class Analyzer:
         changed = True
         while changed:
             changed = False
+            # Also for the functions that the last round found.
+            tabled |= self.add_switch_tables(funcs, starts)
             order = sorted(funcs)
             for i, a in enumerate(order):
                 e = funcs[a]
@@ -257,6 +260,27 @@ class Analyzer:
         self.clamp(funcs)
         self.trim_padding(funcs)
         return funcs
+
+    def split_far_jumps(self, funcs, starts):
+        """Give a function its own entry when only jumps from behind other functions reach it.
+
+        The start-up code `mov ecx, <object>; jmp <constructor>` is the only use of some
+        constructors in the library. trace() takes such a jump for a branch, and then the function
+        seems to run on to its neighbour. A plain jump past the start of another function leaves
+        the function, when it stands at the end of code that does not touch the stack."""
+        order = sorted(funcs)
+        for i, a in enumerate(order[:-1]):
+            x = a
+            while (ins := self.insn(x)) is not None and x < order[i + 1]:
+                if ins.mnemonic == 'jmp' and ins.operands[0].type == x86.X86_OP_IMM:
+                    t = ins.operands[0].imm
+                    if self.in_text(t) and t > order[i + 1] and t not in starts:
+                        starts.add(t)
+                        funcs[t] = self.trace(t, starts)[2]
+                    break
+                if ins.mnemonic != 'mov' or 'esp' in ins.op_str:
+                    break
+                x += ins.size
 
     def split_tail_jumps(self, funcs, starts):
         """Give a function its own entry when only the stub right before it jumps to it.

@@ -5,7 +5,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00401020|12|game||||-ai_carc.cpp|0|||
 00401030|10|game||||-ai_carc.cpp|0|00401010||
 00401040|10|game||||-ai_carc.cpp|2|00401000||
-00401050|28|game||||-ai_carc.cpp|0|||
+00401050|10|game||||-ai_carc.cpp|0|00401010||
+00401060|12|game||||-ai_carc.cpp|0|00401020||
 00401070|10|game||||-ai_carc.cpp|0|00401010||
 00401080|50|game||||-ai_carc.cpp|0||ai_reset_car_part|resets the car part of an AI record
 004010c0|132|game||||-ai_carc.cpp|1|||
@@ -27,7 +28,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00401dc0|12|game||||ai_carc.cpp-ai_cfun.cpp|0|00401020||
 00401dd0|10|game||||ai_carc.cpp-ai_cfun.cpp|0|00401010||
 00401de0|10|game||||ai_carc.cpp-ai_cfun.cpp|2|00401000||
-00401df0|28|game||||ai_carc.cpp-ai_cfun.cpp|0|00401050||
+00401df0|10|game||||ai_carc.cpp-ai_cfun.cpp|0|00401010||
+00401e00|12|game||||ai_carc.cpp-ai_cfun.cpp|0|00401020||
 00401e10|10|game||||ai_carc.cpp-ai_cfun.cpp|0|00401010||
 00401e20|558|game||||ai_carc.cpp-ai_cfun.cpp|1||ai_bearing|the direction of a point seen from an object, 0..4095
 00402050|286|game||||ai_carc.cpp-ai_cfun.cpp|1|||
@@ -66,7 +68,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00403230|12|game||||ai_cfun.cpp-ai_cops.cpp|0|00401020||
 00403240|10|game||||ai_cfun.cpp-ai_cops.cpp|0|00401010||
 00403250|10|game||||ai_cfun.cpp-ai_cops.cpp|2|00401000||
-00403260|28|game||||ai_cfun.cpp-ai_cops.cpp|0|00401050||
+00403260|10|game||||ai_cfun.cpp-ai_cops.cpp|0|00401010||
+00403270|12|game||||ai_cfun.cpp-ai_cops.cpp|0|00401020||
 00403280|10|game||||ai_cfun.cpp-ai_cops.cpp|0|00401010||
 00403290|5|game||||ai_cfun.cpp-ai_cops.cpp|1|||
 004032a0|28|game||||ai_cfun.cpp-ai_cops.cpp|1|||
@@ -124,7 +127,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00405f20|12|game||||ai_cops.cpp-ai_fsm.cpp|0|00401020||
 00405f30|10|game||||ai_cops.cpp-ai_fsm.cpp|0|00401010||
 00405f40|10|game||||ai_cops.cpp-ai_fsm.cpp|2|00401000||
-00405f50|28|game||||ai_cops.cpp-ai_fsm.cpp|0|00401050||
+00405f50|10|game||||ai_cops.cpp-ai_fsm.cpp|0|00401010||
+00405f60|12|game||||ai_cops.cpp-ai_fsm.cpp|0|00401020||
 00405f70|10|game||||ai_cops.cpp-ai_fsm.cpp|0|00401010||
 00405f80|5|game||||ai_cops.cpp-ai_fsm.cpp|1|00403290||
 00405f90|28|game||||ai_cops.cpp-ai_fsm.cpp|1|||
@@ -149,7 +153,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004067d0|12|game||||ai_fsm.cpp-ai_main.CPP|0|00401020||
 004067e0|10|game||||ai_fsm.cpp-ai_main.CPP|0|00401010||
 004067f0|10|game||||ai_fsm.cpp-ai_main.CPP|2|00401000||
-00406800|28|game||||ai_fsm.cpp-ai_main.CPP|0|00401050||
+00406800|10|game||||ai_fsm.cpp-ai_main.CPP|0|00401010||
+00406810|12|game||||ai_fsm.cpp-ai_main.CPP|0|00401020||
 00406820|10|game||||ai_fsm.cpp-ai_main.CPP|0|00401010||
 00406830|10|game||||ai_fsm.cpp-ai_main.CPP|2|00401000||
 00406840|200|game||||ai_fsm.cpp-ai_main.CPP|1|||
@@ -175,7 +180,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00408e30|75|game||||ai_main.CPP-ai_new.cpp|0||moved_forward|whether a move went forward along the road
 00408e80|1147|game||||ai_main.CPP-ai_new.cpp|10|||
 00409300|560|game||||ai_main.CPP-ai_new.cpp|1|||
-00409530|341|game||||ai_main.CPP-ai_new.cpp|1|||
+00409530|376|game||||ai_main.CPP-ai_new.cpp|1|||
+004096b0|194|game||||ai_main.CPP-ai_new.cpp|2|||
 00409780|916|game||||ai_main.CPP-ai_new.cpp|1||ai_speed_trigger|finds the last speed limit the car passed
 00409b20|245|game||||ai_main.CPP-ai_new.cpp|1|||
 00409c20|100|game||||ai_main.CPP-ai_new.cpp|1|||
@@ -189,7 +195,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00409f20|12|game||||ai_main.CPP-ai_new.cpp|0|00401020||
 00409f30|10|game||||ai_main.CPP-ai_new.cpp|0|00401010||
 00409f40|10|game||||ai_main.CPP-ai_new.cpp|2|00401000||
-00409f50|28|game||||ai_main.CPP-ai_new.cpp|0|00401050||
+00409f50|10|game||||ai_main.CPP-ai_new.cpp|0|00401010||
+00409f60|12|game||||ai_main.CPP-ai_new.cpp|0|00401020||
 00409f70|10|game||||ai_main.CPP-ai_new.cpp|0|00401010||
 00409f80|340|game||||ai_main.CPP-ai_new.cpp|2||is_behind|whether a point is behind the object along its road
 0040a0e0|456|game||||ai_main.CPP-ai_new.cpp|1||racer_trigger|handles one trigger for a racer
@@ -213,7 +220,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0040b0d0|12|game||||ai_new.cpp-ai_nwtrf.cpp|0|00401020||
 0040b0e0|10|game||||ai_new.cpp-ai_nwtrf.cpp|0|00401010||
 0040b0f0|10|game||||ai_new.cpp-ai_nwtrf.cpp|2|00401000||
-0040b100|28|game||||ai_new.cpp-ai_nwtrf.cpp|0|00401050||
+0040b100|10|game||||ai_new.cpp-ai_nwtrf.cpp|0|00401010||
+0040b110|12|game||||ai_new.cpp-ai_nwtrf.cpp|0|00401020||
 0040b120|10|game||||ai_new.cpp-ai_nwtrf.cpp|0|00401010||
 0040b130|5|game||||ai_new.cpp-ai_nwtrf.cpp|1|00403290||
 0040b140|28|game||||ai_new.cpp-ai_nwtrf.cpp|1|||
@@ -273,7 +281,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0040de20|12|game||||ai_nwtrf.cpp-ai_path.cpp|0|00401020||
 0040de30|10|game||||ai_nwtrf.cpp-ai_path.cpp|0|00401010||
 0040de40|10|game||||ai_nwtrf.cpp-ai_path.cpp|2|00401000||
-0040de50|28|game||||ai_nwtrf.cpp-ai_path.cpp|0|00401050||
+0040de50|10|game||||ai_nwtrf.cpp-ai_path.cpp|0|00401010||
+0040de60|12|game||||ai_nwtrf.cpp-ai_path.cpp|0|00401020||
 0040de70|10|game||||ai_nwtrf.cpp-ai_path.cpp|0|00401010||
 0040de80|5|game||||ai_nwtrf.cpp-ai_path.cpp|1|00403290||
 0040de90|28|game||||ai_nwtrf.cpp-ai_path.cpp|1|||
@@ -310,7 +319,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0040f910|12|game||||ai_path.cpp-ai_racer.cpp|0|00401020||
 0040f920|10|game||||ai_path.cpp-ai_racer.cpp|0|00401010||
 0040f930|10|game||||ai_path.cpp-ai_racer.cpp|2|00401000||
-0040f940|28|game||||ai_path.cpp-ai_racer.cpp|0|00401050||
+0040f940|10|game||||ai_path.cpp-ai_racer.cpp|0|00401010||
+0040f950|12|game||||ai_path.cpp-ai_racer.cpp|0|00401020||
 0040f960|10|game||||ai_path.cpp-ai_racer.cpp|0|00401010||
 0040f970|5|game||||ai_path.cpp-ai_racer.cpp|1|00403290||
 0040f980|1|game||||ai_path.cpp-ai_racer.cpp|0|0040b1e0||
@@ -339,11 +349,15 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00410ae0|12|game||||ai_racer.cpp-ai_radio.cpp|0|00401020||
 00410af0|10|game||||ai_racer.cpp-ai_radio.cpp|0|00401010||
 00410b00|10|game||||ai_racer.cpp-ai_radio.cpp|2|00401000||
-00410b10|28|game||||ai_racer.cpp-ai_radio.cpp|0|00401050||
+00410b10|10|game||||ai_racer.cpp-ai_radio.cpp|0|00401010||
+00410b20|12|game||||ai_racer.cpp-ai_radio.cpp|0|00401020||
 00410b30|10|game||||ai_racer.cpp-ai_radio.cpp|0|00401010||
 00410b40|10|game||||ai_racer.cpp-ai_radio.cpp|2|00401000||
-00410b50|28|game||||ai_racer.cpp-ai_radio.cpp|1|00401050||
-00410b70|508|game||||ai_racer.cpp-ai_radio.cpp|2|||
+00410b50|10|game||||ai_racer.cpp-ai_radio.cpp|1|00401010||
+00410b60|12|game||||ai_racer.cpp-ai_radio.cpp|0|00401020||
+00410b70|10|game||||ai_racer.cpp-ai_radio.cpp|1|00401010||
+00410b80|247|game||||ai_racer.cpp-ai_radio.cpp|1|||
+00410c80|236|game||||ai_racer.cpp-ai_radio.cpp|1|||
 00410d70|7|game||||ai_racer.cpp-ai_radio.cpp|0|||
 00410d80|28|game||||ai_racer.cpp-ai_radio.cpp|1||cop_radio_set_location|sets the place that the police radio names
 00410da0|1008|game|ai_radio.cpp||||15|||
@@ -377,7 +391,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00412cf0|12|game||||ai_radio.cpp-ai_wmap.cpp|0|00401020||
 00412d00|10|game||||ai_radio.cpp-ai_wmap.cpp|0|00401010||
 00412d10|10|game||||ai_radio.cpp-ai_wmap.cpp|2|00401000||
-00412d20|28|game||||ai_radio.cpp-ai_wmap.cpp|0|00401050||
+00412d20|10|game||||ai_radio.cpp-ai_wmap.cpp|0|00401010||
+00412d30|12|game||||ai_radio.cpp-ai_wmap.cpp|0|00401020||
 00412d40|10|game||||ai_radio.cpp-ai_wmap.cpp|0|00401010||
 00412d50|268|game||||ai_radio.cpp-ai_wmap.cpp|2||traffic_recycle|moves traffic cars that are out of sight
 00412e60|710|game||||ai_radio.cpp-ai_wmap.cpp|9||traffic_move_to|puts a traffic car somewhere else
@@ -395,7 +410,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00413570|12|game||||ai_radio.cpp-ai_wmap.cpp|0|00401020||
 00413580|10|game||||ai_radio.cpp-ai_wmap.cpp|0|00401010||
 00413590|10|game||||ai_radio.cpp-ai_wmap.cpp|2|00401000||
-004135a0|28|game||||ai_radio.cpp-ai_wmap.cpp|0|00401050||
+004135a0|10|game||||ai_radio.cpp-ai_wmap.cpp|0|00401010||
+004135b0|12|game||||ai_radio.cpp-ai_wmap.cpp|0|00401020||
 004135c0|10|game||||ai_radio.cpp-ai_wmap.cpp|0|00401010||
 004135d0|36|game||||ai_radio.cpp-ai_wmap.cpp|0|||
 00413600|33|game||||ai_radio.cpp-ai_wmap.cpp|0|||
@@ -431,7 +447,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00414c50|12|game||||ai_wmap.cpp-Car_cops.cpp|0|00401020||
 00414c60|10|game||||ai_wmap.cpp-Car_cops.cpp|0|00401010||
 00414c70|10|game||||ai_wmap.cpp-Car_cops.cpp|2|00401000||
-00414c80|28|game||||ai_wmap.cpp-Car_cops.cpp|0|00401050||
+00414c80|10|game||||ai_wmap.cpp-Car_cops.cpp|0|00401010||
+00414c90|12|game||||ai_wmap.cpp-Car_cops.cpp|0|00401020||
 00414ca0|10|game||||ai_wmap.cpp-Car_cops.cpp|0|00401010||
 00414cb0|28|game||||ai_wmap.cpp-Car_cops.cpp|0|||
 00414cd0|57|game|Car_cops.cpp||||1|||
@@ -444,8 +461,10 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00414ff0|25|game|Car_cops.cpp||||1|00401d70||
 00415010|12|game||||Car_cops.cpp-car_data.cpp|0|00401020||
 00415020|10|game||||Car_cops.cpp-car_data.cpp|2|00401000||
-00415030|28|game||||Car_cops.cpp-car_data.cpp|1|00401050||
-00415050|298|game||||Car_cops.cpp-car_data.cpp|2|||
+00415030|10|game||||Car_cops.cpp-car_data.cpp|1|00401010||
+00415040|12|game||||Car_cops.cpp-car_data.cpp|0|00401020||
+00415050|10|game||||Car_cops.cpp-car_data.cpp|1|00401010||
+00415060|282|game||||Car_cops.cpp-car_data.cpp|1|||
 00415180|1410|game|car_data.cpp||||16|||
 00415710|307|game|car_data.cpp||||3|||
 00415850|99|game|car_data.cpp||||0|||
@@ -467,7 +486,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00416400|12|game||||car_data.cpp-Car_main.cpp|0|00401020||
 00416410|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
 00416420|10|game||||car_data.cpp-Car_main.cpp|2|00401000||
-00416430|28|game||||car_data.cpp-Car_main.cpp|0|00401050||
+00416430|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
+00416440|12|game||||car_data.cpp-Car_main.cpp|0|00401020||
 00416450|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
 00416460|622|game||||car_data.cpp-Car_main.cpp|13||traffic_spawn|creates one traffic car
 004166d0|288|game||||car_data.cpp-Car_main.cpp|5||traffic_init|creates the traffic at the start of a race
@@ -477,8 +497,10 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00416840|12|game||||car_data.cpp-Car_main.cpp|0|00401020||
 00416850|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
 00416860|10|game||||car_data.cpp-Car_main.cpp|2|00401000||
-00416870|28|game||||car_data.cpp-Car_main.cpp|0|00401050||
-00416890|269|game||||car_data.cpp-Car_main.cpp|1|||
+00416870|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
+00416880|12|game||||car_data.cpp-Car_main.cpp|0|00401020||
+00416890|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
+004168a0|253|game||||car_data.cpp-Car_main.cpp|1|||
 004169a0|96|game||||car_data.cpp-Car_main.cpp|0||ai_gear_acceleration|the acceleration in the current gear
 00416a00|259|game||||car_data.cpp-Car_main.cpp|1||ai_body_roll|leans an AI car in a corner (only visible)
 00416b10|259|game||||car_data.cpp-Car_main.cpp|1||ai_body_pitch|tips an AI car when it brakes (only visible)
@@ -516,7 +538,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00419620|12|game||||car_data.cpp-Car_main.cpp|0|00401020||
 00419630|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
 00419640|10|game||||car_data.cpp-Car_main.cpp|2|00401000||
-00419650|28|game||||car_data.cpp-Car_main.cpp|0|00401050||
+00419650|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
+00419660|12|game||||car_data.cpp-Car_main.cpp|0|00401020||
 00419670|10|game||||car_data.cpp-Car_main.cpp|0|00401010||
 00419680|74|game||||car_data.cpp-Car_main.cpp|1|||
 004196d0|58|game||||car_data.cpp-Car_main.cpp|1|||
@@ -539,7 +562,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00419d80|12|game||||Car_main.cpp-Car_Parts.cpp|0|00401020||
 00419d90|10|game||||Car_main.cpp-Car_Parts.cpp|0|00401010||
 00419da0|10|game||||Car_main.cpp-Car_Parts.cpp|2|00401000||
-00419db0|28|game||||Car_main.cpp-Car_Parts.cpp|0|00401050||
+00419db0|10|game||||Car_main.cpp-Car_Parts.cpp|0|00401010||
+00419dc0|12|game||||Car_main.cpp-Car_Parts.cpp|0|00401020||
 00419dd0|10|game||||Car_main.cpp-Car_Parts.cpp|0|00401010||
 00419de0|267|game||||Car_main.cpp-Car_Parts.cpp|1|||
 00419ef0|274|game||||Car_main.cpp-Car_Parts.cpp|2|||
@@ -576,8 +600,11 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0041b020|12|game||||Car_Parts.cpp-car_phys.cpp|0|00401020||
 0041b030|10|game||||Car_Parts.cpp-car_phys.cpp|0|00401010||
 0041b040|10|game||||Car_Parts.cpp-car_phys.cpp|2|00401000||
-0041b050|28|game||||Car_Parts.cpp-car_phys.cpp|0|00401050||
-0041b070|2433|game||||Car_Parts.cpp-car_phys.cpp|8|||
+0041b050|10|game||||Car_Parts.cpp-car_phys.cpp|0|00401010||
+0041b060|12|game||||Car_Parts.cpp-car_phys.cpp|0|00401020||
+0041b070|10|game||||Car_Parts.cpp-car_phys.cpp|0|00401010||
+0041b080|2404|game||||Car_Parts.cpp-car_phys.cpp|8|||
+0041b9f0|1|game||||Car_Parts.cpp-car_phys.cpp|0|0040b1e0||
 0041ba00|3917|game||||Car_Parts.cpp-car_phys.cpp|9||car_suspension|the four wheels on springs, and the pitch and roll that follow
 0041c950|1|game||||Car_Parts.cpp-car_phys.cpp|0|0040b1e0||
 0041c960|77|game|car_phys.cpp||||2||car_wheels_on_ground|how many wheels touch the ground
@@ -589,8 +616,10 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0041cf20|12|game||||car_phys.cpp-car_snd.cpp|0|00401020||
 0041cf30|10|game||||car_phys.cpp-car_snd.cpp|0|00401010||
 0041cf40|10|game||||car_phys.cpp-car_snd.cpp|2|00401000||
-0041cf50|28|game||||car_phys.cpp-car_snd.cpp|0|00401050||
-0041cf70|68|game||||car_phys.cpp-car_snd.cpp|1|||
+0041cf50|10|game||||car_phys.cpp-car_snd.cpp|0|00401010||
+0041cf60|12|game||||car_phys.cpp-car_snd.cpp|0|00401020||
+0041cf70|10|game||||car_phys.cpp-car_snd.cpp|0|00401010||
+0041cf80|52|game||||car_phys.cpp-car_snd.cpp|1|||
 0041cfc0|872|game||||car_phys.cpp-car_snd.cpp|15|||
 0041d330|115|game||||car_phys.cpp-car_snd.cpp|0||grid_places|gives the opponents their starting places
 0041d3b0|378|game||||car_phys.cpp-car_snd.cpp|2|||
@@ -635,7 +664,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0041eaf0|12|game||||car_snd.cpp-car_trailer.cpp|0|00401020||
 0041eb00|10|game||||car_snd.cpp-car_trailer.cpp|0|00401010||
 0041eb10|10|game||||car_snd.cpp-car_trailer.cpp|2|00401000||
-0041eb20|28|game||||car_snd.cpp-car_trailer.cpp|0|00401050||
+0041eb20|10|game||||car_snd.cpp-car_trailer.cpp|0|00401010||
+0041eb30|12|game||||car_snd.cpp-car_trailer.cpp|0|00401020||
 0041eb40|10|game||||car_snd.cpp-car_trailer.cpp|0|00401010||
 0041eb50|10|game||||car_snd.cpp-car_trailer.cpp|2|00401000||
 0041eb60|25|game||||car_snd.cpp-car_trailer.cpp|0|||
@@ -668,8 +698,10 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00420cc0|12|game||||car_trailer.cpp-car_twk.cpp|0|00401020||
 00420cd0|10|game||||car_trailer.cpp-car_twk.cpp|0|00401010||
 00420ce0|10|game||||car_trailer.cpp-car_twk.cpp|2|00401000||
-00420cf0|28|game||||car_trailer.cpp-car_twk.cpp|0|00401050||
-00420d10|53|game||||car_trailer.cpp-car_twk.cpp|1|||
+00420cf0|10|game||||car_trailer.cpp-car_twk.cpp|0|00401010||
+00420d00|12|game||||car_trailer.cpp-car_twk.cpp|0|00401020||
+00420d10|10|game||||car_trailer.cpp-car_twk.cpp|0|00401010||
+00420d20|37|game||||car_trailer.cpp-car_twk.cpp|1|||
 00420d50|33|game||||car_trailer.cpp-car_twk.cpp|1|||
 00420d80|34|game||||car_trailer.cpp-car_twk.cpp|1|||
 00420db0|209|game||||car_trailer.cpp-car_twk.cpp|4|||
@@ -709,7 +741,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00422d90|12|game||||car_twk.cpp-car_whl.CPP|0|00401020||
 00422da0|10|game||||car_twk.cpp-car_whl.CPP|0|00401010||
 00422db0|10|game||||car_twk.cpp-car_whl.CPP|2|00401000||
-00422dc0|28|game||||car_twk.cpp-car_whl.CPP|0|00401050||
+00422dc0|10|game||||car_twk.cpp-car_whl.CPP|0|00401010||
+00422dd0|12|game||||car_twk.cpp-car_whl.CPP|0|00401020||
 00422de0|10|game||||car_twk.cpp-car_whl.CPP|0|00401010||
 00422df0|37|game||||car_twk.cpp-car_whl.CPP|3||trailer_init_wheels|sets up a trailer's wheels and lights
 00422e20|33|game||||car_twk.cpp-car_whl.CPP|3||trailer_turn_wheels|turns a trailer's wheels (only visible)
@@ -738,7 +771,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004258e0|12|game||||car_whl.CPP-cm_main.cpp|0|00401020||
 004258f0|10|game||||car_whl.CPP-cm_main.cpp|0|00401010||
 00425900|10|game||||car_whl.CPP-cm_main.cpp|2|00401000||
-00425910|28|game||||car_whl.CPP-cm_main.cpp|0|00401050||
+00425910|10|game||||car_whl.CPP-cm_main.cpp|0|00401010||
+00425920|12|game||||car_whl.CPP-cm_main.cpp|0|00401020||
 00425930|10|game||||car_whl.CPP-cm_main.cpp|0|00401010||
 00425940|17|game||||car_whl.CPP-cm_main.cpp|1|||
 00425960|17|game||||car_whl.CPP-cm_main.cpp|1|00425940||
@@ -770,7 +804,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00427640|12|game||||cm_main.cpp-ev_cops.cpp|0|00401020||
 00427650|10|game||||cm_main.cpp-ev_cops.cpp|0|00401010||
 00427660|10|game||||cm_main.cpp-ev_cops.cpp|2|00401000||
-00427670|28|game||||cm_main.cpp-ev_cops.cpp|0|00401050||
+00427670|10|game||||cm_main.cpp-ev_cops.cpp|0|00401010||
+00427680|12|game||||cm_main.cpp-ev_cops.cpp|0|00401020||
 00427690|10|game||||cm_main.cpp-ev_cops.cpp|0|00401010||
 004276a0|5|game||||cm_main.cpp-ev_cops.cpp|1|00403290||
 004276b0|1|game||||cm_main.cpp-ev_cops.cpp|0|0040b1e0||
@@ -788,7 +823,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00428330|12|game||||cm_main.cpp-ev_cops.cpp|0|00401020||
 00428340|10|game||||cm_main.cpp-ev_cops.cpp|0|00401010||
 00428350|10|game||||cm_main.cpp-ev_cops.cpp|2|00401000||
-00428360|28|game||||cm_main.cpp-ev_cops.cpp|0|00401050||
+00428360|10|game||||cm_main.cpp-ev_cops.cpp|0|00401010||
+00428370|12|game||||cm_main.cpp-ev_cops.cpp|0|00401020||
 00428380|10|game||||cm_main.cpp-ev_cops.cpp|0|00401010||
 00428390|33|game||||cm_main.cpp-ev_cops.cpp|0|||
 004283c0|18|game||||cm_main.cpp-ev_cops.cpp|1|||
@@ -861,7 +897,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00429fd0|325|game||||ev_main.cpp-ev_tank.cpp|2|||
 0042a120|530|game||||ev_main.cpp-ev_tank.cpp|9|||
 0042a340|54|game||||ev_main.cpp-ev_tank.cpp|3|||
-0042a380|297|game|ev_tank.cpp||||6|||
+0042a380|316|game|ev_tank.cpp||||6|||
+0042a4c0|78|game|ev_tank.cpp||||4|||
 0042a510|25|game||||ev_tank.cpp-gfx_asci.cpp|1|00401d70||
 0042a530|12|game||||ev_tank.cpp-gfx_asci.cpp|0|00401020||
 0042a540|39|game|gfx_asci.cpp||||1|||
@@ -882,7 +919,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0042ae70|12|game||||gfx_asci.cpp-Gfx_dasb.cpp|0|00401020||
 0042ae80|10|game||||gfx_asci.cpp-Gfx_dasb.cpp|0|00401010||
 0042ae90|10|game||||gfx_asci.cpp-Gfx_dasb.cpp|2|00401000||
-0042aea0|28|game||||gfx_asci.cpp-Gfx_dasb.cpp|0|00401050||
+0042aea0|10|game||||gfx_asci.cpp-Gfx_dasb.cpp|0|00401010||
+0042aeb0|12|game||||gfx_asci.cpp-Gfx_dasb.cpp|0|00401020||
 0042aec0|10|game||||gfx_asci.cpp-Gfx_dasb.cpp|0|00401010||
 0042aed0|1|game||||gfx_asci.cpp-Gfx_dasb.cpp|0|0040b1e0||
 0042aee0|900|game||||gfx_asci.cpp-Gfx_dasb.cpp|7|||
@@ -947,10 +985,12 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0042e570|12|game||||gfx_pbar.cpp-gfx_radr.cpp|0|00401020||
 0042e580|10|game||||gfx_pbar.cpp-gfx_radr.cpp|0|00401010||
 0042e590|10|game||||gfx_pbar.cpp-gfx_radr.cpp|2|00401000||
-0042e5a0|28|game||||gfx_pbar.cpp-gfx_radr.cpp|0|00401050||
+0042e5a0|10|game||||gfx_pbar.cpp-gfx_radr.cpp|0|00401010||
+0042e5b0|12|game||||gfx_pbar.cpp-gfx_radr.cpp|0|00401020||
 0042e5c0|10|game||||gfx_pbar.cpp-gfx_radr.cpp|0|00401010||
 0042e5d0|10|game||||gfx_pbar.cpp-gfx_radr.cpp|2|00401000||
-0042e5e0|28|game||||gfx_pbar.cpp-gfx_radr.cpp|1|00401050||
+0042e5e0|10|game||||gfx_pbar.cpp-gfx_radr.cpp|1|00401010||
+0042e5f0|12|game||||gfx_pbar.cpp-gfx_radr.cpp|0|00401020||
 0042e600|10|game||||gfx_pbar.cpp-gfx_radr.cpp|1|00401010||
 0042e610|7|game||||gfx_pbar.cpp-gfx_radr.cpp|0|||
 0042e620|36|game||||gfx_pbar.cpp-gfx_radr.cpp|0|||
@@ -998,7 +1038,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004313a0|12|game||||gfx_shdw.cpp-gfx_skid.cpp|0|00401020||
 004313b0|10|game||||gfx_shdw.cpp-gfx_skid.cpp|0|00401010||
 004313c0|10|game||||gfx_shdw.cpp-gfx_skid.cpp|2|00401000||
-004313d0|28|game||||gfx_shdw.cpp-gfx_skid.cpp|0|00401050||
+004313d0|10|game||||gfx_shdw.cpp-gfx_skid.cpp|0|00401010||
+004313e0|12|game||||gfx_shdw.cpp-gfx_skid.cpp|0|00401020||
 004313f0|10|game||||gfx_shdw.cpp-gfx_skid.cpp|0|00401010||
 00431400|5|game||||gfx_shdw.cpp-gfx_skid.cpp|1|00403290||
 00431410|42|game||||gfx_shdw.cpp-gfx_skid.cpp|1|||
@@ -1121,8 +1162,10 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00434f60|140|game|gm_clock.cpp||||2||timer_create|sets up a timer
 00434ff0|184|game|gm_clock.cpp||||2||timer_is_expired|whether a timer reached its limit
 004350b0|10|game|gm_clock.cpp||||2|00401000||
-004350c0|28|game||||gm_clock.cpp-Gm_ini.cpp|1|00401050||
-004350e0|341|game||||gm_clock.cpp-Gm_ini.cpp|1|||
+004350c0|10|game||||gm_clock.cpp-Gm_ini.cpp|1|00401010||
+004350d0|12|game||||gm_clock.cpp-Gm_ini.cpp|0|00401020||
+004350e0|10|game||||gm_clock.cpp-Gm_ini.cpp|1|00401010||
+004350f0|144|game||||gm_clock.cpp-Gm_ini.cpp|0|||
 00435240|602|game||||gm_clock.cpp-Gm_ini.cpp|10||config_register|registers an INI file by a description
 004354a0|133|game||||gm_clock.cpp-Gm_ini.cpp|0|||
 00435530|59|game||||gm_clock.cpp-Gm_ini.cpp|2||config_find|finds an INI file by its description
@@ -1138,7 +1181,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00435860|12|game||||gm_clock.cpp-Gm_ini.cpp|0|00401020||
 00435870|10|game||||gm_clock.cpp-Gm_ini.cpp|0|00401010||
 00435880|10|game||||gm_clock.cpp-Gm_ini.cpp|2|00401000||
-00435890|28|game||||gm_clock.cpp-Gm_ini.cpp|0|00401050||
+00435890|10|game||||gm_clock.cpp-Gm_ini.cpp|0|00401010||
+004358a0|12|game||||gm_clock.cpp-Gm_ini.cpp|0|00401020||
 004358b0|10|game||||gm_clock.cpp-Gm_ini.cpp|0|00401010||
 004358c0|18|game||||gm_clock.cpp-Gm_ini.cpp|2|||
 004358e0|138|game||||gm_clock.cpp-Gm_ini.cpp|22|||
@@ -1149,7 +1193,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004359c0|12|game||||gm_clock.cpp-Gm_ini.cpp|0|00401020||
 004359d0|10|game||||gm_clock.cpp-Gm_ini.cpp|0|00401010||
 004359e0|10|game||||gm_clock.cpp-Gm_ini.cpp|2|00401000||
-004359f0|28|game||||gm_clock.cpp-Gm_ini.cpp|0|00401050||
+004359f0|10|game||||gm_clock.cpp-Gm_ini.cpp|0|00401010||
+00435a00|12|game||||gm_clock.cpp-Gm_ini.cpp|0|00401020||
 00435a10|10|game||||gm_clock.cpp-Gm_ini.cpp|0|00401010||
 00435a20|54|game||||gm_clock.cpp-Gm_ini.cpp|3|||
 00435a60|137|game||||gm_clock.cpp-Gm_ini.cpp|3|||
@@ -1197,7 +1242,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00437a60|12|game||||Gm_ini.cpp-gm_init.cpp|0|00401020||
 00437a70|10|game||||Gm_ini.cpp-gm_init.cpp|0|00401010||
 00437a80|10|game||||Gm_ini.cpp-gm_init.cpp|2|00401000||
-00437a90|28|game||||Gm_ini.cpp-gm_init.cpp|0|00401050||
+00437a90|10|game||||Gm_ini.cpp-gm_init.cpp|0|00401010||
+00437aa0|12|game||||Gm_ini.cpp-gm_init.cpp|0|00401020||
 00437ab0|10|game||||Gm_ini.cpp-gm_init.cpp|0|00401010||
 00437ac0|1110|game||||Gm_ini.cpp-gm_init.cpp|2|||
 00437f20|206|game||||Gm_ini.cpp-gm_init.cpp|1|||
@@ -1220,8 +1266,10 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00438d90|12|game||||gm_init.cpp-Gm_main.cpp|0|00401020||
 00438da0|10|game||||gm_init.cpp-Gm_main.cpp|0|00401010||
 00438db0|10|game||||gm_init.cpp-Gm_main.cpp|2|00401000||
-00438dc0|28|game||||gm_init.cpp-Gm_main.cpp|0|00401050||
-00438de0|147|game||||gm_init.cpp-Gm_main.cpp|4|||
+00438dc0|10|game||||gm_init.cpp-Gm_main.cpp|0|00401010||
+00438dd0|12|game||||gm_init.cpp-Gm_main.cpp|0|00401020||
+00438de0|10|game||||gm_init.cpp-Gm_main.cpp|0|00401010||
+00438df0|131|game||||gm_init.cpp-Gm_main.cpp|4|||
 00438e80|38|game||||gm_init.cpp-Gm_main.cpp|2||check_player_damage|ends the race when the car is broken
 00438eb0|94|game||||gm_init.cpp-Gm_main.cpp|1|||
 00438f10|138|game||||gm_init.cpp-Gm_main.cpp|2||ask_to_quit|asks whether to stop; J or Y stops
@@ -1246,7 +1294,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00439f00|12|game||||Gm_main.cpp-plr_car.cpp|0|00401020||
 00439f10|10|game||||Gm_main.cpp-plr_car.cpp|0|00401010||
 00439f20|10|game||||Gm_main.cpp-plr_car.cpp|2|00401000||
-00439f30|28|game||||Gm_main.cpp-plr_car.cpp|0|00401050||
+00439f30|10|game||||Gm_main.cpp-plr_car.cpp|0|00401010||
+00439f40|12|game||||Gm_main.cpp-plr_car.cpp|0|00401020||
 00439f50|10|game||||Gm_main.cpp-plr_car.cpp|0|00401010||
 00439f60|10|game||||Gm_main.cpp-plr_car.cpp|2|00401000||
 00439f70|10|game||||Gm_main.cpp-plr_car.cpp|1|00401010||
@@ -1279,7 +1328,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0043bfc0|12|game||||plr_car.cpp-plr_main.cpp|0|00401020||
 0043bfd0|10|game||||plr_car.cpp-plr_main.cpp|0|00401010||
 0043bfe0|10|game||||plr_car.cpp-plr_main.cpp|2|00401000||
-0043bff0|28|game||||plr_car.cpp-plr_main.cpp|0|00401050||
+0043bff0|10|game||||plr_car.cpp-plr_main.cpp|0|00401010||
+0043c000|12|game||||plr_car.cpp-plr_main.cpp|0|00401020||
 0043c010|10|game||||plr_car.cpp-plr_main.cpp|0|00401010||
 0043c020|5|game||||plr_car.cpp-plr_main.cpp|1|00403290||
 0043c030|1|game||||plr_car.cpp-plr_main.cpp|0|0040b1e0||
@@ -1323,13 +1373,15 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0043c6c0|12|game||||plr_main.cpp-snd_main.cpp|0|00401020||
 0043c6d0|10|game||||plr_main.cpp-snd_main.cpp|0|00401010||
 0043c6e0|10|game||||plr_main.cpp-snd_main.cpp|2|00401000||
-0043c6f0|28|game||||plr_main.cpp-snd_main.cpp|0|00401050||
+0043c6f0|10|game||||plr_main.cpp-snd_main.cpp|0|00401010||
+0043c700|12|game||||plr_main.cpp-snd_main.cpp|0|00401020||
 0043c710|10|game||||plr_main.cpp-snd_main.cpp|0|00401010||
 0043c720|1|game||||plr_main.cpp-snd_main.cpp|0|0040b1e0||
 0043c730|25|game||||plr_main.cpp-snd_main.cpp|1|00401d70||
 0043c750|12|game||||plr_main.cpp-snd_main.cpp|0|00401020||
 0043c760|10|game||||plr_main.cpp-snd_main.cpp|2|00401000||
-0043c770|28|game||||plr_main.cpp-snd_main.cpp|1|00401050||
+0043c770|10|game||||plr_main.cpp-snd_main.cpp|1|00401010||
+0043c780|12|game||||plr_main.cpp-snd_main.cpp|0|00401020||
 0043c790|10|game||||plr_main.cpp-snd_main.cpp|1|00401010||
 0043c7a0|344|game|snd_main.cpp||||12|||
 0043c900|33|game|snd_main.cpp||||2|||
@@ -1408,7 +1460,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0043ef20|12|game||||snd_main.cpp-tob_main.cpp|0|00401020||
 0043ef30|10|game||||snd_main.cpp-tob_main.cpp|0|00401010||
 0043ef40|10|game||||snd_main.cpp-tob_main.cpp|2|00401000||
-0043ef50|28|game||||snd_main.cpp-tob_main.cpp|0|00401050||
+0043ef50|10|game||||snd_main.cpp-tob_main.cpp|0|00401010||
+0043ef60|12|game||||snd_main.cpp-tob_main.cpp|0|00401020||
 0043ef70|10|game||||snd_main.cpp-tob_main.cpp|0|00401010||
 0043ef80|53|game||||snd_main.cpp-tob_main.cpp|4|||
 0043efc0|125|game||||snd_main.cpp-tob_main.cpp|1|||
@@ -1512,7 +1565,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00441410|12|game||||Tr_finis.cpp-tr_tchk.cpp|0|00401020||
 00441420|10|game||||Tr_finis.cpp-tr_tchk.cpp|0|00401010||
 00441430|10|game||||Tr_finis.cpp-tr_tchk.cpp|2|00401000||
-00441440|28|game||||Tr_finis.cpp-tr_tchk.cpp|0|00401050||
+00441440|10|game||||Tr_finis.cpp-tr_tchk.cpp|0|00401010||
+00441450|12|game||||Tr_finis.cpp-tr_tchk.cpp|0|00401020||
 00441460|10|game||||Tr_finis.cpp-tr_tchk.cpp|0|00401010||
 00441470|47|game||||Tr_finis.cpp-tr_tchk.cpp|3||trigger_start_line|trigger 13: starts the timers, once
 004414a0|98|game||||Tr_finis.cpp-tr_tchk.cpp|1|||
@@ -1532,7 +1586,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00441780|12|game||||tr_tchk.cpp-Main.cpp|0|00401020||
 00441790|10|game||||tr_tchk.cpp-Main.cpp|0|00401010||
 004417a0|10|game||||tr_tchk.cpp-Main.cpp|2|00401000||
-004417b0|28|game||||tr_tchk.cpp-Main.cpp|0|00401050||
+004417b0|10|game||||tr_tchk.cpp-Main.cpp|0|00401010||
+004417c0|12|game||||tr_tchk.cpp-Main.cpp|0|00401020||
 004417d0|10|game||||tr_tchk.cpp-Main.cpp|0|00401010||
 004417e0|25|game||||tr_tchk.cpp-Main.cpp|0||trigger_zero_chunk|trigger 9
 00441800|25|game||||tr_tchk.cpp-Main.cpp|1|00401d70||
@@ -1542,7 +1597,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00441850|12|game||||tr_tchk.cpp-Main.cpp|0|00401020||
 00441860|10|game||||tr_tchk.cpp-Main.cpp|0|00401010||
 00441870|10|game||||tr_tchk.cpp-Main.cpp|2|00401000||
-00441880|28|game||||tr_tchk.cpp-Main.cpp|0|00401050||
+00441880|10|game||||tr_tchk.cpp-Main.cpp|0|00401010||
+00441890|12|game||||tr_tchk.cpp-Main.cpp|0|00401020||
 004418a0|10|game||||tr_tchk.cpp-Main.cpp|0|00401010||
 004418b0|191|game||||tr_tchk.cpp-Main.cpp|4|||
 00441970|298|game|Main.cpp||||21||init_main|sets up the program
@@ -1619,7 +1675,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004445c0|12|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|0|00401020||
 004445d0|10|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|0|00401010||
 004445e0|10|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|2|00401000||
-004445f0|28|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|0|00401050||
+004445f0|10|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|0|00401010||
+00444600|12|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|0|00401020||
 00444610|10|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|0|00401010||
 00444620|155|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|1|||
 004446c0|155|game||||Par_Dirtpieces.cpp-Par_Leafs.cpp|1|||
@@ -1709,7 +1766,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00448750|12|game||||Par_Paper.cpp-par_spark.cpp|0|00401020||
 00448760|10|game||||Par_Paper.cpp-par_spark.cpp|0|00401010||
 00448770|10|game||||Par_Paper.cpp-par_spark.cpp|2|00401000||
-00448780|28|game||||Par_Paper.cpp-par_spark.cpp|0|00401050||
+00448780|10|game||||Par_Paper.cpp-par_spark.cpp|0|00401010||
+00448790|12|game||||Par_Paper.cpp-par_spark.cpp|0|00401020||
 004487a0|10|game||||Par_Paper.cpp-par_spark.cpp|0|00401010||
 004487b0|707|game||||Par_Paper.cpp-par_spark.cpp|3|||
 00448a80|1104|game||||Par_Paper.cpp-par_spark.cpp|8|||
@@ -1811,7 +1869,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0044c450|12|game||||prt_main.cpp-pth_cop.cpp|0|00401020||
 0044c460|10|game||||prt_main.cpp-pth_cop.cpp|0|00401010||
 0044c470|10|game||||prt_main.cpp-pth_cop.cpp|2|00401000||
-0044c480|28|game||||prt_main.cpp-pth_cop.cpp|0|00401050||
+0044c480|10|game||||prt_main.cpp-pth_cop.cpp|0|00401010||
+0044c490|12|game||||prt_main.cpp-pth_cop.cpp|0|00401020||
 0044c4a0|10|game||||prt_main.cpp-pth_cop.cpp|0|00401010||
 0044c4b0|353|game|pth_cop.cpp||||6|||
 0044c620|32|game|pth_cop.cpp||||1|||
@@ -1868,7 +1927,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0044e4f0|12|game||||pth_main.cpp-pth_trfc.cpp|0|00401020||
 0044e500|10|game||||pth_main.cpp-pth_trfc.cpp|0|00401010||
 0044e510|10|game||||pth_main.cpp-pth_trfc.cpp|2|00401000||
-0044e520|28|game||||pth_main.cpp-pth_trfc.cpp|0|00401050||
+0044e520|10|game||||pth_main.cpp-pth_trfc.cpp|0|00401010||
+0044e530|12|game||||pth_main.cpp-pth_trfc.cpp|0|00401020||
 0044e540|10|game||||pth_main.cpp-pth_trfc.cpp|0|00401010||
 0044e550|478|game|pth_trfc.cpp||||9||traffic_path_init|path type 6: set up
 0044e730|32|game|pth_trfc.cpp||||1|0044c620|traffic_path_free|path type 6: free
@@ -1904,7 +1964,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004503c0|91|game||||anm_check.cpp-anm_main.cpp|1|||
 00450420|355|game||||anm_check.cpp-anm_main.cpp|4|||
 00450590|10|game||||anm_check.cpp-anm_main.cpp|2|00401000||
-004505a0|28|game||||anm_check.cpp-anm_main.cpp|1|00401050||
+004505a0|10|game||||anm_check.cpp-anm_main.cpp|1|00401010||
+004505b0|12|game||||anm_check.cpp-anm_main.cpp|0|00401020||
 004505c0|10|game||||anm_check.cpp-anm_main.cpp|1|00401010||
 004505d0|28|game||||anm_check.cpp-anm_main.cpp|1|||
 004505f0|10|game||||anm_check.cpp-anm_main.cpp|1|00401010||
@@ -1912,7 +1973,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00450860|138|game|anm_main.cpp||||6|||
 004508f0|99|game|anm_main.cpp||||1|||
 00450960|10|game||||anm_main.cpp-anm_type.cpp|2|00401000||
-00450970|28|game||||anm_main.cpp-anm_type.cpp|1|00401050||
+00450970|10|game||||anm_main.cpp-anm_type.cpp|1|00401010||
+00450980|12|game||||anm_main.cpp-anm_type.cpp|0|00401020||
 00450990|10|game||||anm_main.cpp-anm_type.cpp|1|00401010||
 004509a0|20|game||||anm_main.cpp-anm_type.cpp|0|||
 004509c0|1|game||||anm_main.cpp-anm_type.cpp|0|0040b1e0||
@@ -1941,7 +2003,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004512d0|12|game||||anm_type.cpp-input.CPP|0|00401020||
 004512e0|10|game||||anm_type.cpp-input.CPP|0|00401010||
 004512f0|10|game||||anm_type.cpp-input.CPP|2|00401000||
-00451300|28|game||||anm_type.cpp-input.CPP|0|00401050||
+00451300|10|game||||anm_type.cpp-input.CPP|0|00401010||
+00451310|12|game||||anm_type.cpp-input.CPP|0|00401020||
 00451320|10|game||||anm_type.cpp-input.CPP|0|00401010||
 00451330|5|game||||anm_type.cpp-input.CPP|1|00403290||
 00451340|33|game||||anm_type.cpp-input.CPP|0|||
@@ -1979,7 +2042,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00457630|12|game||||input.CPP-console.cpp|0|00401020||
 00457640|10|game||||input.CPP-console.cpp|0|00401010||
 00457650|10|game||||input.CPP-console.cpp|2|00401000||
-00457660|28|game||||input.CPP-console.cpp|0|00401050||
+00457660|10|game||||input.CPP-console.cpp|0|00401010||
+00457670|12|game||||input.CPP-console.cpp|0|00401020||
 00457680|10|game||||input.CPP-console.cpp|0|00401010||
 00457690|350|game||||input.CPP-console.cpp|4|||
 004577f0|207|game||||input.CPP-console.cpp|2|||
@@ -2003,7 +2067,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00459050|12|game||||console.cpp-RaceConsole.cpp|0|00401020||
 00459060|10|game||||console.cpp-RaceConsole.cpp|0|00401010||
 00459070|10|game||||console.cpp-RaceConsole.cpp|2|00401000||
-00459080|28|game||||console.cpp-RaceConsole.cpp|0|00401050||
+00459080|10|game||||console.cpp-RaceConsole.cpp|0|00401010||
+00459090|12|game||||console.cpp-RaceConsole.cpp|0|00401020||
 004590a0|10|game||||console.cpp-RaceConsole.cpp|0|00401010||
 004590b0|102|game||||console.cpp-RaceConsole.cpp|1|||
 00459120|108|game||||console.cpp-RaceConsole.cpp|2|||
@@ -2058,7 +2123,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0045a090|1|game||||RaceConsole.cpp-script.cpp|0|0040b1e0||
 0045a0a0|25|game||||RaceConsole.cpp-script.cpp|1|00401d70||
 0045a0c0|12|game||||RaceConsole.cpp-script.cpp|0|00401020||
-0045a0d0|144|game||||RaceConsole.cpp-script.cpp|0|||
+0045a0d0|144|game||||RaceConsole.cpp-script.cpp|0|004350f0||
 0045a160|181|game||||RaceConsole.cpp-script.cpp|1|||
 0045a220|390|game||||RaceConsole.cpp-script.cpp|4|||
 0045a3b0|118|game||||RaceConsole.cpp-script.cpp|1|||
@@ -2079,7 +2144,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0045a9b0|57|game||||RaceConsole.cpp-script.cpp|0|||
 0045a9f0|10|game||||RaceConsole.cpp-script.cpp|0|||
 0045aa00|10|game||||RaceConsole.cpp-script.cpp|2|00401000||
-0045aa10|28|game||||RaceConsole.cpp-script.cpp|1|00401050||
+0045aa10|10|game||||RaceConsole.cpp-script.cpp|1|00401010||
+0045aa20|12|game||||RaceConsole.cpp-script.cpp|0|00401020||
 0045aa30|10|game||||RaceConsole.cpp-script.cpp|1|00401010||
 0045aa40|38|game||||RaceConsole.cpp-script.cpp|1|||
 0045aa70|39|game||||RaceConsole.cpp-script.cpp|1|||
@@ -2387,11 +2453,14 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0046a530|12|game||||Hud_Utils.cpp-Overlay.cpp|0|00401020||
 0046a540|10|game||||Hud_Utils.cpp-Overlay.cpp|0|00401010||
 0046a550|10|game||||Hud_Utils.cpp-Overlay.cpp|2|00401000||
-0046a560|28|game||||Hud_Utils.cpp-Overlay.cpp|0|00401050||
+0046a560|10|game||||Hud_Utils.cpp-Overlay.cpp|0|00401010||
+0046a570|12|game||||Hud_Utils.cpp-Overlay.cpp|0|00401020||
 0046a580|10|game||||Hud_Utils.cpp-Overlay.cpp|0|00401010||
 0046a590|10|game||||Hud_Utils.cpp-Overlay.cpp|2|00401000||
-0046a5a0|28|game||||Hud_Utils.cpp-Overlay.cpp|1|00401050||
-0046a5c0|133|game||||Hud_Utils.cpp-Overlay.cpp|2|||
+0046a5a0|10|game||||Hud_Utils.cpp-Overlay.cpp|1|00401010||
+0046a5b0|12|game||||Hud_Utils.cpp-Overlay.cpp|0|00401020||
+0046a5c0|10|game||||Hud_Utils.cpp-Overlay.cpp|1|00401010||
+0046a5d0|117|game||||Hud_Utils.cpp-Overlay.cpp|1|||
 0046a650|297|game||||Hud_Utils.cpp-Overlay.cpp|8|||
 0046a780|118|game|Overlay.cpp||||2|||
 0046a800|127|game|Overlay.cpp||||3|||
@@ -2436,7 +2505,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0046c780|12|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|0|00401020||
 0046c790|10|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|0|00401010||
 0046c7a0|10|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|2|00401000||
-0046c7b0|28|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|0|00401050||
+0046c7b0|10|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|0|00401010||
+0046c7c0|12|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|0|00401020||
 0046c7d0|10|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|0|00401010||
 0046c7e0|5|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|1|00403290||
 0046c7f0|60|game||||Ovl_Dashboard.cpp-Ovl_Portraits.cpp|0|||
@@ -2485,7 +2555,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0046ea70|12|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|0|00401020||
 0046ea80|10|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|0|00401010||
 0046ea90|10|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|2|00401000||
-0046eaa0|28|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|0|00401050||
+0046eaa0|10|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|0|00401010||
+0046eab0|12|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|0|00401020||
 0046eac0|10|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|0|00401010||
 0046ead0|231|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|2|||
 0046ebc0|1217|game||||Ovl_Portraits.cpp-Ovl_Requestors.cpp|7|||
@@ -2713,6 +2784,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0047b3d0|6|game||||obj_phys.CPP-Rd_main.cpp|0|004187f0||
 0047b3e0|32|game||||obj_phys.CPP-Rd_main.cpp|0|00476980||
 0047b400|192|game||||obj_phys.CPP-Rd_main.cpp|1|||
+0047b4c0|84|game||||obj_phys.CPP-Rd_main.cpp|1|||
 0047b520|304|game||||obj_phys.CPP-Rd_main.cpp|0|||
 0047b650|4|game||||obj_phys.CPP-Rd_main.cpp|0|||
 0047b660|69|game||||obj_phys.CPP-Rd_main.cpp|0|||
@@ -2867,6 +2939,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 00483770|200|game||||Object3d.cpp-Animsys.cpp|1|00406840||
 00483840|12|game||||Object3d.cpp-Animsys.cpp|0|00401020||
 00483850|96|game||||Object3d.cpp-Animsys.cpp|1|00406920||
+004838b0|534|game||||Object3d.cpp-Animsys.cpp|1|||
+00483ad0|340|game||||Object3d.cpp-Animsys.cpp|2|||
 00483c30|309|game||||Object3d.cpp-Animsys.cpp|2|||
 00483d70|770|game||||Object3d.cpp-Animsys.cpp|4|||
 00484080|1006|game|Animsys.cpp||||5|||
@@ -3024,7 +3098,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0048c210|351|game||||Mesh.cpp-D3dev.cpp|2|||
 0048c370|643|game||||Mesh.cpp-D3dev.cpp|1|||
 0048c600|10|game||||Mesh.cpp-D3dev.cpp|2|00401000||
-0048c610|28|game||||Mesh.cpp-D3dev.cpp|1|00401050||
+0048c610|10|game||||Mesh.cpp-D3dev.cpp|1|00401010||
+0048c620|12|game||||Mesh.cpp-D3dev.cpp|0|00401020||
 0048c630|10|game||||Mesh.cpp-D3dev.cpp|1|00401010||
 0048c640|16|game||||Mesh.cpp-D3dev.cpp|1|00473090||
 0048c650|21|game||||Mesh.cpp-D3dev.cpp|1|||
@@ -3078,7 +3153,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 0048eca0|32|game||||Viewport.cpp-Str.cpp|0|||
 0048ecc0|189|game|Str.cpp||||1|||
 0048ed80|10|game|Str.cpp||||2|00401000||
-0048ed90|28|game||||Str.cpp-Txformat.cpp|1|00401050||
+0048ed90|10|game||||Str.cpp-Txformat.cpp|1|00401010||
+0048eda0|12|game||||Str.cpp-Txformat.cpp|0|00401020||
 0048edb0|10|game||||Str.cpp-Txformat.cpp|1|00401010||
 0048edc0|115|game||||Str.cpp-Txformat.cpp|1|||
 0048ee40|74|game||||Str.cpp-Txformat.cpp|0|||
@@ -3793,7 +3869,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b2790|12|game||||CInputManager.cpp-CKeyboardDevice.cpp|0|00401020||
 004b27a0|10|game||||CInputManager.cpp-CKeyboardDevice.cpp|0|00401010||
 004b27b0|10|game||||CInputManager.cpp-CKeyboardDevice.cpp|2|00401000||
-004b27c0|28|game||||CInputManager.cpp-CKeyboardDevice.cpp|0|00401050||
+004b27c0|10|game||||CInputManager.cpp-CKeyboardDevice.cpp|0|00401010||
+004b27d0|12|game||||CInputManager.cpp-CKeyboardDevice.cpp|0|00401020||
 004b27e0|10|game||||CInputManager.cpp-CKeyboardDevice.cpp|0|00401010||
 004b27f0|378|game||||CInputManager.cpp-CKeyboardDevice.cpp|3|00466010||
 004b2970|369|game||||CInputManager.cpp-CKeyboardDevice.cpp|6|||
@@ -3847,7 +3924,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b4920|12|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401020||
 004b4930|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401010||
 004b4940|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|2|00401000||
-004b4950|28|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401050||
+004b4950|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401010||
+004b4960|12|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401020||
 004b4970|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401010||
 004b4980|378|game||||CKeyboardDevice.cpp-CInputCommand.cpp|3|00466010|input_exception_create|creates a CInputException with its message
 004b4b00|25|game||||CKeyboardDevice.cpp-CInputCommand.cpp|1|00401d70||
@@ -3857,7 +3935,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b4b50|12|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401020||
 004b4b60|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401010||
 004b4b70|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|2|00401000||
-004b4b80|28|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401050||
+004b4b80|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401010||
+004b4b90|12|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401020||
 004b4ba0|10|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|00401010||
 004b4bb0|56|game||||CKeyboardDevice.cpp-CInputCommand.cpp|0|||
 004b4bf0|126|game|CInputCommand.cpp||||3||input_command_get_id|the ID of an input command; throws when it is still -1
@@ -3870,7 +3949,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b4cf0|12|game||||CInputCommand.cpp-CBindedAction.cpp|0|00401020||
 004b4d00|10|game||||CInputCommand.cpp-CBindedAction.cpp|0|00401010||
 004b4d10|10|game||||CInputCommand.cpp-CBindedAction.cpp|2|00401000||
-004b4d20|28|game||||CInputCommand.cpp-CBindedAction.cpp|0|00401050||
+004b4d20|10|game||||CInputCommand.cpp-CBindedAction.cpp|0|00401010||
+004b4d30|12|game||||CInputCommand.cpp-CBindedAction.cpp|0|00401020||
 004b4d40|10|game||||CInputCommand.cpp-CBindedAction.cpp|0|00401010||
 004b4d50|8|game||||CInputCommand.cpp-CBindedAction.cpp|0|||
 004b4d60|410|game||||CInputCommand.cpp-CBindedAction.cpp|5|||
@@ -3885,7 +3965,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b5110|12|game||||CBindedAction.cpp-CMouseDevice.cpp|0|00401020||
 004b5120|10|game||||CBindedAction.cpp-CMouseDevice.cpp|0|00401010||
 004b5130|10|game||||CBindedAction.cpp-CMouseDevice.cpp|2|00401000||
-004b5140|28|game||||CBindedAction.cpp-CMouseDevice.cpp|0|00401050||
+004b5140|10|game||||CBindedAction.cpp-CMouseDevice.cpp|0|00401010||
+004b5150|12|game||||CBindedAction.cpp-CMouseDevice.cpp|0|00401020||
 004b5160|10|game||||CBindedAction.cpp-CMouseDevice.cpp|0|00401010||
 004b5170|80|game||||CBindedAction.cpp-CMouseDevice.cpp|3|004b41b0||
 004b51c0|30|game||||CBindedAction.cpp-CMouseDevice.cpp|1|00458f30||
@@ -3911,7 +3992,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b60e0|12|game||||CMouseDevice.cpp-CJoystickDevice.cpp|0|00401020||
 004b60f0|10|game||||CMouseDevice.cpp-CJoystickDevice.cpp|0|00401010||
 004b6100|10|game||||CMouseDevice.cpp-CJoystickDevice.cpp|2|00401000||
-004b6110|28|game||||CMouseDevice.cpp-CJoystickDevice.cpp|0|00401050||
+004b6110|10|game||||CMouseDevice.cpp-CJoystickDevice.cpp|0|00401010||
+004b6120|12|game||||CMouseDevice.cpp-CJoystickDevice.cpp|0|00401020||
 004b6130|10|game||||CMouseDevice.cpp-CJoystickDevice.cpp|0|00401010||
 004b6140|25|game||||CMouseDevice.cpp-CJoystickDevice.cpp|1|00401d70||
 004b6160|12|game||||CMouseDevice.cpp-CJoystickDevice.cpp|0|00401020||
@@ -3936,7 +4018,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b7890|12|game||||CJoystickDevice.cpp-CInputDevice.cpp|0|00401020||
 004b78a0|10|game||||CJoystickDevice.cpp-CInputDevice.cpp|0|00401010||
 004b78b0|10|game||||CJoystickDevice.cpp-CInputDevice.cpp|2|00401000||
-004b78c0|28|game||||CJoystickDevice.cpp-CInputDevice.cpp|0|00401050||
+004b78c0|10|game||||CJoystickDevice.cpp-CInputDevice.cpp|0|00401010||
+004b78d0|12|game||||CJoystickDevice.cpp-CInputDevice.cpp|0|00401020||
 004b78e0|10|game||||CJoystickDevice.cpp-CInputDevice.cpp|0|00401010||
 004b78f0|25|game||||CJoystickDevice.cpp-CInputDevice.cpp|1|00401d70||
 004b7910|12|game||||CJoystickDevice.cpp-CInputDevice.cpp|0|00401020||
@@ -3964,7 +4047,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b8600|12|game||||CInputDevice.cpp-CDirectInputDevice.cpp|0|00401020||
 004b8610|10|game||||CInputDevice.cpp-CDirectInputDevice.cpp|0|00401010||
 004b8620|10|game||||CInputDevice.cpp-CDirectInputDevice.cpp|2|00401000||
-004b8630|28|game||||CInputDevice.cpp-CDirectInputDevice.cpp|0|00401050||
+004b8630|10|game||||CInputDevice.cpp-CDirectInputDevice.cpp|0|00401010||
+004b8640|12|game||||CInputDevice.cpp-CDirectInputDevice.cpp|0|00401020||
 004b8650|10|game||||CInputDevice.cpp-CDirectInputDevice.cpp|0|00401010||
 004b8660|363|game||||CInputDevice.cpp-CDirectInputDevice.cpp|4|||
 004b87d0|25|game||||CInputDevice.cpp-CDirectInputDevice.cpp|1|00401d70||
@@ -3992,7 +4076,8 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004b9070|12|game||||CDirectInputDevice.cpp-|0|00401020||
 004b9080|10|game||||CDirectInputDevice.cpp-|0|00401010||
 004b9090|10|game||||CDirectInputDevice.cpp-|2|00401000||
-004b90a0|28|game||||CDirectInputDevice.cpp-|0|00401050||
+004b90a0|10|game||||CDirectInputDevice.cpp-|0|00401010||
+004b90b0|12|game||||CDirectInputDevice.cpp-|0|00401020||
 004b90c0|10|game||||CDirectInputDevice.cpp-|0|00401010||
 004b90d0|6|library||||||||
 004b90d6|6|library||||||||
@@ -4017,6 +4102,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004baa61|21|library||||||||
 004baaa5|21|library||||||||
 004bab18|359|library||??0_Winit@std@@QAE@XZ|library|||||
+004bac7f|39|library||||||||
 004baca6|106|library||??0?$basic_ostream@GU?$char_traits@G@std@@@std@@QAE@PAV?$basic_streambuf@GU?$char_traits@G@std@@@1@_N1@Z|library|||||
 004bad10|95|library||??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@W4_Uninitialized@1@@Z|library|||||
 004bad6f|74|library||?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAEAAV12@XZ|library|||||
@@ -4740,6 +4826,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004d4bf1|100|library||__fltout|library|||||
 004d4c55|182|library||___dtold|library|||||
 004d4d0b|9|library||||||||
+004d4d14|23|library||||||||
 004d4d2b|38|library||__isatty|library|||||
 004d4d60|117|library||__aullrem|library|||||
 004d4dd5|28|library||||||||

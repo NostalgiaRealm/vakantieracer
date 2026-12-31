@@ -3,7 +3,8 @@
 #define VEHICLES_H
 
 #include <string>
-#include <vector>
+
+#include "list.h"
 
 // A line of the file with the cars.
 struct Vehicle
@@ -31,48 +32,17 @@ struct Vehicle
     int m_price;
 };
 
-// VTABLE: SPEL 0x004e040c
 class Vehicles
 {
 public:
-    // FUNCTION: SPEL 0x00415a10
-    Vehicles()
-    {
-        m_items = new std::vector<Vehicle>;
-    }
-
-    // 0x00415940. The compiler copies it into its caller here, unlike in the original.
-    ~Vehicles()
-    {
-        delete m_items;
-        m_items = 0;
-    }
-
-    // FUNCTION: SPEL 0x00415bc0
-    virtual int GetCount()
-    {
-        return m_items->size();
-    }
-
-    // FUNCTION: SPEL 0x00415c10
-    virtual void Clear()
-    {
-        m_items->clear();
-    }
-
-    // FUNCTION: SPEL 0x00415bf0
-    virtual Vehicle& GetLast()
-    {
-        return (*m_items)[GetCount() - 1];
-    }
-
     void Print();
     void Read(const std::string& file, const std::string& section);
     void ReadLeague(const std::string& file, int league);
     int Find(const std::string& name);
     Vehicle& Get(const std::string& name);
 
-    std::vector<Vehicle>* m_items;
+private:
+    VectorList<Vehicle> m_vehicles;
 };
 
 extern Vehicles g_vehicles; // 0x00516e00
