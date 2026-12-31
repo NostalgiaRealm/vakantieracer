@@ -13,8 +13,11 @@
 
 #include <windows.h>
 #include <math.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
+#include "../davisupportlib/format.h"
 #include "../dxdraw/inifile.h"
 #include "../dxdraw/initlib.h"
 #include "../engine/object.h"
@@ -26,6 +29,7 @@
 #include "ai_radio.h"
 #include "car_data.h"
 #include "car_whl.h"
+#include "gm_config.h"
 #include "plr_car.h"
 #include "settings.h"
 
@@ -46,6 +50,19 @@ void PutOnGround(int object);                         // 0x00416d50
 // GLOBAL: SPEL 0x004f3e10
 Racer g_racers[OPPONENT_COUNT] = {
     {3, 0, 1, -1}, {3, 0, 2, -1}, {3, 0, 3, -1}, {3, 0, 4, -1}, {3, 0, 5, -1}, {3, 0, 6, -1}};
+
+// The sections and the key of opponent.ini.
+// GLOBAL: SPEL 0x004f2728
+const char* g_racerSection = "Racer %d Level %d";
+
+// GLOBAL: SPEL 0x004f272c
+const char* g_levelSection = "Level %d";
+
+// GLOBAL: SPEL 0x004f2730
+const char* g_distanceKey = "Distance%d%d";
+
+// GLOBAL: SPEL 0x00516728
+int g_racerDistances[OPPONENT_COUNT] = {0};
 
 // The speeds of the cars before the freeze.
 // GLOBAL: SPEL 0x00516740
@@ -161,12 +178,97 @@ int HandleRacer(int object)
     return 1;
 }
 
+// Gives an opponent a property from opponent.ini. The first message does not get the values that it prints, a bug
+// of the original.
+// FUNCTION: SPEL 0x0040fcc0
+void SetRacerParameter(int record, const char* name)
+{
+    if (record >= g_opponentCount || record < 0)
+        FatalError("(%s):%d Given index is not a racer index\n");
+    if (strcmp(name, "NOVICE") == 0)
+    {
+        g_aiRecords[record].m_character |= 1;
+        g_aiRecords[record].m_skill += 15.0f;
+        return;
+    }
+    if (strcmp(name, "NORMAL") == 0)
+    {
+        g_aiRecords[record].m_character |= 2;
+        g_aiRecords[record].m_skill += 17.0f;
+        return;
+    }
+    if (strcmp(name, "SKILLED") == 0)
+    {
+        g_aiRecords[record].m_character |= 4;
+        g_aiRecords[record].m_skill += 19.0f;
+        return;
+    }
+    if (strcmp(name, "IRRITATING") == 0)
+    {
+        g_aiRecords[record].m_character |= 8;
+        return;
+    }
+    if (strcmp(name, "AGGRESSIVE") == 0)
+    {
+        g_aiRecords[record].m_character |= 0x10;
+        return;
+    }
+    if (strcmp(name, "PUSHING") == 0)
+    {
+        g_aiRecords[record].m_character |= 0x20;
+        return;
+    }
+    FatalError("(%s):%d Unknown racer parameter %s", SOURCE, 437, name);
+}
+
 // Reads the wanted place for each tenth of the race. The file counts from 1.
 // FUNCTION: SPEL 0x0040fe50
 void ReadTargetPositions(int record, int argument)
 {
     for (int i = 0; i < 10; i++)
         g_aiRecords[record].m_targetPositions[i] = get_ini_argument_value(argument + i) - 1;
+}
+
+// Reads the properties of each opponent for this stage and league, and how far apart the places may be.
+// FUNCTION: SPEL 0x0040fe90
+void ReadRacerSettings()
+{
+    std::string section;
+    std::string level;
+    std::string distance;
+    char key[4];
+    char line[256];
+    char word[32];
+    g_configFiles.Register("OPPONENT.INI", "AI Racer Settings");
+    set_ini_filename(g_configFiles.Find("AI Racer Settings")->c_str());
+    for (int racer = 0; racer < g_opponentCount; racer++)
+    {
+        sprintf(key, "%d", g_stage);
+        section = FormatString(g_racerSection, racer, g_league);
+        read_ini_string_setting(section.c_str(), key, line, sizeof(line) - 1);
+        int count = get_ini_arguments_online(line, 0);
+        for (int i = 0; i < count; i++)
+        {
+            get_ini_argument_string(i, word, sizeof(word) - 1);
+            if (strcmp(word, "TARGETPOS") != 0)
+                SetRacerParameter(racer, word);
+            else
+            {
+                ReadTargetPositions(racer, i + 1);
+                i += 10; // the places that it read
+            }
+        }
+    }
+    for (int i = 0; i < g_opponentCount; i++)
+    {
+        level = FormatString(g_levelSection, g_league);
+        distance = FormatString(g_distanceKey, i, i + 1);
+        g_racerDistances[i] = read_ini_value_setting(level.c_str(), distance.c_str());
+        if (g_racerDistances[i] == 0)
+            FatalError("(%s):%d Could not find maximum distance for positions %d-%d", SOURCE, 542, i, i + 1);
+    }
+    memset(g_pastPlaces, -1, sizeof(g_pastPlaces));
+    Log("Ready loading track specific AI settings\n");
 }
 
 // FUNCTION: SPEL 0x00410250

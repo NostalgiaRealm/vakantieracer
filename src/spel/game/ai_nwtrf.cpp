@@ -42,6 +42,10 @@ const int TRAFFIC_SPEED_FREAK = 0x10;
 const int TRAFFIC_GRANNY = 0x20;
 const int TRAFFIC_SLOPPY = 0x40;
 const int TRAFFIC_BLIND = 0x80;
+const int TRAFFIC_LEFT = 0x100;
+const int TRAFFIC_RIGHT = 0x200;
+const int TRAFFIC_DRUNK = 0x400;
+const int TRAFFIC_RED_LIGHT = 0x800; // drives on at a red light
 const int TRAFFIC_VLUCHTSTROOK = 0x1000;
 
 const int TRAFFIC_RULE_COUNT = 15;
@@ -114,11 +118,32 @@ TrafficRecord::~TrafficRecord()
 {
 }
 
-// The flag of a word before the name of a type in traffic.ini. A stub: without it ReadTrafficTypes differs in
-// one more place.
-// STUB: SPEL 0x0040b1f0
+// The flag of a word before the name of a type in traffic.ini.
+// FUNCTION: SPEL 0x0040b1f0
 int GetTrafficFlag(const char* word)
 {
+    if (strcmp(word, "TOO_SLOW") == 0)
+        return TRAFFIC_TOO_SLOW;
+    if (strcmp(word, "TOO_FAST") == 0)
+        return TRAFFIC_TOO_FAST;
+    if (strcmp(word, "SPEED_FREAK") == 0)
+        return TRAFFIC_SPEED_FREAK;
+    if (strcmp(word, "GRANNY") == 0)
+        return TRAFFIC_GRANNY;
+    if (strcmp(word, "SLOPPY") == 0)
+        return TRAFFIC_SLOPPY;
+    if (strcmp(word, "BLIND") == 0)
+        return TRAFFIC_BLIND;
+    if (strcmp(word, "LEFT") == 0)
+        return TRAFFIC_LEFT;
+    if (strcmp(word, "RIGHT") == 0)
+        return TRAFFIC_RIGHT;
+    if (strcmp(word, "DRUNK") == 0)
+        return TRAFFIC_DRUNK;
+    if (strcmp(word, "RED_LIGHT") == 0)
+        return TRAFFIC_RED_LIGHT;
+    if (strcmp(word, "VLUCHTSTROOK") == 0)
+        return TRAFFIC_VLUCHTSTROOK;
     return 0;
 }
 
@@ -935,7 +960,7 @@ void DecideWhileDriving(int record)
         }
     }
     if (g_waypoints[g_objects[object].m_waypoint].m_type == 10 && g_trafficLight == 0 &&
-        !(g_trafficCars[record].m_flags & 0x800))
+        !(g_trafficCars[record].m_flags & TRAFFIC_RED_LIGHT))
     {
         g_trafficCars[record].m_state = 1;
         return;

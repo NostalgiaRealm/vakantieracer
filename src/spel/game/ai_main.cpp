@@ -47,6 +47,10 @@ T_ARRAY<t_ai_state> g_aiStates(STATES_NAMES);
 // GLOBAL: SPEL 0x004f1250
 int g_startPosition = -1;
 
+// How often FindLastTriggers found no lane trigger, for its message.
+// GLOBAL: SPEL 0x00515858
+int g_missingLaneTriggers = 0;
+
 // The names of bh_top_speed, bh_brake_speed and ai_chosen_speed are in the messages.
 inline float bh_top_speed(int behavior)
 {
@@ -800,11 +804,201 @@ void ApplyTrigger(int ai, int side, int trigger)
     }
 }
 
-// The last speed limit and the last number of lanes that the car passed. The comparison needs this
-// stub: functions that call it also call others that are not written yet.
-// STUB: SPEL 0x00409780
+// Like the second half of ApplyTrigger, but it never raises the number of lanes. Nothing that was found calls
+// this one or the next.
+// FUNCTION: SPEL 0x00409530
+void LimitLanes(int ai, int side, int trigger)
+{
+    if (side == 1)
+    {
+        switch (trigger)
+        {
+        case 18:
+            Log("\n1-baans\n");
+            if (g_aiStates[ai].m_laneCount > 1)
+                g_aiStates[ai].m_laneCount = 1;
+            break;
+        case 19:
+            Log("\n2-baans\n");
+            if (g_aiStates[ai].m_laneCount > 2)
+                g_aiStates[ai].m_laneCount = 2;
+            break;
+        case 20:
+            Log("\n3-baans\n");
+            if (g_aiStates[ai].m_laneCount > 3)
+                g_aiStates[ai].m_laneCount = 3;
+            break;
+        case 21:
+            Log("\n4-baans\n");
+            if (g_aiStates[ai].m_laneCount > 4)
+                g_aiStates[ai].m_laneCount = 4;
+            break;
+        }
+    }
+    else if (side == 0)
+    {
+        switch (trigger)
+        {
+        case 40:
+            Log("\n1-baans\n");
+            if (g_aiStates[ai].m_laneCount > 1)
+                g_aiStates[ai].m_laneCount = 1;
+            break;
+        case 41:
+            Log("\n2-baans\n");
+            if (g_aiStates[ai].m_laneCount > 2)
+                g_aiStates[ai].m_laneCount = 2;
+            break;
+        case 42:
+            Log("\n3-baans\n");
+            if (g_aiStates[ai].m_laneCount > 3)
+                g_aiStates[ai].m_laneCount = 3;
+            break;
+        case 43:
+            Log("\n4-baans\n");
+            if (g_aiStates[ai].m_laneCount > 4)
+                g_aiStates[ai].m_laneCount = 4;
+            break;
+        }
+    }
+}
+
+// Applies the triggers of the car's chunk and of its waypoint. GetMaxSpeed gives the order of instructions of the original.
+// FUNCTION: SPEL 0x004096b0
+void ApplyTriggers(int object)
+{
+    int ai = g_objects[object].m_ai;
+    ApplyTrigger(ai, g_objects[object].m_isOpposite, g_chunks[g_objects[object].m_chunk].m_triggers[0]);
+    ApplyTrigger(ai, g_objects[object].m_isOpposite, g_chunks[g_objects[object].m_chunk].m_triggers[1]);
+    ApplyTrigger(ai, g_objects[object].m_isOpposite, g_waypoints[g_objects[object].m_waypoint].m_type);
+    Log("Current ai_state = %d. Max speed allowed = %f.\n", g_aiStates[ai].m_unk0x08, GetMaxSpeed(ai));
+}
+
+// The last speed limit and the last number of lanes that the car passed: it looks at the chunks behind the
+// car. Without them it gives trigger 8, the highest speed, and that for two lanes.
+// FUNCTION: SPEL 0x00409780
 void FindLastTriggers(int object, int* speedTrigger, int* laneTrigger)
 {
+    Log("\nBACKTRACK_SPEED_TRIGGER\n");
+    *speedTrigger = 0;
+    *laneTrigger = 0;
+    int chunk = g_objects[object].m_chunk;
+    Log("Chunk = %d.\n", chunk);
+    int side = g_objects[object].m_isOpposite;
+    Log("Side = %d.\n", side);
+    int step;
+    if (side == 0)
+    {
+        if (g_direction == 0)
+        {
+            step = 1;
+            Log("Side is left.\n");
+        }
+        else
+        {
+            step = -1;
+            Log("Side is left.\n");
+        }
+    }
+    else
+    {
+        if (g_direction == 0)
+        {
+            step = -1;
+            Log("Side is right.\n");
+        }
+        else
+        {
+            step = 1;
+            Log("Side is right.\n");
+        }
+    }
+    Log("Starting loop...\n");
+    for (;; chunk += step)
+    {
+        Log("Checking chunk %d.\n", chunk);
+        if (chunk > g_chunkOrderCount - 1 || chunk < 0)
+            break;
+        for (int i = 0; i < 2; i++)
+        {
+            Log("Checking trigger %d.\n", i);
+            int trigger = g_chunks[chunk].m_triggers[i];
+            switch (trigger)
+            {
+            case 4:
+            case 5:
+            case 6:
+            case 8:
+                Log("Speed trigger found: %d.\n", trigger);
+                Log("*p_speed_trigger = %d.\n", *speedTrigger);
+                Log("NO_TRIGGER = %d.\n", 0);
+                if (*speedTrigger == 0)
+                {
+                    Log("Speed trigger not yet set.\n");
+                    *speedTrigger = trigger;
+                    if (*laneTrigger != 0)
+                    {
+                        Log("All triggers found, returning.\n");
+                        return;
+                    }
+                }
+                break;
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+                if (g_objects[object].m_isOpposite == 1)
+                {
+                    Log("Lane trigger found: %d.\n", trigger);
+                    Log("*p_lane_trigger = %d.\n", *laneTrigger);
+                    Log("NO_TRIGGER = %d.\n", 0);
+                    if (*laneTrigger == 0)
+                    {
+                        Log("Lane trigger not set yet.\n");
+                        *laneTrigger = trigger;
+                        if (*speedTrigger != 0)
+                        {
+                            Log("All triggers found, returning.\n");
+                            return;
+                        }
+                    }
+                }
+                break;
+            case 40:
+            case 41:
+            case 42:
+            case 43:
+                if (g_objects[object].m_isOpposite == 0)
+                {
+                    Log("Lane trigger found: %d.\n", trigger);
+                    Log("*p_lane_trigger = %d.\n", *laneTrigger);
+                    Log("NO_TRIGGER = %d.\n", 0);
+                    if (*laneTrigger == 0)
+                    {
+                        Log("Lane trigger not set yet.\n");
+                        *laneTrigger = trigger;
+                        if (*speedTrigger != 0)
+                        {
+                            Log("All triggers found, returning.\n");
+                            return;
+                        }
+                    }
+                }
+                break;
+            }
+        }
+    }
+    Log("Illegal chunk, returning defaults...\n");
+    if (*speedTrigger == 0)
+        *speedTrigger = 8;
+    if (*laneTrigger == 0)
+    {
+        Log("(%04d) No lane trigger found.\n", g_missingLaneTriggers++);
+        if (g_objects[object].m_isOpposite == 1)
+            *laneTrigger = 19;
+        if (g_objects[object].m_isOpposite == 0)
+            *laneTrigger = 41;
+    }
 }
 
 // Slows a car down while it hits something.
