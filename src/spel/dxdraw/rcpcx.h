@@ -26,7 +26,16 @@ struct PictureHeader
     char m_unk0x44[0x80 - 0x44];
 };
 
+// What DrawPicture does. The palette is only shown when it is read as well.
+enum PictureFlags
+{
+    PICTURE_PIXELS = 1,
+    PICTURE_PALETTE = 2,
+    PICTURE_SHOW_PALETTE = 4
+};
+
 int GetPictureSize(const char* name, int* width, int* height);              // 0x00494460
+int DrawPicture(int screen, const char* name, int flags);                   // 0x004944e0
 IDirectDrawSurface* LoadPicture(const char* name, int* width, int* height); // 0x004948f0
 int WritePicturePixels(FILE* file, unsigned char* pixels, int width, int height, int pitch); // 0x004952b0
 

@@ -14,6 +14,7 @@
 #define SOURCE "C:\\libraries\\dxdraw\\Rcpcx.cpp"
 
 const int ERROR_FILE_OPEN = 1000;
+const int ERROR_FILE_READ = 1001;
 
 int SeekFile(FILE* file, int offset, int origin); // 0x00493470
 FILE* OpenFileForReading(const char* name);        // 0x004935d0
@@ -183,6 +184,66 @@ struct Pixel24
         READ_ROWS(lock, unlock, WRITE_PIXELS(Pixel24, *(Pixel24*)&color), WRITE_PIXEL(Pixel24, *(Pixel24*)&color))     \
         break;                                                                                                         \
     }
+
+// Draws a picture on one of the screens, at the left top.
+// FUNCTION: SPEL 0x004944e0
+int DrawPicture(int screen, const char* name, int flags)
+{
+    PictureHeader header;
+    unsigned char colors[PALETTE_SIZE * 3];
+    FILE* file = OpenFileForReading(name);
+    if (!file)
+        return ERROR_FILE_OPEN;
+    if (flags & PICTURE_PALETTE)
+        ReadPalette(file, colors);
+    SeekFile(file, 0, SEEK_SET);
+    fread(&header, sizeof(header), 1, file);
+    if (ferror(file))
+    {
+        fclose(file);
+        return ERROR_FILE_READ;
+    }
+    if ((flags & PICTURE_PIXELS) && header.m_id == 10 && header.m_version == 5)
+    {
+        int height = header.m_bottom - header.m_top + 1;
+        int width = header.m_right - header.m_left + 1;
+        if (height > g_screenHeight)
+            height = g_screenHeight;
+        Log("bpl %d, width %d\n", header.m_bytesPerLine, width);
+        int bytesPerLine = header.m_bytesPerLine;
+        int rowCount = height;
+        if (height >= g_screenHeight)
+            rowCount = g_screenHeight;
+        IDirectDrawSurface* surface;
+        int pitch;
+        BYTE* pixels;
+        int color;
+        switch (screen)
+        {
+        case SCREEN_FRONT:
+            pitch = g_frontPitch;
+            surface = g_frontSurface;
+            break;
+        case SCREEN_BACK:
+            pitch = g_backPitch;
+            surface = g_backSurface;
+            break;
+        case SCREEN_BUFFER:
+            pitch = g_bufferPitch;
+            surface = g_bufferScreen;
+            break;
+        default:
+            FatalError(" %s(%d) : unidentified focus error (%d).\n", SOURCE, 167, screen);
+            break;
+        }
+        RestoreSurface(surface);
+        READ_PIXELS(LockScreen(screen), UnlockScreen(screen, pixels))
+    }
+    if ((flags & (PICTURE_PALETTE | PICTURE_SHOW_PALETTE)) == (PICTURE_PALETTE | PICTURE_SHOW_PALETTE))
+        SetPaletteColors(g_palette, 0, PALETTE_SIZE);
+    CloseFile(file);
+    return 0;
+}
 
 // A file that is no PCX file gives a surface that was never set: a bug of the original.
 // FUNCTION: SPEL 0x004948f0
