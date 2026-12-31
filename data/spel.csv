@@ -4571,7 +4571,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004c9477|80|library||__vsnprintf|library|||||
 004c94c7|165|library||___initstdio|library|||||
 004c956c|36|library||||||||
-004c9580|204|library||_strchr|library|||||
+004c9590|188|library||_strchr|library|||||
 004c964c|45|library||__cinit|library|||||
 004c9679|17|library||_exit|library|||||
 004c968a|17|library||__exit|library|||||
@@ -4656,7 +4656,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004cc996|35|library||__cftof_g|library|||||
 004cc9b9|81|library||__cfltcvt|library|||||
 004cca0a|37|library||__shift|library|||||
-004cca30|224|library||__except_handler3|library|||||
+004cca38|216|library||__except_handler3|library|||||
 004ccb10|86|library||?_inconsistency@@YAXXZ|library|||||
 004ccb66|81|library||||||||
 004ccbb7|5|library||||||||
@@ -4706,7 +4706,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004cf550|104|library||__aulldiv|library|||||
 004cf5b8|217|library||__filbuf|library|||||
 004cf691|502|library||__read|library|||||
-004cf890|519|library||__fFEXP|library|||||
+004cf8a1|502|library||__fFEXP|library|||||
 004cfa97|304|library||__powhlp|library|||||
 004cfbc7|101|library||__d_inttype|library|||||
 004cfc30|132|library||_strcmp|library|||||

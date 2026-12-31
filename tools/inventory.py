@@ -86,7 +86,8 @@ def inventory(name):
     funcs = {}
     for a, size in found.items():
         i = bisect_right(exact, a) - 1
-        if i < 0 or a >= exact[i] + symbols[exact[i]][0]:
+        # What runs on into a library function is the bytes in front of it, such as the tag of exsup3.obj.
+        if (i < 0 or a >= exact[i] + symbols[exact[i]][0]) and not any(a < b < a + size for b in exact[i + 1:i + 2]):
             funcs[a] = size
     funcs.update({a: s for a, (s, _) in symbols.items() if a < conf['funclets']})
 

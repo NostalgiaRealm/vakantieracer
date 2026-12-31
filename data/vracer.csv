@@ -34,7 +34,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004027b0|427|library||__ioinit|library|||||
 0040295b|60|library||__heap_init|library|||||
 00402998|238|library||__global_unwind2|library|||||
-00402a88|224|library||__except_handler3|library|||||
+00402a90|216|library||__except_handler3|library|||||
 00402b68|57|library||__FF_MSGBANNER|library|||||
 00402ba1|339|library||__NMSG_WRITE|library|||||
 00402cf4|154|library||__lseek|library|||||
@@ -101,6 +101,7 @@ address|size|region|hint|symbol|type|near|calls|twin|suggested|purpose
 004053b9|96|library||__mbsrchr|library|||||
 00405419|479|library||__dospawn|library|||||
 004055f8|516|library||__cenvarg|library|||||
-00405800|204|library||_strchr|library|||||
+00405800|5|library||||||||
+00405810|188|library||_strchr|library|||||
 004058d0|39|library||_strrchr|library|||||
 00407f44|4|library||_errno|global|||||

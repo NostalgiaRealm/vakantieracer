@@ -30,7 +30,8 @@ MIN = 8
 
 def blocks(libpath):
     """Every code section of every member: (member, section name, bytes, reloc mask, function
-    names, [(offset, symbol name) of each rel32 relocation])."""
+    names, [(offset, symbol name) of each rel32 relocation]). A block starts at its first function:
+    strchr.obj and exsup3.obj have other bytes in front of it."""
     for member, data in coff.lib_members(open(libpath, 'rb').read()):
         try:
             ob = coff.Obj(data)
@@ -40,16 +41,20 @@ def blocks(libpath):
         for k, sec in enumerate(ob.sections):
             if not sec or not sec.code or len(sec.data) < MIN:
                 continue
-            mask = bytearray(len(sec.data))
+            start = min((f[2] for f in funcs if f[1] == k), default=0)
+            data = sec.data[start:]
+            mask = bytearray(len(data))
             calls = []
             for off, si, typ in sec.relocs:
+                if (off := off - start) < 0:
+                    continue
                 for j in range(4):
                     if off + j < len(mask):
                         mask[off + j] = 1
                 if typ == coff.REL_REL32:
                     calls.append((off, ob.symbols[si].name))
             names = [f[0] for f in funcs if f[1] == k]
-            yield member, sec.name, bytes(sec.data), bytes(mask), names, calls
+            yield member, sec.name, bytes(data), bytes(mask), names, calls
 
 
 def anchor(buf, mask):
