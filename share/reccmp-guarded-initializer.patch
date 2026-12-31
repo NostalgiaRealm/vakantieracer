@@ -1,0 +1,71 @@
+diff -ru -x __pycache__ a/reccmp/analysis/crt_startup.py reccmp/analysis/crt_startup.py
+--- a/reccmp/analysis/crt_startup.py	2026-12-31 11:28:00.444301903 +0100
++++ b/reccmp/analysis/crt_startup.py	2026-12-31 11:33:39.622750538 +0100
+@@ -74,6 +74,28 @@
+     """Maps the array entry to the address of the destructor that its initializer
+     registers with atexit, if any."""
+ 
++    guarded_setters: dict[int, int] = field(default_factory=dict)
++    """Maps the array entry of a guarded initializer to its atexit setter."""
++
++
++GUARDED_PATTERN = re.compile(
++    rb"\x8a\x0d(.{4})\xb0\x01\x84\xc8\x75\x08\x0a\xc8\x88\x0d\1\xe9(.{4})", re.DOTALL
++)
++"""Observed pattern for a static member of a class template: test and set the
++guard bit, then jump to the atexit setter in both cases (VC6, for example
++std::ctype<unsigned short>::id)."""
++
++
++def read_guarded_setter(binfile: Image, addr: int) -> int | None:
++    """If the function at the given address is a guarded initializer, return the
++    address of the atexit setter that it jumps to."""
++    match = GUARDED_PATTERN.match(binfile.read(addr, 25))
++    if match is None:
++        return None
++
++    (displacement,) = struct.unpack("<i", match.group(2))
++    return addr + match.end() + displacement
++
+ 
+ def read_crt_array(binfile: Image, span: range) -> Iterator[int]:
+     """Read 4-byte (dword) pointers from the specified range.
+@@ -213,6 +235,10 @@
+         if function_set:
+             array.function_set[addr] = function_set
+ 
++        setter = read_guarded_setter(binfile, addr)
++        if setter is not None:
++            array.guarded_setters[addr] = setter
++
+         # The destructor is registered by the last function in the set
+         # (the atexit setter, or the initializer if there is no setter).
+         # If the entry is not a thunk, the entry itself is the initializer.
+@@ -522,6 +548,11 @@
+             # Neither side used a thunk pattern, just match the entries directly.
+             matches.append((orig_entry, recomp_entry))
+ 
++        orig_setter = orig_array.guarded_setters.get(orig_entry)
++        recomp_setter = recomp_array.guarded_setters.get(recomp_entry)
++        if orig_setter is not None and recomp_setter is not None:
++            matches.append((orig_setter, recomp_setter))
++
+     return matches
+ 
+ 
+diff -ru -x __pycache__ a/reccmp/compare/analyze.py reccmp/compare/analyze.py
+--- a/reccmp/compare/analyze.py	2026-12-31 11:28:00.450545801 +0100
++++ b/reccmp/compare/analyze.py	2026-12-31 11:33:19.585570774 +0100
+@@ -58,10 +58,12 @@
+             base_name = get_crt_function_name(array_type)
+             for entry in array.entries:
+                 destructor = array.destructors.get(entry)
++                setter = array.guarded_setters.get(entry)
+                 for addr in (
+                     entry,
+                     *array.function_set.get(entry, ()),
+                     *((destructor,) if destructor is not None else ()),
++                    *((setter,) if setter is not None else ()),
+                 ):
+                     batch.set(
+                         image_id,
