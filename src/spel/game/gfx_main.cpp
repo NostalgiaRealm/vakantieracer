@@ -6,6 +6,7 @@
 // FatalError gets the path and the line of the original source, so they are written out here.
 #include <stdarg.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "../dxdraw/clipblit.h"
 #include "../dxdraw/initlib.h"
@@ -16,7 +17,13 @@
 #include "menuanim.h"
 #include "settings.h"
 
-void DrawDashboard(); // 0x0042c660
+extern DDPIXELFORMAT g_screenFormat; // 0x005907a0
+
+void DrawDashboard();                                 // 0x0042c660
+int LoadPcx(int screen, const char* name, int flags); // 0x004944e0
+
+// 0x0048d980
+IDirectDrawSurface* LoadTga(const char* name, int* width, int* height, int capabilities, DDPIXELFORMAT* format);
 
 #define SOURCE "D:\\Work\\RED\\Game\\prog\\gfx_main.cpp"
 
@@ -156,10 +163,36 @@ void draw_2d_display()
     DrawDashboard();
 }
 
-// Not written yet. Without a function here DrawTranslucentItem gets other registers.
-// STUB: SPEL 0x0042d730
+// The picture that is shown while the race is loaded. The 0 behind the copied
+// name comes one place too late, a bug of the original. The names are shorter, so it does no harm.
+// FUNCTION: SPEL 0x0042d730
 void DrawWaitScreen(int focus, int stage)
 {
+    if (stage < 0 || stage >= MAX_STAGES)
+        FatalError("%s (%d) Incorrect pcx index: %d", SOURCE, 361, stage);
+    if (g_resolution < 0 || g_resolution > 5)
+        FatalError("%s (%d) Illegal value for game_info_display:%d", SOURCE, 367, g_resolution);
+    if (g_isPaletteMode)
+    {
+        Log("Loading wait screen for 8-bit mode\n");
+        LoadPcx(focus, g_waitScreens[stage], 25);
+    }
+    else
+    {
+        char name[64];
+        int width, height;
+        Log("Loading wait screen for 16-bit mode\n");
+        strncpy(name, g_waitScreens[stage], 14);
+        name[15] = '\0';
+        char* extension = strstr(name, ".");
+        if (extension)
+            *extension = '\0';
+        strcat(name, ".tga");
+        IDirectDrawSurface* picture = LoadTga(name, &width, &height, DDSCAPS_SYSTEMMEMORY, &g_screenFormat);
+        IDirectDrawSurface* screen = GetScreenSurface(focus);
+        CopySurface(picture, screen, 0, 0, width, height, 0, 0, width, height, 0);
+        picture->Release();
+    }
 }
 
 // FUNCTION: SPEL 0x0042d870
