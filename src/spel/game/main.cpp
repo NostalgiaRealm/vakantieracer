@@ -14,6 +14,7 @@
 #include <stdio.h>
 #include <windows.h>
 
+#include "../dxdraw/inifile.h"
 #include "../dxdraw/initlib.h"
 #include "../dxdraw/surface.h"
 #include "../engine/d3dlib.h"
@@ -25,6 +26,7 @@
 #include "ai_radio.h"
 #include "controls.h"
 #include "gm_body.h"
+#include "gm_config.h"
 #include "gm_rate.h"
 #include "lan_main.h"
 #include "script.h"
@@ -39,6 +41,10 @@ void CloseGame();                             // 0x004358e0
 void ClearFinished();                         // 0x00435a20
 void LoadGraphicsOptions();                   // 0x00436230
 void InitGame();                              // 0x00438820
+void StartRace();                             // 0x00439440
+void handle_game();                           // 0x004390a0
+void UpdateBonusEffects();                    // 0x0043d6a0
+void SaveScreenshot();
 void SetLog(int target, int enabled);         // 0x00491450
 void save_bmp(int unknown, const char* path); // 0x0049b930
 
@@ -141,6 +147,42 @@ void exit_main()
     Log("Exiting 2d skelet\n");
     CloseSkelet();
     Log("Ready\n");
+}
+
+// FUNCTION: SPEL 0x00441b00
+int WINAPI WinMain(HINSTANCE instance, HINSTANCE, LPSTR, int show)
+{
+    try
+    {
+        g_configFiles.RegisterSettings(1);
+        init_main(instance, show);
+        Log("'init_main' completed.\n");
+        Log("Calling 'start_game'");
+        StartRace();
+        Log("Entering main loop\n");
+        while (g_unk0x0054cb8e)
+        {
+            Log("Calling 'handle_game'\n");
+            handle_game();
+            UpdateBonusEffects();
+            Log("Calling 'handle_framecount_timing'\n");
+            CountFrame();
+            Log("Calling 'my_handle_win_msg'\n");
+            if (HandleGameMessages())
+                break;
+            if (IsKeyDown(VK_CONTROL) && IsKeyDown(VK_F10))
+                SaveScreenshot();
+            g_copRadio.Update();
+        }
+        Log("Exiting main loop");
+        Log("Calling 'exit main'\n");
+        exit_main();
+    }
+    catch (...)
+    {
+        FatalError("Unhandled exception!");
+    }
+    return 0;
 }
 
 // Saves the screen under the next number.

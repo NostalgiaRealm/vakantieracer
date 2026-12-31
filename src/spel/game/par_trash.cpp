@@ -1,16 +1,22 @@
 // Help for the particle systems, and the trash that flies up. Original file:
-// RED\Game\prog\Par_Trash.cpp. Only the function at 0x0044a0c0, which is not written yet, names it.
+// RED\Game\prog\Par_Trash.cpp. Only the function at 0x0044a0c0 names it.
 // The first functions lie between par_spark.cpp and this one, so the file is a guess for them.
 // CTrashEmitter and CreateTrashSystem are names from messages of the original, the other names are
 // ours.
 #include <math.h>
 #include <stdlib.h>
 
+#include "../dxdraw/initlib.h"
 #include "../engine/animsys.h"
+#include "../engine/d3dev.h"
 #include "../engine/mesh_list.h"
 #include "../engine/timing.h"
 #include "par_main.h"
 #include "par_trash.h"
+
+#define SOURCE "D:\\Work\\RED\\Game\\prog\\Par_Trash.cpp"
+
+void SetLog(int target, int enabled); // 0x00491450
 
 // VTABLE: SPEL 0x004e079c
 class CTrash : public CParticle
@@ -313,6 +319,42 @@ bool CTrashEmitter::DoUpdate(float time, float ground)
 void CTrashEmitter::Draw(D3DMATRIX matrix)
 {
     DoDraw(matrix);
+}
+
+// FUNCTION: SPEL 0x0044a0c0
+void CTrashEmitter::DoDraw(D3DMATRIX matrix)
+{
+    try
+    {
+        CTrash* particle = m_particles;
+        while (particle)
+        {
+            Vector3 position;
+            position.x = particle->GetPosition()->x;
+            position.y = particle->GetPosition()->y;
+            position.z = particle->GetPosition()->z;
+            D3DMATRIX world = m_matrix;
+            world._41 += position.x;
+            world._42 = position.y;
+            world._43 += position.z;
+            D3DMATRIX rotated = GetRotatedMatrix(world, particle->GetRotation());
+            g_d3dDevice.SetWorld(rotated);
+            particle->Draw();
+            particle = (CTrash*)particle->GetNext();
+        }
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 196);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CTrashEmitter->Draw(). (File: %s, Line: %s)\r\n", SOURCE, 204);
+        SetLog(0, 0);
+    }
 }
 
 // FUNCTION: SPEL 0x0044a250

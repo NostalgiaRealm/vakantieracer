@@ -1,7 +1,7 @@
 // The sparks that fly off when a car hits something. Original file: RED\Game\prog\par_spark.cpp.
-// Only the functions at 0x00448fb0 and 0x004492d0, which are not written yet, name it. The functions
-// before them lie between Par_Paper.cpp and this one, so for these the file is likely. CSparkEmitter,
-// CSparkParticle and CreateSparkSystem are names from messages of the original, the other names are ours.
+// Only the functions at 0x00448fb0 and 0x004492d0 name it. The functions before them lie between
+// Par_Paper.cpp and this one, so for these the file is likely. CSparkEmitter, CSparkParticle and
+// CreateSparkSystem are names from messages of the original, the other names are ours.
 #include <iostream>
 
 // GLOBAL: SPEL 0x0055addd
@@ -10,14 +10,22 @@
 // GLOBAL: SPEL 0x0055addc
 // _Wios_init
 
+#include "../dxdraw/initlib.h"
 #include "../engine/animsys.h"
 #include "../engine/collision.h"
+#include "../engine/d3dev.h"
+#include "../engine/material.h"
 #include "../engine/math3d.h"
 #include "../engine/object.h"
 #include "../engine/timing.h"
 #include "par_main.h"
 #include "par_trash.h"
 #include "plr_car.h"
+#include "settings.h"
+
+#define SOURCE "D:\\Work\\RED\\Game\\prog\\par_spark.cpp"
+
+void SetLog(int target, int enabled); // 0x00491450
 
 // VTABLE: SPEL 0x004e0788
 class CSparkParticle : public CParticle
@@ -51,6 +59,16 @@ private:
     CSparkParticle* m_particles;
 };
 #pragma pack(pop)
+
+// D3DLVERTEX without a constructor: with one, the array gets a loop that the original does not have.
+struct SparkVertex
+{
+    float x, y, z;
+    DWORD reserved;
+    DWORD color;
+    DWORD specular;
+    float tu, tv;
+};
 
 // As in par_trash.h, but for a whole angle. With the ones of math3d.h, which return a float, it does not match.
 inline double GetSine(int angle)
@@ -192,6 +210,42 @@ void CSparkEmitter::Draw(D3DMATRIX matrix)
     DoDraw(matrix);
 }
 
+// Every other spark is only the end of the one before it.
+// FUNCTION: SPEL 0x00448fb0
+void CSparkEmitter::DoDraw(D3DMATRIX matrix)
+{
+    try
+    {
+        if (g_unk0x0054cbc2)
+        {
+            g_materials[g_defaultMaterial]->SetTexture(m_texture);
+            g_d3dDevice.SetTexture(m_texture);
+        }
+        CSparkParticle* particle = m_particles;
+        while (particle)
+        {
+            D3DMATRIX world = m_matrix;
+            g_d3dDevice.SetWorld(world);
+            particle->Draw();
+            particle = (CSparkParticle*)particle->GetNext();
+            if (particle)
+                particle = (CSparkParticle*)particle->GetNext();
+        }
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 247);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CSparkEmitter->Draw(). (File: %s, Line: %s)\r\n", SOURCE, 255);
+        SetLog(0, 0);
+    }
+}
+
 // FUNCTION: SPEL 0x00449180
 CSparkParticle::CSparkParticle(float lifeTime, float mass, Vector3* speed, Vector3* position)
     : CParticle(lifeTime, mass, speed, position)
@@ -237,6 +291,58 @@ bool CSparkParticle::Update(float time)
 void CSparkParticle::Draw()
 {
     DoDraw();
+}
+
+// Does not match yet, only because the original has the text of SOURCE three times and our build has it once.
+// FUNCTION: SPEL 0x004492d0
+void CSparkParticle::DoDraw()
+{
+    try
+    {
+        SparkVertex vertices[4];
+        CParticle* next = GetNext();
+        vertices[0].x = next->m_position.x;
+        vertices[0].y = next->m_position.y;
+        vertices[0].z = next->m_position.z;
+        vertices[0].color = 0xffff0000;
+        vertices[0].tu = 0.98828125f;
+        vertices[0].tv = 0.98828125f;
+        vertices[1].x = next->m_position.x + 0.5f;
+        vertices[1].y = next->m_position.y;
+        vertices[1].z = next->m_position.z;
+        vertices[1].color = 0xffffff00;
+        vertices[1].tu = 0.98828125f;
+        vertices[1].tv = 0.98828125f;
+        if (next)
+        {
+            vertices[2].x = m_position.x;
+            vertices[2].y = m_position.y;
+            vertices[2].z = m_position.z;
+            vertices[2].color = (int)(m_alpha * 255.0f) << 24;
+            vertices[2].tu = 0.98828125f;
+            vertices[2].tv = 0.98828125f;
+            vertices[3].x = vertices[0].x;
+            vertices[3].y = vertices[0].y;
+            vertices[3].z = vertices[0].z;
+            vertices[3].color = 0xffff0000;
+            vertices[3].tu = 0.98828125f;
+            vertices[3].tv = 0.98828125f;
+            if (GetDevice()->DrawPrimitive(D3DPT_TRIANGLESTRIP, D3DVT_LVERTEX, vertices, 4, 0))
+                FatalError("%s (%d) DramPrimitive error\n", SOURCE, 368);
+        }
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 376);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CSparkParticle->DoDraw(). (File: %s, Line: %s)\r\n", SOURCE, 384);
+        SetLog(0, 0);
+    }
 }
 
 // FUNCTION: SPEL 0x00449480

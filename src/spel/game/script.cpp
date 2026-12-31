@@ -6,6 +6,7 @@
 #include "script.h"
 
 #include <io.h>
+#include <stdio.h>
 #include <string.h>
 
 #include "../dxdraw/initlib.h"
@@ -453,22 +454,69 @@ void BonusScript::Load()
     Load("bonus.dso");
 }
 
-// The next three call the function of the script that is called OnPickup_, OnFadeout_ or OnTurnoff_ and
-// the name of the bonus. The comparison of HandleBonus needs these stubs: without them the calls look
-// the same.
-// STUB: SPEL 0x0045be60
+// This and the next three call the function that the script has for an event of this kind of bonus. Only
+// this one stops the game when the script has no such function.
+// FUNCTION: SPEL 0x0045bc70
+void BonusScript::CallInit(int object, const std::string& name)
+{
+    char method[256];
+    sprintf(method, "OnInit_%s", name.c_str());
+    Log("fire bonus init [%s]\n", method);
+    try
+    {
+        if (!CallMethod(&object, "CBonus", method))
+            FatalError("%s[%d]: CBonus Event [%s] not found", SOURCE, 329, method);
+    }
+    catch (std::string message)
+    {
+        FatalError("DaviScript FireInitEvent Error %s\n", message.c_str());
+    }
+    Log("Done fire bonus init\n");
+}
+
+// FUNCTION: SPEL 0x0045be60
 void BonusScript::CallPickup(int object, const std::string& name)
 {
+    char method[256];
+    sprintf(method, "OnPickup_%s", name.c_str());
+    try
+    {
+        CallMethod(&object, "CBonus", method, ScriptArgs());
+    }
+    catch (std::string message)
+    {
+        FatalError("DaviScript FirePickupEvent Error %s\n", message.c_str());
+    }
 }
 
-// STUB: SPEL 0x0045c030
+// FUNCTION: SPEL 0x0045c030
 void BonusScript::CallFadeOut(int object, const std::string& name)
 {
+    char method[256];
+    sprintf(method, "OnFadeout_%s", name.c_str());
+    try
+    {
+        CallMethod(&object, "CBonus", method, ScriptArgs());
+    }
+    catch (std::string message)
+    {
+        FatalError("DaviScript FireFadeoutEvent Error %s\n", message.c_str());
+    }
 }
 
-// STUB: SPEL 0x0045c200
+// FUNCTION: SPEL 0x0045c200
 void BonusScript::CallTurnOff(int object, const std::string& name)
 {
+    char method[256];
+    sprintf(method, "OnTurnoff_%s", name.c_str());
+    try
+    {
+        CallMethod(&object, "CBonus", method, ScriptArgs());
+    }
+    catch (std::string message)
+    {
+        FatalError("DaviScript FireTurnoffEvent Error %s\n", message.c_str());
+    }
 }
 
 // Calls the function that the script has for each frame of this kind of bonus. The bonus keeps the

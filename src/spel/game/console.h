@@ -17,7 +17,7 @@ class Console
 public:
     Console();
     virtual ~Console();
-    virtual void Init(); // 0x00458090
+    virtual void Init();
 
     void BindKeys();
     CKeyboardDevice* GetKeyboard();
@@ -26,7 +26,7 @@ public:
     void AddLine(const std::string& line);
     void Execute();
     void HandleKeys();
-    void Update(); // 0x00458dc0
+    void Update();
     void Draw();
 
 protected:

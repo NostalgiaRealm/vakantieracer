@@ -1,4 +1,6 @@
 // The particle systems. Original file: RED\Game\prog\Par_Main.cpp. See the header for the names.
+#include <new>
+
 #include "../engine/animsys.h"
 #include "../engine/d3dev.h"
 #include "../engine/ifc_main.h"
@@ -6,6 +8,7 @@
 #include "../engine/obj_main.h"
 #include "par_main.h"
 #include "par_trash.h"
+#include "plr_car.h"
 #include "settings.h"
 
 // What throwing a text needs.
@@ -15,12 +18,310 @@
 #define SOURCE "D:\\Work\\RED\\Game\\prog\\Par_Main.cpp"
 
 void SetLog(int target, int enabled); // 0x00491450
+CEmitter* CreateSparkSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateLeafSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateMailSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreatePaperSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateTrashSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateBirdSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateDirtSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateDirtpieceSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateWaterSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle);
+CEmitter* CreateWaterwaveSystem(D3DMATRIX matrix, Vector3 velocity, Vector3 angle, int isLeft);
+CEmitter* CreateCarPartSystem(D3DMATRIX* matrix, Vector3* velocity, Vector3* angle);
 
 // The first emitter.
 // GLOBAL: SPEL 0x0055ada8
 CEmitter* g_emitters = 0;
 
-// The line is a number, but the texts of these messages ask for a string.
+// How many systems of each kind were made. Nothing reads these.
+// GLOBAL: SPEL 0x0055adac
+int g_leafSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adb0
+int g_mailSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adb4
+int g_sparkSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adb8
+int g_trashSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adbc
+int g_particleSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adc0
+int g_birdSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adc4
+int g_paperSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adc8
+int g_carPartSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055adcc
+int g_dirtSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055add0
+int g_dirtpieceSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055add4
+int g_waterSystemCount = 0;
+
+// GLOBAL: SPEL 0x0055add8
+int g_waterwaveSystemCount = 0;
+
+// The line is a number, but the texts of all messages in the catch blocks ask for a string.
+// Kind 0 is the system without a class of its own. Does not match yet, only because the original has the
+// text of SOURCE more than once and our build has it once.
+// FUNCTION: SPEL 0x004462d0
+bool CreateParticleSystem(int kind, D3DMATRIX matrix, Vector3 velocity, Vector3 angle)
+{
+    bool isAdded = true;
+    try
+    {
+        if (!g_particles)
+            return false;
+        if (!CanAddEmitter(g_emitters))
+            return false;
+        CEmitter* emitter;
+        switch (kind)
+        {
+        case 0:
+        {
+            Vector3 speed;
+            speed.x = (float)(GetCosine(angle.y) * velocity.x - (GetSine(angle.y)) * velocity.z);
+            speed.y = 0.0f;
+            speed.z = (float)((GetSine(angle.y)) * velocity.x + GetCosine(angle.y) * velocity.z);
+            Vector3 direction;
+            direction.x = speed.x;
+            direction.y = 0.0f;
+            direction.z = speed.z;
+            NormalizeVector(&direction);
+            if (g_emitters)
+                g_emitters->Add(1, matrix, speed);
+            else
+            {
+                g_emitters = new CEmitter(10, matrix, speed, &direction);
+                ShowError(g_emitters != 0, "%s (%d) Not enough mem for new particle.", SOURCE, 90);
+            }
+            g_particleSystemCount++;
+            break;
+        }
+        case PARTICLES_SPARK:
+            emitter = CreateSparkSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_sparkSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateSparkSystem failed";
+            }
+            break;
+        case PARTICLES_LEAF:
+            emitter = CreateLeafSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_leafSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateLeafSystem failed";
+            }
+            break;
+        case PARTICLES_MAIL:
+            emitter = CreateMailSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_mailSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateMailSystem failed";
+            }
+            break;
+        case PARTICLES_PAPER:
+            emitter = CreatePaperSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_paperSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreatePaperSystem failed";
+            }
+            break;
+        case PARTICLES_TRASH:
+            emitter = CreateTrashSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_trashSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateTrashSystem failed";
+            }
+            break;
+        case PARTICLES_BIRD:
+            emitter = CreateBirdSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_birdSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateBirdSystem failed";
+            }
+            break;
+        case PARTICLES_DIRT:
+            emitter = CreateDirtSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_dirtSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateDirtSystem failed";
+            }
+            break;
+        case PARTICLES_DIRTPIECE:
+            emitter = CreateDirtpieceSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_dirtpieceSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateDirtpieceSystem failed";
+            }
+            break;
+        case PARTICLES_WATER:
+            emitter = CreateWaterSystem(matrix, velocity, angle);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_waterSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateWaterSystem failed";
+            }
+            break;
+        case PARTICLES_WAVE_LEFT:
+            emitter = CreateWaterwaveSystem(matrix, velocity, angle, 1);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_waterwaveSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateWaterwaveSystem failed";
+            }
+            break;
+        case PARTICLES_WAVE_RIGHT:
+            emitter = CreateWaterwaveSystem(matrix, velocity, angle, 0);
+            if (emitter)
+            {
+                if (!g_emitters)
+                    g_emitters = emitter;
+                else if (!g_emitters->Add(emitter))
+                    isAdded = false;
+                g_waterwaveSystemCount++;
+            }
+            else
+            {
+                isAdded = false;
+                throw "CreateWaterwaveSystem failed";
+            }
+            break;
+        case PARTICLES_CAR_PART:
+            if (g_hitForce > 30.0f)
+            {
+                emitter = CreateCarPartSystem(&matrix, &velocity, &angle);
+                if (emitter)
+                {
+                    if (!g_emitters)
+                        g_emitters = emitter;
+                    else if (!g_emitters->Add(emitter))
+                        isAdded = false;
+                    g_carPartSystemCount++;
+                }
+                else
+                {
+                    isAdded = false;
+                    throw "CreateCarPartSystem failed";
+                }
+                break;
+            }
+        default:
+            isAdded = false;
+        }
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 477);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CreateParticleSystem (File: %s, Line: %s)\r\n", SOURCE, 485);
+        SetLog(0, 0);
+    }
+    return isAdded;
+}
+
 // FUNCTION: SPEL 0x00446d80
 void UpdateParticleSystems(float time, D3DMATRIX matrix)
 {
@@ -85,6 +386,28 @@ void DrawParticleSystems(D3DMATRIX matrix)
     {
         SetLog(0, 1);
         Log("GD EXCEPTION: Unknown exception in DrawParticleSystems (File: %s, Line: %s)\r\n", SOURCE, 610);
+        SetLog(0, 0);
+    }
+}
+
+// FUNCTION: SPEL 0x00446f90
+void DeleteParticleSystems()
+{
+    try
+    {
+        while (g_emitters)
+            g_emitters = g_emitters->Remove();
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 629);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in DeleteParticleSystems (File: %s, Line: %s)\r\n", SOURCE, 637);
         SetLog(0, 0);
     }
 }
@@ -400,6 +723,42 @@ void CEmitter::Add(int count, D3DMATRIX matrix, Vector3 speed)
     m_next->m_next = next;
     if (next)
         next->m_previous = m_next;
+}
+
+// <new> is needed: it tells the compiler that delete throws nothing.
+// FUNCTION: SPEL 0x004478f0
+CEmitter* CEmitter::Remove()
+{
+    CEmitter* first = 0;
+    try
+    {
+        RemoveParticles();
+        if (m_previous)
+        {
+            m_previous->m_next = m_next;
+            first = this;
+            while (first->m_previous)
+                first = first->m_previous;
+        }
+        else
+            first = m_next;
+        if (m_next)
+            m_next->m_previous = m_previous;
+        delete this;
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 1159);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CEmitter.Remove (File: %s, Line: %s)\r\n", SOURCE, 1167);
+        SetLog(0, 0);
+    }
+    return first;
 }
 
 // FUNCTION: SPEL 0x00447a10

@@ -1,16 +1,23 @@
 // The pieces of dirt that fly up. Original file: RED\Game\prog\Par_Dirtpieces.cpp. Only the
-// function at 0x004441a0, which is not written yet, names it; for the others the file is likely.
+// function at 0x004441a0 names it; for the others the file is likely.
 // CDirtpieceEmitter and CreateDirtpieceSystem are names from messages of the original, the other names
 // are ours.
 #include <math.h>
 
+#include "../dxdraw/initlib.h"
 #include "../engine/animsys.h"
+#include "../engine/d3dev.h"
+#include "../engine/d3dutils.h"
 #include "../engine/mesh_list.h"
 #include "../engine/object.h"
 #include "../engine/timing.h"
 #include "par_main.h"
 #include "par_trash.h"
 #include "plr_car.h"
+
+#define SOURCE "D:\\Work\\RED\\Game\\prog\\Par_Dirtpieces.cpp"
+
+void SetLog(int target, int enabled); // 0x00491450
 
 // VTABLE: SPEL 0x004e0728
 class CDirtpiece : public CParticle
@@ -139,6 +146,43 @@ bool CDirtpieceEmitter::DoUpdate(float time, float ground)
 void CDirtpieceEmitter::Draw(D3DMATRIX matrix)
 {
     DoDraw(matrix);
+}
+
+// FUNCTION: SPEL 0x004441a0
+void CDirtpieceEmitter::DoDraw(D3DMATRIX matrix)
+{
+    try
+    {
+        CDirtpiece* particle = m_particles;
+        while (particle)
+        {
+            Vector3 position;
+            position.x = particle->GetPosition()->x;
+            position.y = particle->GetPosition()->y;
+            position.z = particle->GetPosition()->z;
+            D3DMATRIX world = m_matrix;
+            world._41 += position.x;
+            world._42 = position.y;
+            world._43 += position.z;
+            ScaleMatrix(world, particle->m_scale);
+            D3DMATRIX rotated = GetRotatedMatrix(world, particle->GetRotation());
+            g_d3dDevice.SetWorld(rotated);
+            particle->Draw();
+            particle = (CDirtpiece*)particle->GetNext();
+        }
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 241);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CDirtpieceEmitter->Draw(). (File: %s, Line: %s)\r\n", SOURCE, 249);
+        SetLog(0, 0);
+    }
 }
 
 // FUNCTION: SPEL 0x00444360

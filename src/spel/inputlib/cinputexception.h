@@ -14,6 +14,7 @@ class CInputException : public std::exception
 public:
     CInputException(const std::string& message); // 0x004b4980
 
+    const std::string& GetText() const { return m_message; }
     std::string m_message;
 };
 

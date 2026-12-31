@@ -23,7 +23,7 @@ public:
 
     void Load(std::string file); // 0x0045b920
     void Load();
-    void CallInit(int object, const std::string& name); // 0x0045bc70
+    void CallInit(int object, const std::string& name);
     void CallPickup(int object, const std::string& name);
     void CallFadeOut(int object, const std::string& name);
     void CallTurnOff(int object, const std::string& name);

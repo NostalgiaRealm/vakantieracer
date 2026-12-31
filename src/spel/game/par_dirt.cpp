@@ -4,6 +4,8 @@
 #include <math.h>
 
 #include "../engine/animsys.h"
+#include "../engine/d3dev.h"
+#include "../engine/d3dutils.h"
 #include "../engine/mesh_list.h"
 #include "../engine/object.h"
 #include "../engine/timing.h"
@@ -134,6 +136,33 @@ bool CDirtEmitter::DoUpdate(float time, float ground)
 void CDirtEmitter::Draw(D3DMATRIX matrix)
 {
     DoDraw(matrix);
+}
+
+// FUNCTION: SPEL 0x00443990
+void CDirtEmitter::DoDraw(D3DMATRIX matrix)
+{
+    try
+    {
+        CDirt* particle = m_particles;
+        while (particle)
+        {
+            D3DMATRIX world = m_matrix;
+            world._41 += particle->GetPosition()->x;
+            world._42 = particle->GetPosition()->y;
+            world._43 += particle->GetPosition()->z;
+            ScaleMatrix(world, particle->m_scale);
+            D3DMATRIX rotated = GetRotatedMatrix(world, particle->GetRotation());
+            g_d3dDevice.SetWorld(rotated);
+            particle->Draw();
+            particle = (CDirt*)particle->GetNext();
+        }
+    }
+    catch (const char* message)
+    {
+    }
+    catch (...)
+    {
+    }
 }
 
 // FUNCTION: SPEL 0x00443ae0

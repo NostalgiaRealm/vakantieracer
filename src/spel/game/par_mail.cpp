@@ -1,11 +1,17 @@
-// The mail that flies up. Original file: RED\Game\prog\Par_Mail.cpp. Only the function at 0x00445f80,
-// which is not written yet, names it; for the others the file is likely. CMailEmitter and
+// The mail that flies up. Original file: RED\Game\prog\Par_Mail.cpp. Only the function at 0x00445f80
+// names it; for the others the file is likely. CMailEmitter and
 // CreateMailSystem are names from messages of the original, the other names are ours.
+#include "../dxdraw/initlib.h"
 #include "../engine/animsys.h"
+#include "../engine/d3dev.h"
 #include "../engine/mesh_list.h"
 #include "../engine/timing.h"
 #include "par_main.h"
 #include "par_trash.h"
+
+#define SOURCE "D:\\Work\\RED\\Game\\prog\\Par_Mail.cpp"
+
+void SetLog(int target, int enabled); // 0x00491450
 
 // VTABLE: SPEL 0x004e0754
 class CLetter : public CParticle
@@ -121,6 +127,42 @@ bool CMailEmitter::DoUpdate(float time, float ground)
 void CMailEmitter::Draw(D3DMATRIX matrix)
 {
     DoDraw(matrix);
+}
+
+// FUNCTION: SPEL 0x00445f80
+void CMailEmitter::DoDraw(D3DMATRIX matrix)
+{
+    try
+    {
+        CLetter* particle = m_particles;
+        while (particle)
+        {
+            Vector3 position;
+            position.x = particle->GetPosition()->x;
+            position.y = particle->GetPosition()->y;
+            position.z = particle->GetPosition()->z;
+            D3DMATRIX world = m_matrix;
+            world._41 += position.x;
+            world._42 = position.y;
+            world._43 += position.z;
+            D3DMATRIX rotated = GetRotatedMatrix(world, particle->GetRotation());
+            g_d3dDevice.SetWorld(rotated);
+            particle->Draw();
+            particle = (CLetter*)particle->GetNext();
+        }
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 181);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CMailEmitter->Draw(). (File: %s, Line: %s)\r\n", SOURCE, 189);
+        SetLog(0, 0);
+    }
 }
 
 // FUNCTION: SPEL 0x00446110

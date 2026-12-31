@@ -1,11 +1,17 @@
 // The paper that flies up. Original file: RED\Game\prog\Par_Paper.cpp. Only the function at
-// 0x004483e0, which is not written yet, names it; for the others the file is likely. CPaperEmitter
+// 0x004483e0 names it; for the others the file is likely. CPaperEmitter
 // and CreatePaperSystem are names from messages of the original, the other names are ours.
+#include "../dxdraw/initlib.h"
 #include "../engine/animsys.h"
+#include "../engine/d3dev.h"
 #include "../engine/mesh_list.h"
 #include "../engine/timing.h"
 #include "par_main.h"
 #include "par_trash.h"
+
+#define SOURCE "D:\\Work\\RED\\Game\\prog\\Par_Paper.cpp"
+
+void SetLog(int target, int enabled); // 0x00491450
 
 // VTABLE: SPEL 0x004e0778
 class CPaper : public CParticle
@@ -128,6 +134,42 @@ bool CPaperEmitter::DoUpdate(float time, float ground)
 void CPaperEmitter::Draw(D3DMATRIX matrix)
 {
     DoDraw(matrix);
+}
+
+// FUNCTION: SPEL 0x004483e0
+void CPaperEmitter::DoDraw(D3DMATRIX matrix)
+{
+    try
+    {
+        CPaper* particle = m_particles;
+        while (particle)
+        {
+            Vector3 position;
+            position.x = particle->GetPosition()->x;
+            position.y = particle->GetPosition()->y;
+            position.z = particle->GetPosition()->z;
+            D3DMATRIX world = m_matrix;
+            world._41 += position.x;
+            world._42 = position.y;
+            world._43 += position.z;
+            D3DMATRIX rotated = GetRotatedMatrix(world, particle->GetRotation());
+            g_d3dDevice.SetWorld(rotated);
+            particle->Draw();
+            particle = (CPaper*)particle->GetNext();
+        }
+    }
+    catch (const char* message)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: %s (File: %s, Line: %s)\r\n", message, SOURCE, 189);
+        SetLog(0, 0);
+    }
+    catch (...)
+    {
+        SetLog(0, 1);
+        Log("GD EXCEPTION: Unknown exception in CPaperEmitter->Draw(). (File: %s, Line: %s)\r\n", SOURCE, 197);
+        SetLog(0, 0);
+    }
 }
 
 // FUNCTION: SPEL 0x00448570

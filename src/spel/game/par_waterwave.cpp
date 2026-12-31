@@ -4,6 +4,8 @@
 #include <math.h>
 
 #include "../engine/animsys.h"
+#include "../engine/d3dev.h"
+#include "../engine/d3dutils.h"
 #include "../engine/mesh_list.h"
 #include "../engine/object.h"
 #include "../engine/timing.h"
@@ -142,6 +144,33 @@ bool CWaterwaveEmitter::DoUpdate(float time, float ground)
 void CWaterwaveEmitter::Draw(D3DMATRIX matrix)
 {
     DoDraw(matrix);
+}
+
+// FUNCTION: SPEL 0x0044b170
+void CWaterwaveEmitter::DoDraw(D3DMATRIX matrix)
+{
+    try
+    {
+        CWaterdrop* particle = m_particles;
+        while (particle)
+        {
+            D3DMATRIX world = m_matrix;
+            world._41 += particle->GetPosition()->x;
+            world._42 = particle->GetPosition()->y;
+            world._43 += particle->GetPosition()->z;
+            ScaleMatrix(world, particle->m_scale);
+            D3DMATRIX rotated = GetRotatedMatrix(world, particle->GetRotation());
+            g_d3dDevice.SetWorld(rotated);
+            particle->Draw();
+            particle = (CWaterdrop*)particle->GetNext();
+        }
+    }
+    catch (const char* message)
+    {
+    }
+    catch (...)
+    {
+    }
 }
 
 // FUNCTION: SPEL 0x0044b2c0

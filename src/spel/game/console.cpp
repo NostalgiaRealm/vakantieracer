@@ -13,6 +13,7 @@
 #include "../davisupportlib/format.h"
 #include "../dxdraw/font.h"
 #include "../dxdraw/initlib.h"
+#include "../inputlib/cinputexception.h"
 #include "../inputlib/cinputmanager.h"
 #include "settings.h"
 
@@ -48,6 +49,20 @@ void Console::BindKeys()
     GetInputManager()->BindCommand("Console_Return", "CM_KEYB_RETURN", "keyboard0");
     GetInputManager()->BindCommand("Console_Up", "CM_KEYB_UP", "keyboard0");
     GetInputManager()->BindCommand("Console_Down", "CM_KEYB_DOWN", "keyboard0");
+}
+
+// FUNCTION: SPEL 0x00458090
+void Console::Init()
+{
+    try
+    {
+        m_keyboard = (CKeyboardDevice*)GetInputManager()->GetDevice("keyboard0");
+        BindKeys();
+    }
+    catch (CInputException exception)
+    {
+        FatalError(exception.GetText().c_str());
+    }
 }
 
 // FUNCTION: SPEL 0x004581a0
@@ -177,6 +192,25 @@ void Console::HandleKeys()
         if (m_current >= m_lines.GetCount())
             m_current = m_lines.GetCount() - 1;
         m_input = m_lines[m_current];
+    }
+}
+
+// FUNCTION: SPEL 0x00458dc0
+void Console::Update()
+{
+    try
+    {
+        UpdateActive();
+        if (m_isActive)
+        {
+            ReadInput();
+            HandleKeys();
+            Draw();
+        }
+    }
+    catch (CInputException exception)
+    {
+        FatalError(exception.GetText().c_str());
     }
 }
 

@@ -17,6 +17,7 @@ enum ControlsKind
 class Mouse
 {
 public:
+    void Init();
     Vector3 GetMovement();
     Vector3 GetPosition();
 
@@ -42,11 +43,10 @@ public:
     void BindAnalogJoystick();
     void Bind(int kind);
     void ReadSettings();
-    void Init(void* instance); // 0x00455ff0
+    void Init(void* instance);
     void Delete();
     void Shutdown();
 
-    void UpdateDevices(); // 0x00456fa0
     void UpdateButtons(int object);
     int GetThrottle(bool isPressed);
     int GetBrake(bool isPressed);
@@ -54,7 +54,8 @@ public:
     void UpdatePedals(int object);
     void UpdateStick(int object);
     void Update(int object);
-    void HandleInput(int object); // 0x00456f00
+    void HandleInput(int object);
+    void UpdateDevices();
 
     bool IsHornPressed();
 
