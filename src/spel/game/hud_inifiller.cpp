@@ -8,6 +8,16 @@
 
 #define SOURCE "D:\\Work\\RED\\Game\\prog\\Hud_IniFiller.cpp"
 
+// The original has a text "" in these places. They get names because reccmp cannot compare an empty text.
+// GLOBAL: SPEL 0x00563988
+static char s_noVisible[] = "";
+// GLOBAL: SPEL 0x0056398c
+static char s_noAlignment[] = "";
+// GLOBAL: SPEL 0x00563990
+static char s_noWidth[] = "";
+// GLOBAL: SPEL 0x00563994
+static char s_defaultAlignment[] = "";
+
 // What the INI file can have.
 // GLOBAL: SPEL 0x004e0a38
 static const char* const SEPARATOR = ";";
@@ -159,8 +169,7 @@ void CHudIniFiller::FillVisible(CHudObject* object)
         object->SetVisible(true);
     else if (!_stricmp(text.c_str(), "false"))
         object->SetVisible(false);
-    // STRING: SPEL 0x00563988
-    else if (text != "")
+    else if (text != s_noVisible)
     {
         HUD_THROW(312, "Invalid Visible value for " + object->GetName() + " (" + text + ")");
     }
@@ -386,16 +395,14 @@ void CHudIniFiller::AddString(const std::string& name)
     FillStringPosition(string);
     FillObject(string);
     std::string alignment = ReadIniString(name, KEY_ALIGNMENT);
-    // STRING: SPEL 0x0056398c
-    if (alignment != "")
+    if (alignment != s_noAlignment)
     {
         int value = GetTextAlignment(alignment);
         string->SetAlignment(value);
     }
     string->SetText(ReadIniString(name, KEY_TEXT));
     float width;
-    // STRING: SPEL 0x00563990
-    if (ReadIniString(name, KEY_MAX_CHARACTER_WIDTH) != "")
+    if (ReadIniString(name, KEY_MAX_CHARACTER_WIDTH) != s_noWidth)
         width = ReadIniFloat(name, KEY_MAX_CHARACTER_WIDTH);
     else
         width = font->GetMaxWidth();
@@ -416,8 +423,7 @@ static int GetStringType(const std::string& text)
 // FUNCTION: SPEL 0x00465730
 static int GetTextAlignment(const std::string& text)
 {
-    // STRING: SPEL 0x00563994
-    if (!_stricmp(text.c_str(), ALIGNMENT_LEFT) || text == "")
+    if (!_stricmp(text.c_str(), ALIGNMENT_LEFT) || text == s_defaultAlignment)
         return 0;
     if (!_stricmp(text.c_str(), ALIGNMENT_CENTER))
         return 1;

@@ -4,11 +4,14 @@
 
 #include <string.h>
 
+// The original has a text "" here. It gets a name because reccmp cannot compare an empty text.
+// GLOBAL: SPEL 0x0056395c
+static char s_noName[] = "";
+
 // FUNCTION: SPEL 0x00459750
 RVar::RVar()
 {
-    // STRING: SPEL 0x0056395c
-    m_name = "";
+    m_name = s_noName;
     m_unk0x14 = false;
 }
 

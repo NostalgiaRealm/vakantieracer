@@ -37,6 +37,7 @@ You need the Visual C++ 6.0 Professional or Enterprise CD (the Standard edition 
 | Option | Evidence |
 |---|---|
 | `/O2` | CONFIRMED for the functions that match. `/O1`, `/Od` and `/O2 /Oy-` give other code for them; `/Ox` gives the same, so it is not ruled out |
+| `/Ox /Gy` for `src/spel/game` | CONFIRMED that `D:\Work\RED\Game\prog` was compiled without `/GF`, the part of `/O2` that keeps one copy of equal strings: `spel.dat` has the path of `Gm_ini.cpp` 25 times and that of `Ev_main.cpp` 24 times, as often as our source uses them, and `LoadRecords` (0x436550) uses four copies of `BEST TIMES`. The paths of the libraries (`dx3d`, `dxdraw`, `sound_lib`, `InputLib`, `Engine`) are there once per file, or twice. The option also changes code: five functions match only this way. SPECULATIVE: that the option was `/Ox`, and whether it had `/Gy`. We use `/Gy` because reccmp needs it to pair the start-up functions. `OPTIMIZE` in `tools/build/build.py` has the folders |
 | no `/G6` | CONFIRMED: `/G6` breaks `ChunkDistance` (`spel.dat` 0x4773c0) and `Road::GetRecord` (0x47b9f0) |
 | `/ML` | CONFIRMED: 342 blocks of `LIBC.LIB` are in `spel.dat` and 90 in `VRacer.exe`; of the multithreaded `LIBCMT.LIB` 253 and 59 |
 | `/GX`, `/GR` | LIKELY: `spel.dat` has exception handling code and run-time type information. No function that needs them matches yet |

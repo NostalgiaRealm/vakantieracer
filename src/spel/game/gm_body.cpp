@@ -110,7 +110,6 @@ char*GetProgramName()
     return g_settings.m_programName;
 }
 
-// Does not match yet. With /Ox instead of /O2 this gives the code of the original.
 // FUNCTION: SPEL 0x00433dd0
 void skelet2d_set_image_filename(const char* name)
 {

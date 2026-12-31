@@ -24,6 +24,9 @@ MSVC = ROOT / 'tools' / 'build' / 'msvc.sh'
 
 # docs/COMPILER.md has the evidence for each option.
 CFLAGS = ['/O2', '/ML', '/W3', '/Zi', '/DWIN32', '/DNDEBUG', '/D_WINDOWS']
+# Folders of src/ whose files were not compiled with /O2: the option that takes its place. The game's own
+# files keep every copy of a string, and the libraries keep one. /O2 is /Ox /Gy with /GF, which merges them.
+OPTIMIZE = {'spel/game': ['/Ox', '/Gy']}
 LIBS = ['kernel32.lib', 'user32.lib', 'gdi32.lib', 'winmm.lib', 'advapi32.lib']
 TARGETS = {
     'spel': {'exe': 'spel.exe', 'flags': [*CFLAGS, '/GX', '/GR'],
@@ -51,6 +54,12 @@ def local_includes(path, src, seen):
     return seen
 
 
+def options(cpp, flags):
+    """The compiler options of one source file."""
+    folder = cpp.parent.relative_to(ROOT / 'src').as_posix()
+    return [*OPTIMIZE.get(folder, ['/O2']), *(f for f in flags if f != '/O2')]
+
+
 def compile_one(cpp, src, out, flags):
     """Returns (object or None, message, was it compiled)."""
     rel = cpp.relative_to(src)
@@ -60,7 +69,7 @@ def compile_one(cpp, src, out, flags):
     if obj.exists() and obj.stat().st_mtime > newest:
         return obj, '', False
     # Each object gets its own program database: VC6 locks a shared one.
-    r = subprocess.run([str(MSVC), 'CL', '/c', *flags, '/I' + winpath(src), '/Fd' + winpath(obj.with_suffix('.pdb')),
+    r = subprocess.run([str(MSVC), 'CL', '/c', *options(cpp, flags), '/I' + winpath(src), '/Fd' + winpath(obj.with_suffix('.pdb')),
                         '/Fo' + winpath(obj), winpath(cpp)], capture_output=True, text=True)
     lines = [x for x in (r.stdout + r.stderr).splitlines() if x.strip() and x.strip() != cpp.name]
     msg = f'{rel}:\n' + '\n'.join(lines) if lines else ''
@@ -77,7 +86,7 @@ def build(name):
         print(f'{name}: no sources yet')
         return True
     # Objects hold absolute paths: start clean when the folder or the options change.
-    stamp, want = out / 'obj' / '.stamp', f'{ROOT}\n{conf["flags"]}'
+    stamp, want = out / 'obj' / '.stamp', f'{ROOT}\n{conf["flags"]}\n{OPTIMIZE}'
     if not stamp.exists() or stamp.read_text() != want:
         shutil.rmtree(out / 'obj', ignore_errors=True)
         (out / 'obj').mkdir(parents=True)

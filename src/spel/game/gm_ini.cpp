@@ -443,6 +443,8 @@ void LoadWaitScreens()
 {
     char key[12];
     char name[256];
+    const char* high = "wait_hi"; // the original has each of the two texts once
+    const char* low = "wait_lo";
 
     set_ini_filename(g_configFiles.Find("System Settings")->c_str());
     if (g_resolution < 0 || g_resolution > 5)
@@ -454,12 +456,12 @@ void LoadWaitScreens()
         if (g_isPaletteMode)
         {
             if (g_resolution == 1)
-                read_ini_string_setting("wait_hi", key, name, 199);
+                read_ini_string_setting(high, key, name, 199);
             else
-                read_ini_string_setting("wait_lo", key, name, 199);
+                read_ini_string_setting(low, key, name, 199);
         }
         else
-            read_ini_string_setting("wait_hi", key, name, 199);
+            read_ini_string_setting(high, key, name, 199);
         if (strlen(name) == 0)
             FatalError("%s (%d) No fname found for PCX! \n Etappe:%d Resolution: %d", SOURCE, 300, i, g_resolution);
         if ((int)strlen(name) >= 13)
