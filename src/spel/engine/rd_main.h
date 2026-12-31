@@ -42,7 +42,7 @@ public:
     int AddExtraVertex(D3DLVERTEX* vertex);
     void Load(const char* name);
     void LoadChunks(const char* path, const char* orderPath);
-    void LoadObjects(const char* path);
+    void LoadObjects(char* path);
     void Draw(int chunk, int range);
     void DrawChunks(int first, int last);
     int FindChunk(int chunk, Vector3 position);

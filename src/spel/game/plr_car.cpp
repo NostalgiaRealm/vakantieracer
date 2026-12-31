@@ -18,6 +18,7 @@
 #include "../engine/collision.h"
 #include "../engine/ifc_main.h"
 #include "../engine/math3d.h"
+#include "../engine/mesh.h"
 #include "../engine/object.h"
 #include "../engine/object3d.h"
 #include "../engine/timing.h"
@@ -65,7 +66,7 @@ void FUN_0043b070();
 void FUN_0043b080();
 void InitPlayerSounds();
 int player_handler(int object);
-void handle_mesh_damage(int object, Collision* collision); // 0x0043b0a0
+void handle_mesh_damage(int object, Collision* collision);
 void InitHitSounds();
 int GetHitDamage();
 int player_car_collision(int object);
@@ -550,6 +551,142 @@ void FUN_0043b080()
 // FUNCTION: SPEL 0x0043b090
 void FUN_0043b090()
 {
+}
+
+// Bends the part of a car's mesh where it was hit, at most once in a frame. The names of the variables with l_ are
+// in the messages. The message for the middle of the object misses a comma, a bug of the original.
+// FUNCTION: SPEL 0x0043b0a0
+void handle_mesh_damage(int object, Collision* collision)
+{
+    int corners[4] = {0, 1, 5, 4};
+    float l_x_max;
+    float l_x_min;
+    float l_z_max;
+    float l_z_min;
+
+    Log("Entering handle_mesh_damage(%d).\n", object);
+    if (g_objects[object].m_unk0xdc == -1)
+    {
+        Log("Object has no damage frames, returning...\n");
+        return;
+    }
+
+    Log("Checking for previous update in current frame...\n");
+    if (g_objects[object].m_unk0xd8 != g_frame)
+    {
+        Log("Storing current frame number.\n");
+        g_objects[object].m_unk0xd8 = g_frame;
+        Log("Getting original mesh.\n");
+        int mesh = g_objects[object].m_unk0xdc;
+        Log("Finding edges.\n");
+        for (int i = 0; i < 4; i++)
+        {
+            Vector3 corner = g_meshes[mesh].m_bounds.m_corners[corners[i]];
+            if (corner.x > 0.0f)
+                l_x_max = corner.x;
+            else
+                l_x_min = corner.x;
+            if (corner.z > 0.0f)
+                l_z_max = corner.z;
+            else
+                l_z_min = corner.z;
+        }
+        Log("Edges: l_x_max = %f, l_x_min = %f, l_z_max = %f, l_z_min = %f.\n", l_x_max, l_x_min, l_z_max, l_z_min);
+
+        Log("Other stuff.\n");
+        Log("Collision point: x = %f, z = %f.\n", collision->m_place.x, collision->m_place.z);
+        int l_width_zone = 0;
+        if (collision->m_place.x * 10.0f > l_x_max * 0.6f)
+            l_width_zone = 1;
+        if (collision->m_place.x * 10.0f < l_x_min * 0.6f)
+            l_width_zone = -1;
+        int l_height_zone = 0;
+        if (collision->m_place.z * 10.0f > l_z_max * 0.6f)
+            l_height_zone = 1;
+        if (collision->m_place.z * 10.0f < l_z_min * 0.6f)
+            l_height_zone = -1;
+        int l_zone = l_width_zone * 10 + l_height_zone;
+        Log("l_width_zone = %d, l_height_zone = %d, l_zone = %d.\n", l_width_zone, l_height_zone, l_zone);
+
+        float damage = GetHitDamage() * 0.01f;
+        Log("Determining area.\n");
+        Log("l_zone = %d.\n", l_zone);
+        int region;
+        switch (l_zone)
+        {
+        case -11:
+            Log("l_zone = %d.\n", l_zone);
+            region = 5;
+            damage *= 0.5f;
+            break;
+        case -10:
+            Log("l_zone = %d.\n", l_zone);
+            region = 6;
+            damage *= 0.5f;
+            break;
+        case -9:
+            Log("l_zone = %d.\n", l_zone);
+            region = 7;
+            damage *= 0.5f;
+            break;
+        case -1:
+            Log("l_zone = %d.\n", l_zone);
+            region = 4;
+            damage *= 0.5f;
+            break;
+        case 0:
+            Log("l_zone = %d.\n", l_zone);
+            FatalError("%s(%d): Impossible collision! (Center of object)." "D:\\Work\\RED\\Game\\prog\\plr_car.cpp", 974);
+            break;
+        case 1:
+            Log("l_zone = %d.\n", l_zone);
+            region = 0;
+            damage *= 0.5f;
+            break;
+        case 9:
+            Log("l_zone = %d.\n", l_zone);
+            region = 3;
+            damage *= 0.5f;
+            break;
+        case 10:
+            Log("l_zone = %d.\n", l_zone);
+            region = 2;
+            damage *= 0.5f;
+            break;
+        case 11:
+            Log("l_zone = %d.\n", l_zone);
+            region = 1;
+            damage *= 0.5f;
+            break;
+        default:
+            Log("l_zone = %d.\n", l_zone);
+            FatalError("%s(%d): Something went really wrong here! (l_zone = %d)", "D:\\Work\\RED\\Game\\prog\\plr_car.cpp", 1000, l_zone);
+            break;
+        }
+
+        Log("Applying regional damage to object %d, region %d, level %d.\n", object, region, 0);
+        if (object == g_playerObject)
+        {
+            g_playerDamageValues[region] += damage;
+            int level = g_objects[object].GetDamageLevelCount() * g_playerDamageValues[region];
+            g_objects[object].SetDamageMesh(region, level);
+            g_playerDamageMeshes[region] = level;
+        }
+        else if (g_hasOpponents)
+        {
+            int i;
+            for (i = 0; i < g_opponentCount; i++)
+                if (g_racers[i].m_object == object)
+                    break;
+            if (i != g_opponentCount)
+            {
+                g_racers[i].m_damageValues[region] += damage;
+                int level = g_objects[object].GetDamageLevelCount() * g_racers[i].m_damageValues[region];
+                g_objects[object].SetDamageMesh(region, level);
+                g_racers[i].m_damageMeshes[region] = level;
+            }
+        }
+    }
 }
 
 // The place of a hit is kept ten times as small. As an expression in the next function this does not match.

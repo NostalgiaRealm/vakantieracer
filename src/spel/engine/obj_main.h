@@ -39,6 +39,8 @@ extern AlphaObjects g_alphaObjects; // 0x00563a58
 
 int CreateObjectFromList(Vector3 position, Vector3 angle, int list, int item, int (*unk0x68)(int), int (*unk0x70)(int),
                          int state, int sample);
+int CreateObject(Vector3 position, Vector3 angle, int mesh, int texture, int (*unk0x68)(int), int (*unk0x70)(int),
+                 int state, int sample);
 void DeleteObjects();
 void DeleteObject(int index);
 void AddSubObject(int object, int list, int item, Vector3 position, Vector3 angle);

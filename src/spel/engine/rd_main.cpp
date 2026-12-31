@@ -20,8 +20,8 @@ FILE* OpenFileForReading(const char* name); // 0x004935d0
 void CloseFile(FILE* file);                 // 0x00493740
 void SetLog(int target, int enabled);       // 0x00491450
 void ShowNextStep();                        // 0x0042e2c0
-void PlaceObject(int unknown1, const char* name, const char* path, Vector3 angle, Vector3 position, int chunk,
-                 int unknown2, int unknown3); // 0x0043f1f0
+void PlaceObject(int type, const char* name, char* path, Vector3 angle, Vector3 position, int sample, int chunk,
+                 int hasOwnTexture); // 0x0043f1f0
 
 // GLOBAL: SPEL 0x00565b5c
 Road* g_loadedRoad;
@@ -294,7 +294,7 @@ void Road::LoadChunks(const char* path, const char* orderPath)
 }
 
 // FUNCTION: SPEL 0x0047c0b0
-void Road::LoadObjects(const char* path)
+void Road::LoadObjects(char* path)
 {
     FILE* file = OpenFileForReading(path);
     if (!file)
@@ -303,14 +303,14 @@ void Road::LoadObjects(const char* path)
     fread(&count, 4, 1, file);
     for (int i = 0; i < count; i++)
     {
-        int unk0x00;
-        int unk0x04;
+        int chunk;
+        int type;
         Vector3 position;
         Vector3 angle;
         char name[32];
-        int chunk;
-        fread(&unk0x00, 4, 1, file);
-        fread(&unk0x04, 4, 1, file);
+        int sample;
+        fread(&chunk, 4, 1, file);
+        fread(&type, 4, 1, file);
         fread(&position.x, 4, 1, file);
         fread(&position.y, 4, 1, file);
         fread(&position.z, 4, 1, file);
@@ -318,8 +318,8 @@ void Road::LoadObjects(const char* path)
         fread(&angle.y, 4, 1, file);
         fread(&angle.z, 4, 1, file);
         fread(name, 1, 32, file);
-        fread(&chunk, 4, 1, file);
-        PlaceObject(unk0x04, name, path, angle, position, chunk, unk0x00, m_unk0x9a);
+        fread(&sample, 4, 1, file);
+        PlaceObject(type, name, path, angle, position, sample, chunk, m_unk0x9a);
         Log("Currently loaded objects: %d of %d\n", i, count);
     }
     CloseFile(file);
