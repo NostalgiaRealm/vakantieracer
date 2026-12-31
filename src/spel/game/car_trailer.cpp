@@ -518,3 +518,6 @@ int HandleTrailer(int object)
     g_trailerRecords[trailer].Handle();
     return 0;
 }
+
+// SYNTHETIC: SPEL 0x0041ec30
+// Trailer::~Trailer
