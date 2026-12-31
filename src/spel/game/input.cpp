@@ -336,8 +336,7 @@ void Controls::BindAnalogJoystick()
     }
 }
 
-// data/spel.csv has the catch block as a function of its own (0x00455f0e), so the comparison misses
-// it here.
+// Does not match yet: the original has 16 bytes more on the stack, which it fills before the try.
 // FUNCTION: SPEL 0x00455e50
 void Controls::Bind(int kind)
 {

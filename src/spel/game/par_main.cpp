@@ -20,8 +20,7 @@ void SetLog(int target, int enabled); // 0x00491450
 // GLOBAL: SPEL 0x0055ada8
 CEmitter* g_emitters = 0;
 
-// The line is a number, but the texts of these messages ask for a string. This one and the next do
-// not match yet: data/spel.csv cuts them off at a catch block.
+// The line is a number, but the texts of these messages ask for a string.
 // FUNCTION: SPEL 0x00446d80
 void UpdateParticleSystems(float time, D3DMATRIX matrix)
 {

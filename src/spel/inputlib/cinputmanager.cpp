@@ -103,8 +103,6 @@ void CInputManager::AddCommandsOf(CInputDevice* device)
     }
 }
 
-// data/spel.csv has the catch block as a function of its own (0x004b0d52), so the comparison misses
-// it here.
 // FUNCTION: SPEL 0x004b0c40
 int CInputManager::CreateDevice(const std::string& creator)
 {

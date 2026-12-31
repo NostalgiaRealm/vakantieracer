@@ -18,6 +18,7 @@ import capstone
 from capstone import x86
 
 PAD = (0x90, 0xcc)
+FUNC_INFO = 0x19930520  # the first number of the tables for C++ exceptions
 # The prolog of a function with __try: push -1; push <scope table>; push <handler>; mov eax, fs:[0]
 SEH_PROLOG = re.compile(rb'\x6a\xff\x68(....)\x68....\x64\xa1\0\0\0\0', re.S)
 
@@ -35,7 +36,9 @@ class Analyzer:
         self.md.skipdata = False
         self.cache = {}
         self.fill_gaps = '--no-fill-gaps' not in sys.argv
-        self.except_blocks = self.read_scope_tables(try_end or self.tend)
+        self.catches = self.read_catches()
+        # The blocks that only a table points to, by the instruction that installs the table.
+        self.except_blocks = {**self.read_scope_tables(try_end or self.tend), **self.catches}
 
     def in_text(self, a):
         return self.tva <= a < self.tend
@@ -65,6 +68,38 @@ class Analyzer:
                 p, n = p + 12, n + 1
             out[at] = blocks
         return out
+
+    def read_catches(self):
+        """Find the C++ catch blocks: {address of the `push <stub>` in the prolog: [catch blocks]}.
+
+        A function with a try pushes a stub, `mov eax, <FuncInfo>; jmp __CxxFrameHandler`. Only the
+        tables behind the FuncInfo point to the catch blocks. They are part of the function: they
+        use its stack frame, and its PDB size includes them."""
+        out = {}
+        for m in re.finditer(rb'(?=\x68(....))', self.code, re.S):
+            stub = struct.unpack('<I', m[1])[0]
+            if not self.in_text(stub) or self.code[stub - self.tva] != 0xb8:
+                continue
+            info = self.pe.u32(stub + 1)
+            if info is None or self.pe.u32(info) != FUNC_INFO:
+                continue
+            tries, table = self.pe.u32(info + 12), self.pe.u32(info + 16)
+            blocks = []
+            for t in range(table, table + 20 * tries, 20):
+                count, handlers = self.pe.u32(t + 12), self.pe.u32(t + 16)
+                blocks += [self.pe.u32(handlers + 16 * k + 12) for k in range(count)]
+            if blocks:
+                out[self.tva + m.start()] = blocks
+        return out
+
+    def resumes(self, a):
+        """True for the `mov eax, <address>; ret` at the end of a catch block. The function goes on there."""
+        ins = self.insn(a)
+        if ins.bytes[0] != 0xb8:
+            return False
+        while (ins := self.insn(ins.address + ins.size)) is not None and ins.mnemonic == 'pop':
+            pass
+        return ins is not None and ins.mnemonic == 'ret'
 
     def insn(self, a):
         if a not in self.cache:
@@ -105,7 +140,11 @@ class Analyzer:
                 m = ins.mnemonic
                 if m in ('push', 'mov'):
                     for op in ins.operands:
-                        if op.type == x86.X86_OP_IMM and self.in_text(op.imm) and self.boundary(op.imm):
+                        if op.type != x86.X86_OP_IMM or not self.in_text(op.imm):
+                            continue
+                        if not seen.isdisjoint(self.catches) and self.resumes(a):
+                            blocks.add(op.imm); todo.append(op.imm)
+                        elif self.boundary(op.imm):
                             calls.add(op.imm)  # function address taken (callback)
                 if m == 'call':
                     op = ins.operands[0]

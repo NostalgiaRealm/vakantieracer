@@ -413,8 +413,6 @@ BonusScript::~BonusScript()
 }
 
 // Loads a compiled script. If its source file is there too, errors are shown.
-// data/spel.csv has the last catch block (0x0045baf0) and the end (0x0045bb07) as functions of their
-// own, so the comparison misses them here.
 // FUNCTION: SPEL 0x0045b920
 void BonusScript::Load(std::string file)
 {
