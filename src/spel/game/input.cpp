@@ -338,7 +338,6 @@ void Controls::BindAnalogJoystick()
     }
 }
 
-// Does not match yet: the original has 16 bytes more on the stack, which it fills before the try.
 // Nothing uses the text, but the original has one too.
 // FUNCTION: SPEL 0x00455e50
 void Controls::Bind(int kind)
@@ -619,8 +618,7 @@ void Controls::UpdateDevices()
     }
 }
 
-// The message has no values for its %s and %d, a bug of the original. Does not match yet, only because the
-// original has the text "mouse0" five times and our build has it once.
+// The message has no values for its %s and %d, a bug of the original.
 // FUNCTION: SPEL 0x00457040
 void Mouse::Init()
 {

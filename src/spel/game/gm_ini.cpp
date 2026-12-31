@@ -482,7 +482,6 @@ void LoadLapCount()
         g_lapCount = 1;
 }
 
-// Does not match yet: with /O2 count and wsprintf change places in the registers, with /Ox they do not.
 // FUNCTION: SPEL 0x00436550
 void LoadRecords()
 {

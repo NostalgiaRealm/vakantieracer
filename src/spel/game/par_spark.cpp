@@ -293,7 +293,6 @@ void CSparkParticle::Draw()
     DoDraw();
 }
 
-// Does not match yet, only because the original has the text of SOURCE three times and our build has it once.
 // FUNCTION: SPEL 0x004492d0
 void CSparkParticle::DoDraw()
 {

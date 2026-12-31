@@ -320,8 +320,7 @@ void HandleTrafficLights(int object, int isBraking)
     }
 }
 
-// The same for a car that has its four wheels first. Its instructions are equal, but the comparison sees 52 bytes
-// of the original, because data/spel.csv has a border inside it, at 0x00424154.
+// The same for a car that has its four wheels first.
 // FUNCTION: SPEL 0x00424120
 void HandleLights(int object, int isBraking)
 {

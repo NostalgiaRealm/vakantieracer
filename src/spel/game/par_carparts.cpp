@@ -85,7 +85,6 @@ Vector3 CCarPartEmitter::GetPartSpeed(Vector3* velocity)
     return speed;
 }
 
-// Does not match yet: the list and the first part have changed places in the registers.
 // The result of the random number for the mesh of the later parts is not used.
 // FUNCTION: SPEL 0x00442cc0
 CCarPartEmitter::CCarPartEmitter(int count, D3DMATRIX matrix, Vector3 velocity, Vector3* direction)

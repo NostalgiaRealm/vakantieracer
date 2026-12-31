@@ -72,8 +72,7 @@ int g_waterSystemCount = 0;
 int g_waterwaveSystemCount = 0;
 
 // The line is a number, but the texts of all messages in the catch blocks ask for a string.
-// Kind 0 is the system without a class of its own. Does not match yet, only because the original has the
-// text of SOURCE more than once and our build has it once.
+// Kind 0 is the system without a class of its own.
 // FUNCTION: SPEL 0x004462d0
 bool CreateParticleSystem(int kind, D3DMATRIX matrix, Vector3 velocity, Vector3 angle)
 {
