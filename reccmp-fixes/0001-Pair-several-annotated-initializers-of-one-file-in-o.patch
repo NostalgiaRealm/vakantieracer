@@ -1,0 +1,87 @@
+From b0071a57bee66009eda6fe4b39e76f520cacb4df Mon Sep 17 00:00:00 2001
+From: NostalgiaRealm <66335078+NostalgiaRealm@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 16:08:54 +0100
+Subject: [PATCH] Pair several annotated initializers of one file in order
+
+Two global objects of the same class give a file two initializers with the same code. The pairing wanted exactly one, so neither was paired, even if both had an annotation. They are paired in order now, if the file has as many annotations as initializers with that code.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ reccmp/analysis/crt_startup.py     | 24 ++++++++++++------------
+ tests/test_analysis_crt_startup.py |  7 +++++++
+ 2 files changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/reccmp/analysis/crt_startup.py b/reccmp/analysis/crt_startup.py
+index e303e715..2b892188 100644
+--- a/reccmp/analysis/crt_startup.py
++++ b/reccmp/analysis/crt_startup.py
+@@ -535,8 +535,10 @@ def pair_entries_by_source_file(
+     of its file, so the function that follows it is from the next file.
+ 
+     The recomp entry must be unpaired, come from the object file compiled from that
+-    code file and have the same code shape. If there is not exactly one, or if two
+-    annotations lead to the same entry, the orig entry is not paired."""
++    code file and have the same code shape. An object file can have several of those,
++    for example for two global objects of the same class. They are in the order of the
++    source code, so they are paired in order if the file has as many annotations
++    for that shape. Otherwise none of them is paired."""
+ 
+     def target(array: CrtStartupArray, entry: int) -> int:
+         return array.function_set.get(entry, (entry,))[0]
+@@ -568,27 +570,25 @@ def target(array: CrtStartupArray, entry: int) -> int:
+         if object_file is not None:
+             by_object.setdefault(object_file, []).append(entry)
+ 
+-    proposals: dict[int, list[int]] = {}
++    annotated: dict[tuple[str, tuple[str, ...]], list[int]] = {}
+     for entry, source_file in sources.items():
+         shape = read_code_shape(orig_bin, target(orig_array, entry))
+         object_file = find_object_file(source_file, object_files)
+-        if not shape or object_file is None:
+-            continue
++        if shape and object_file is not None:
++            annotated.setdefault((object_file, shape), []).append(entry)
+ 
++    new_pairs: list[tuple[int, int]] = []
++    for (object_file, shape), orig_entries in annotated.items():
+         candidates = [
+             recomp_entry
+             for recomp_entry in by_object.get(object_file, [])
+             if recomp_entry not in recomp_paired
+             and read_code_shape(recomp_bin, target(recomp_array, recomp_entry)) == shape
+         ]
+-        if len(candidates) == 1:
+-            proposals.setdefault(candidates[0], []).append(entry)
++        if len(candidates) == len(orig_entries):
++            new_pairs.extend(zip(orig_entries, candidates))
+ 
+-    return [
+-        (orig_entries[0], recomp_entry)
+-        for recomp_entry, orig_entries in proposals.items()
+-        if len(orig_entries) == 1
+-    ]
++    return new_pairs
+ 
+ 
+ def pair_entries_by_object_file(
+diff --git a/tests/test_analysis_crt_startup.py b/tests/test_analysis_crt_startup.py
+index e5639c9d..5df1f8f7 100644
+--- a/tests/test_analysis_crt_startup.py
++++ b/tests/test_analysis_crt_startup.py
+@@ -617,6 +617,13 @@ def test_pair_by_source_file_ambiguous():
+     assert not _pair_by_source({0x1000: "a.cpp", 0x1010: "a.cpp"}, {0x2000: "a.obj"})
+ 
+ 
++def test_pair_by_source_file_several():
++    """Should pair initializers of one file in order if all of them are annotated."""
++    assert _pair_by_source(
++        {0x1000: "a.cpp", 0x1010: "a.cpp"}, {0x2000: "a.obj", 0x2010: "a.obj"}
++    ) == [(0x1000, 0x2000), (0x1010, 0x2010)]
++
++
+ def test_pair_by_source_file_already_paired():
+     """Should not use an entry that was paired before, on either side."""
+     sources = {0x1000: "a.cpp"}
+-- 
+2.39.5
+
