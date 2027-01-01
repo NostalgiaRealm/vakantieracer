@@ -1,0 +1,655 @@
+From d5b9fdca2dcec61e8e98d2acf91ab720b005fdc8 Mon Sep 17 00:00:00 2001
+From: NostalgiaRealm <66335078+NostalgiaRealm@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 04:42:31 +0100
+Subject: [PATCH 3/4] Match the guards and atexit functions of static local
+ variables
+
+A static local variable with a constructor or destructor has a guard byte and a
+function that is registered with atexit. The PDB names them in the recomp, with
+numbers that depend on the rest of the file, and nothing names them in the
+original. So a function with such a variable never compared as equal.
+
+If the instructions of the two functions are the same apart from addresses, take
+the address that stands for the guard. It must be the same one everywhere in the
+function and the original must not use it elsewhere. The same goes for the
+registered function, which is then compared on its own, and for a variable that
+the code only has a pointer to.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ reccmp/analysis/crt_startup.py      |  25 ++--
+ reccmp/analysis/registers.py        |  50 +++++++
+ reccmp/analysis/static_local.py     | 192 +++++++++++++++++++++++++
+ reccmp/compare/core.py              |   2 +
+ reccmp/compare/mutate.py            |  22 +++
+ tests/test_analysis_registers.py    |  27 +++-
+ tests/test_analysis_static_local.py | 216 ++++++++++++++++++++++++++++
+ 7 files changed, 525 insertions(+), 9 deletions(-)
+ create mode 100644 reccmp/analysis/static_local.py
+ create mode 100644 tests/test_analysis_static_local.py
+
+diff --git a/reccmp/analysis/crt_startup.py b/reccmp/analysis/crt_startup.py
+index 0437ee12..a0523e93 100644
+--- a/reccmp/analysis/crt_startup.py
++++ b/reccmp/analysis/crt_startup.py
+@@ -350,6 +350,12 @@ def collect_crt_xrefs(
+     array.xrefs = xrefs
+ 
+ 
++def find_atexit_addrs(db: EntityDb, image_id: ImageId) -> set[int]:
++    """Return the known addresses of the CRT functions that register a destructor."""
++    labels = find_crt_startup_labels(db, image_id)
++    return {labels[name] for name in _ATEXIT_FUNCTION_NAMES if name in labels}
++
++
+ def iter_crt_array_ranges(
+     labels: dict[str, int],
+ ) -> Iterator[tuple[CrtStartupArrayType, range]]:
+@@ -365,7 +371,7 @@ def detect_crt_startup_arrays(
+ ) -> dict[CrtStartupArrayType, CrtStartupArray]:
+     """Return a map of CRT startup array types to each list of functions."""
+     labels = find_crt_startup_labels(db, image_id)
+-    atexit_addrs = {labels[name] for name in _ATEXIT_FUNCTION_NAMES if name in labels}
++    atexit_addrs = find_atexit_addrs(db, image_id)
+     return {
+         array_type: read_crt_functions(binfile, array_range, atexit_addrs)
+         for array_type, array_range in iter_crt_array_ranges(labels)
+@@ -637,10 +643,13 @@ def match_destructors(
+ ) -> list[tuple[int, int]]:
+     """Return a list of matches between the atexit destructors registered by the
+     matched CRT array entries in `pairs`. An entry pair contributes a match only if
+-    both initializers register a destructor."""
+-    return [
+-        (orig_array.destructors[orig_entry], recomp_array.destructors[recomp_entry])
+-        for orig_entry, recomp_entry in pairs
+-        if orig_entry in orig_array.destructors
+-        and recomp_entry in recomp_array.destructors
+-    ]
++    both initializers register a destructor. Initializers may share one: each object file
++    that uses the same static member registers the same destructor."""
++    return list(
++        dict.fromkeys(
++            (orig_array.destructors[orig_entry], recomp_array.destructors[recomp_entry])
++            for orig_entry, recomp_entry in pairs
++            if orig_entry in orig_array.destructors
++            and recomp_entry in recomp_array.destructors
++        )
++    )
+diff --git a/reccmp/analysis/registers.py b/reccmp/analysis/registers.py
+index 24654ab4..42d9d8a4 100644
+--- a/reccmp/analysis/registers.py
++++ b/reccmp/analysis/registers.py
+@@ -116,3 +116,53 @@ def find_pointer_loops(data: bytes, addr: int) -> dict[int, int]:
+             loops[inst.address] = inst.operands[1].imm - step_size
+ 
+     return loops
++
++
++def _is_register_used_as_pointer(code: list[capstone.CsInsn], register: str) -> bool:
++    """Whether the code reads or writes memory with the value that is in the register."""
++    holders = {register}
++    for inst in code:
++        for operand in inst.operands:
++            if (
++                operand.type == x86.X86_OP_MEM
++                and inst.mnemonic != "lea"
++                and register_name(inst, operand.mem.base) in holders
++            ):
++                return True
++
++        is_copy = (
++            inst.mnemonic == "mov"
++            and inst.operands[1].type == x86.X86_OP_REG
++            and register_name(inst, inst.operands[1].reg) in holders
++        )
++        holders -= get_written_registers(inst)
++        if is_copy and inst.operands[0].type == x86.X86_OP_REG:
++            holders.add(register_name(inst, inst.operands[0].reg))
++
++        # Follow one path only: the code after a conditional jump that is not taken.
++        if not holders or inst.mnemonic in ("jmp", "ret"):
++            return False
++
++    return False
++
++
++def is_memory_address(code: list[capstone.CsInsn], value: int) -> bool:
++    """Whether the value is certainly an address and not a number: the code reads or
++    writes the memory there, directly or through a register that it was put in."""
++    for i, inst in enumerate(code):
++        for operand in inst.operands:
++            if operand.type == x86.X86_OP_MEM:
++                if operand.mem.disp & 0xFFFFFFFF == value:
++                    return True
++            elif (
++                operand.type == x86.X86_OP_IMM
++                and operand.imm & 0xFFFFFFFF == value
++                and inst.mnemonic in ("mov", "add")
++                and inst.operands[0].type == x86.X86_OP_REG
++                and _is_register_used_as_pointer(
++                    code[i + 1 :], register_name(inst, inst.operands[0].reg)
++                )
++            ):
++                return True
++
++    return False
+diff --git a/reccmp/analysis/static_local.py b/reccmp/analysis/static_local.py
+new file mode 100644
+index 00000000..a67f046f
+--- /dev/null
++++ b/reccmp/analysis/static_local.py
+@@ -0,0 +1,192 @@
++"""Find what the compiler makes for a static local variable with a constructor or
++destructor: the guard, which has one bit per variable to show that it was
++initialized, and the function that is registered with atexit to destroy it.
++
++The PDB names both in the recomp, but nothing names them in the original. An
++annotation is not practical: the numbers in the names ($S14, $E15) depend on the
++other code in the file. VC6 does not name the variable itself in the PDB."""
++
++import re
++from dataclasses import dataclass, field
++from typing import NamedTuple
++import capstone
++from reccmp.formats import Image
++from reccmp.formats.exceptions import (
++    InvalidVirtualAddressError,
++    InvalidVirtualReadError,
++)
++from reccmp.types import ImageId
++from reccmp.compare.db import EntityDb
++from .crt_startup import find_atexit_addrs, find_atexit_registrations
++from .registers import disassemble, is_memory_address
++
++GUARD_SYMBOL = re.compile(r"\?\$S\d+@\?[^?]*\?(\?.+)@4EA")
++"""Name of a guard, with the symbol of the function that has the static variable.
++For example: ?$S14@?1??DrawShadow@@YAXH@Z@4EA"""
++
++ADDRESS = re.compile(r"0x[0-9a-f]{5,8}")
++
++
++class Instruction(NamedTuple):
++    addr: int
++    text: str
++    """The text without the addresses of code and data."""
++    addrs: tuple[int, ...]
++    """The addresses that were in the text."""
++
++
++_disassembler = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
++
++
++def read_instructions(binfile: Image, function: range) -> list[Instruction]:
++    """Disassemble the function, and take the addresses of code and data out of the
++    text so that it can be compared with the same function in the other image.
++    Return an empty list if it has anything other than code (a jump table)."""
++    result: list[Instruction] = []
++    end = function.start
++    for inst_addr, inst_size, mnemonic, op_str in _disassembler.disasm_lite(
++        binfile.read(function.start, len(function)), function.start
++    ):
++        end = inst_addr + inst_size
++        addrs = []
++
++        def replace(match: re.Match) -> str:
++            value = int(match[0], 16)
++            if value in function:
++                return f"start+{value - function.start}"
++            if not binfile.is_valid_vaddr(value):
++                return match[0]
++            addrs.append(value)  # pylint: disable=cell-var-from-loop
++            return "<address>"
++
++        text = f"{mnemonic} {ADDRESS.sub(replace, op_str)}"
++        result.append(Instruction(inst_addr, text, tuple(addrs)))
++
++    return result if end == function.stop else []
++
++
++def is_used_only_in(binfile: Image, addr: int, function: range) -> bool:
++    """Whether every copy of the address in the image is in the code of the function.
++    Leave out a CMP of a register with the address in other functions: that is where
++    a loop over the variable in front of this one stops."""
++    needle = re.escape(addr.to_bytes(4, "little"))
++    anywhere = re.compile(needle, re.DOTALL)
++    compared = re.compile(rb"(?:\x3d|\x81[\xf8-\xff])" + needle, re.DOTALL)
++    code = binfile.read(function.start, len(function))
++
++    def count_other_uses(data: bytes) -> int:
++        return len(anywhere.findall(data)) - len(compared.findall(data))
++
++    return count_other_uses(binfile.data) == count_other_uses(code)
++
++
++def _is_known(db: EntityDb, image_id: ImageId, addr: int) -> bool:
++    ent = db.get(image_id, addr)
++    return ent is not None and ent.matched
++
++
++@dataclass
++class StaticLocals:
++    """The (orig, recomp) addresses that belong to static local variables."""
++
++    guards: list[tuple[int, int]] = field(default_factory=list)
++    destructors: list[tuple[int, int]] = field(default_factory=list)
++    variables: list[tuple[int, int]] = field(default_factory=list)
++
++
++def find_guards(db: EntityDb) -> dict[str, set[int]]:
++    """Map the symbol of each function to the addresses of its guards in the recomp."""
++    guards: dict[str, set[int]] = {}
++    for ent in db.unmatched(ImageId.RECOMP):
++        # The guard is a local symbol: the PDB gives its decorated name as the name.
++        match = GUARD_SYMBOL.fullmatch(ent.name or "")
++        if match is not None and ent.recomp_addr is not None:
++            guards.setdefault(match[1], set()).add(ent.recomp_addr)
++
++    return guards
++
++
++def find_static_locals(
++    db: EntityDb, orig_bin: Image, recomp_bin: Image
++) -> StaticLocals:
++    """Find the guards, atexit functions and variables for each matched function that
++    has a guard in the recomp.
++
++    The instructions of the two functions must be the same, apart from addresses.
++    Then each instruction says which address in the original stands for the one in
++    the recomp. It must be the same one everywhere and stand for nothing else, and
++    the original must not use it in any other function."""
++    result = StaticLocals()
++    guards = find_guards(db)
++    if not guards:
++        return result
++
++    orig_atexit = find_atexit_addrs(db, ImageId.ORIG)
++    recomp_atexit = find_atexit_addrs(db, ImageId.RECOMP)
++
++    for function in db.get_functions():
++        own_guards = guards.get(function.get("symbol") or "")
++        size = function.size(ImageId.RECOMP)
++        if own_guards is None or not size:
++            continue
++
++        orig_range = range(function.orig_addr, function.orig_addr + size)
++        recomp_range = range(function.recomp_addr, function.recomp_addr + size)
++        try:
++            orig = read_instructions(orig_bin, orig_range)
++            recomp = read_instructions(recomp_bin, recomp_range)
++        except (InvalidVirtualAddressError, InvalidVirtualReadError):
++            continue
++
++        if not orig or [inst.text for inst in orig] != [inst.text for inst in recomp]:
++            continue
++
++        # Every pair of addresses at the same place in the two functions.
++        pairs = {
++            pair
++            for orig_inst, recomp_inst in zip(orig, recomp)
++            for pair in zip(orig_inst.addrs, recomp_inst.addrs)
++        }
++
++        # The functions that are registered by the same instruction.
++        orig_functions = dict(
++            find_atexit_registrations(orig_bin, function.orig_addr, size, orig_atexit)
++        )
++        recomp_functions = dict(
++            find_atexit_registrations(
++                recomp_bin, function.recomp_addr, size, recomp_atexit
++            )
++        )
++        registered = {
++            (orig_functions[orig_inst.addr], recomp_functions[recomp_inst.addr])
++            for orig_inst, recomp_inst in zip(orig, recomp)
++            if orig_inst.addr in orig_functions and recomp_inst.addr in recomp_functions
++        }
++
++        code = disassemble(orig_bin.read(function.orig_addr, size), function.orig_addr)
++
++        for orig_addr, recomp_addr in sorted(pairs):
++            if (
++                sum(orig_addr == o or recomp_addr == r for o, r in pairs) != 1
++                or _is_known(db, ImageId.ORIG, orig_addr)
++                or _is_known(db, ImageId.RECOMP, recomp_addr)
++                or not is_used_only_in(orig_bin, orig_addr, orig_range)
++            ):
++                continue
++
++            if recomp_addr in own_guards:
++                result.guards.append((orig_addr, recomp_addr))
++            elif (orig_addr, recomp_addr) in registered:
++                # Only a function that the compiler made, not one from the source.
++                ent = db.get(ImageId.RECOMP, recomp_addr)
++                if ent is not None and (ent.name or "").startswith("$E"):
++                    result.destructors.append((orig_addr, recomp_addr))
++            elif (
++                not db.intersects(ImageId.ORIG, orig_addr)
++                and not db.intersects(ImageId.RECOMP, recomp_addr)
++                and is_used_only_in(recomp_bin, recomp_addr, recomp_range)
++                and is_memory_address(code, orig_addr)
++            ):
++                result.variables.append((orig_addr, recomp_addr))
++
++    return result
+diff --git a/reccmp/compare/core.py b/reccmp/compare/core.py
+index 31837704..d121387b 100644
+--- a/reccmp/compare/core.py
++++ b/reccmp/compare/core.py
+@@ -63,6 +63,7 @@
+     name_thunks,
+     unique_names_for_overloaded_functions,
+     match_crt_startup,
++    match_static_locals,
+     set_max_size,
+ )
+ from .verify import (
+@@ -240,6 +241,7 @@ def run(self):
+             set_max_size(self._db, img_id)
+ 
+         match_crt_startup(self._db, self.orig_bin, self.recomp_bin, self.report)
++        match_static_locals(self._db, self.orig_bin, self.recomp_bin)
+         check_vtables(self._db)
+         match_ref(self._db, self.report)
+         unique_names_for_overloaded_functions(self._db)
+diff --git a/reccmp/compare/mutate.py b/reccmp/compare/mutate.py
+index 1a900cd7..3ea594b3 100644
+--- a/reccmp/compare/mutate.py
++++ b/reccmp/compare/mutate.py
+@@ -11,6 +11,7 @@
+     pair_entries_by_module,
+     pair_entries_by_source_file,
+ )
++from reccmp.analysis.static_local import find_static_locals
+ from reccmp.analysis.xref import create_xref_matches
+ from reccmp.cvdump.demangler import (
+     get_function_arg_string,
+@@ -143,3 +144,24 @@ def match_crt_startup(
+                 ent.orig_addr,
+                 msg=f"Failed to match initializer at 0x{ent.orig_addr:x} with file '{source_file}'",
+             )
++
++
++def match_static_locals(db: EntityDb, orig_bin: PEImage, recomp_bin: PEImage):
++    """Match the guards and atexit functions of static local variables, and the variables
++    that only have a pointer to them in the code. Call this after the functions and the
++    CRT functions are matched."""
++    found = find_static_locals(db, orig_bin, recomp_bin)
++
++    with db.batch() as batch:
++        for orig_addr, recomp_addr in found.variables:
++            # Without a name: the comparison uses a placeholder, as for any other
++            # variable that we do not know.
++            batch.set(ImageId.ORIG, orig_addr, type=EntityType.DATA)
++            batch.set(ImageId.RECOMP, recomp_addr, type=EntityType.DATA)
++
++        for orig_addr, recomp_addr in (
++            *found.guards,
++            *found.destructors,
++            *found.variables,
++        ):
++            batch.match(orig_addr, recomp_addr)
+diff --git a/tests/test_analysis_registers.py b/tests/test_analysis_registers.py
+index 54433b3d..155fe459 100644
+--- a/tests/test_analysis_registers.py
++++ b/tests/test_analysis_registers.py
+@@ -1,5 +1,9 @@
+ import pytest
+-from reccmp.analysis.registers import find_pointer_loops
++from reccmp.analysis.registers import (
++    disassemble,
++    find_pointer_loops,
++    is_memory_address,
++)
+ 
+ # mov ecx, 0x401004
+ FIRST = b"\xb9\x04\x10\x40\x00"
+@@ -58,3 +62,24 @@ def test_find_pointer_loops_call_keeps_saved_register():
+ def test_find_pointer_loops_no_match(code: bytes):
+     """Should not guess the value of the pointer."""
+     assert not find_pointer_loops(code, 0x1000)
++
++
++@pytest.mark.parametrize(
++    "code, expected",
++    (
++        pytest.param(b"\xa1\x04\x10\x40\x00", True, id="read"),
++        pytest.param(b"\x89\x04\x8d\x04\x10\x40\x00", True, id="write with an index"),
++        pytest.param(FIRST + b"\x8b\x01", True, id="read through a register"),
++        pytest.param(FIRST + b"\x8b\xd1\x8b\x42\x04", True, id="through a copy"),
++        pytest.param(b"\x68\x04\x10\x40\x00", False, id="only pushed"),
++        pytest.param(FIRST + b"\x8d\x41\x04\xc3", False, id="only calculated with"),
++        pytest.param(FIRST + b"\x33\xc9\x8b\x01", False, id="register is changed"),
++        pytest.param(
++            FIRST + b"\xe8\x00\x00\x00\x00\x8b\x01", False, id="register after a call"
++        ),
++        pytest.param(FIRST + b"\xc3\x8b\x01", False, id="after the end"),
++    ),
++)
++def test_is_memory_address(code: bytes, expected: bool):
++    """Should be certain that the value is an address."""
++    assert is_memory_address(disassemble(code, 0), 0x401004) == expected
+diff --git a/tests/test_analysis_static_local.py b/tests/test_analysis_static_local.py
+new file mode 100644
+index 00000000..adc78631
+--- /dev/null
++++ b/tests/test_analysis_static_local.py
+@@ -0,0 +1,216 @@
++"""Tests for the guard, atexit function and address of a static local variable.
++Each test compares the two functions afterwards, because a match that is not right
++must not make them equal."""
++
++from dataclasses import dataclass, replace
++from unittest.mock import Mock
++import pytest
++from reccmp.analysis.static_local import find_static_locals
++from reccmp.compare.db import EntityDb
++from reccmp.compare.functions import FunctionComparator
++from reccmp.compare.lines import LinesDb
++from reccmp.compare.mutate import match_static_locals
++from reccmp.cvdump.types import CvdumpTypesParser
++from reccmp.types import EntityType, ImageId
++from .raw_image import RawImage
++
++ATEXIT = 0x80
++DESTRUCTOR = 0x90
++OTHER_DESTRUCTOR = 0xA0
++OTHER_FUNCTION = 0xC0
++GUARD = 0x200
++OTHER_GUARD = 0x201
++VARIABLE = 0x210
++OTHER_VARIABLE = 0x220
++
++
++# pylint: disable=abstract-method
++class Image(RawImage):
++    @property
++    def imagebase(self) -> int:
++        return self.base_addr
++
++    @property
++    def sections(self):  # type: ignore[override]
++        return (Mock(virtual_range=range(self.base_addr, self.base_addr + self.size)),)
++
++    @sections.setter
++    def sections(self, _):
++        pass
++
++    def is_relocated_addr(self, _: int) -> bool:
++        return False
++
++
++@dataclass(frozen=True)
++class Code:
++    """The addresses in the function, from the start of the image."""
++
++    guard: int = GUARD
++    written_guard: int = GUARD
++    bit: int = 1
++    variable: int = VARIABLE
++    returned: int = VARIABLE
++    destructor: int = DESTRUCTOR
++    other_function: bytes = b""
++
++    def image(self, base: int) -> Image:
++        def addr(offset: int) -> bytes:
++            return (base + offset).to_bytes(4, "little")
++
++        code = (
++            b"\xa0" + addr(self.guard)  # mov al, byte ptr [guard]
++            + b"\xa8" + bytes((self.bit,))  # test al, bit
++            + b"\x75\x1e"  # jne to the last MOV
++            + b"\x0c" + bytes((self.bit,))  # or al, bit
++            + b"\x68" + addr(self.destructor)  # push destructor
++            + b"\xa2" + addr(self.written_guard)  # mov byte ptr [guard], al
++            + b"\xc7\x05" + addr(self.variable) + bytes(4)  # mov [variable], 0
++            + b"\xe8" + (ATEXIT - 0x24).to_bytes(4, "little")  # call atexit
++            + b"\x83\xc4\x04"  # add esp, 4
++        )  # fmt: skip
++        assert len(code) == 0x27
++        code += b"\xb8" + addr(self.returned) + b"\xc3"  # mov eax, variable; ret
++        memory = bytearray(code.ljust(0x300, b"\x90"))
++        memory[OTHER_FUNCTION : OTHER_FUNCTION + len(self.other_function)] = (
++            self.other_function
++        )
++        return Image.from_memory(bytes(memory), base_addr=base)  # type: ignore
++
++
++SIZE = 0x2D
++ORIG = 0x400000
++RECOMP = 0x500000
++SAME = Code()
++
++
++def compare(orig: Code, recomp: Code = SAME, **names: str) -> tuple[EntityDb, bool]:
++    """Match the static local variables and return whether the functions are equal."""
++    db = EntityDb()
++    with db.batch() as batch:
++        for image_id, base in ((ImageId.ORIG, ORIG), (ImageId.RECOMP, RECOMP)):
++            batch.set(image_id, base + ATEXIT, name="_atexit", type=EntityType.FUNCTION)
++        batch.match(ORIG + ATEXIT, RECOMP + ATEXIT)
++        batch.set(
++            ImageId.RECOMP,
++            RECOMP,
++            name="Test",
++            symbol="?Test@@YAHXZ",
++            type=EntityType.FUNCTION,
++            size=SIZE,
++        )
++        batch.match(ORIG, RECOMP)
++        batch.set(
++            ImageId.RECOMP,
++            RECOMP + GUARD,
++            name=names.get("guard", "?$S1@?1??Test@@YAHXZ@4EA"),
++            type=EntityType.DATA,
++            size=1,
++        )
++        for address, name in ((DESTRUCTOR, "$E2"), (OTHER_DESTRUCTOR, "$E3")):
++            batch.set(
++                ImageId.RECOMP,
++                RECOMP + address,
++                name=names.get("destructor", name),
++                type=EntityType.FUNCTION,
++                size=1,
++            )
++
++    orig_bin, recomp_bin = orig.image(ORIG), recomp.image(RECOMP)
++    match_static_locals(db, orig_bin, recomp_bin)  # type: ignore[arg-type]
++    comparator = FunctionComparator(
++        db, LinesDb(), orig_bin, recomp_bin, Mock(), CvdumpTypesParser()
++    )
++    match = db.get_one_match(ORIG)
++    assert match is not None
++    return db, comparator.compare_function(match).match_ratio == 1.0
++
++
++def test_static_local():
++    """Should match the guard, the atexit function and the variable."""
++    db, is_equal = compare(SAME)
++    assert db.is_match(ORIG + GUARD, RECOMP + GUARD)
++    assert db.is_match(ORIG + DESTRUCTOR, RECOMP + DESTRUCTOR)
++    assert db.is_match(ORIG + VARIABLE, RECOMP + VARIABLE)
++    assert is_equal
++
++
++def test_static_local_other_places():
++    """Should not depend on where the linker put them."""
++    db, is_equal = compare(
++        replace(
++            SAME,
++            guard=OTHER_GUARD,
++            written_guard=OTHER_GUARD,
++            variable=OTHER_VARIABLE,
++            returned=OTHER_VARIABLE,
++            destructor=OTHER_DESTRUCTOR,
++        )
++    )
++    assert db.is_match(ORIG + OTHER_GUARD, RECOMP + GUARD)
++    assert db.is_match(ORIG + OTHER_DESTRUCTOR, RECOMP + DESTRUCTOR)
++    assert db.is_match(ORIG + OTHER_VARIABLE, RECOMP + VARIABLE)
++    assert is_equal
++
++
++@pytest.mark.parametrize(
++    "orig",
++    (
++        pytest.param(replace(SAME, returned=OTHER_VARIABLE), id="other variable"),
++        pytest.param(replace(SAME, written_guard=OTHER_GUARD), id="other guard"),
++        pytest.param(replace(SAME, bit=2), id="other bit of the guard"),
++        pytest.param(
++            # mov al, byte ptr [guard]; ret
++            replace(SAME, other_function=b"\xa0\x00\x02\x40\x00\xc3"),
++            id="guard of another function",
++        ),
++        pytest.param(
++            # mov eax, dword ptr [variable]; ret
++            replace(SAME, other_function=b"\xa1\x10\x02\x40\x00\xc3"),
++            id="variable of another function",
++        ),
++        pytest.param(
++            # push destructor; ret
++            replace(SAME, other_function=b"\x68\x90\x00\x40\x00\xc3"),
++            id="destructor of another function",
++        ),
++    ),
++)
++def test_static_local_not_equal(orig: Code):
++    """Should not make the functions equal if one of the addresses is wrong."""
++    _, is_equal = compare(orig)
++    assert not is_equal
++
++
++def test_static_local_other_variable_in_recomp():
++    _, is_equal = compare(SAME, replace(SAME, returned=OTHER_VARIABLE))
++    assert not is_equal
++
++
++def test_static_local_loop_end_in_other_function():
++    """Should ignore the end of a loop over the variable in front of the static one."""
++    # cmp eax, variable; ret
++    orig = replace(SAME, other_function=b"\x3d\x10\x02\x40\x00\xc3")
++    assert compare(orig)[1]
++
++
++def test_static_local_guard_name_of_other_function():
++    """Should only use a guard that the PDB gives to this function."""
++    db, is_equal = compare(SAME, guard="?$S1@?1??Other@@YAHXZ@4EA")
++    assert db.get(ImageId.ORIG, ORIG + GUARD) is None
++    assert not is_equal
++
++
++def test_static_local_destructor_from_source():
++    """Should not match a function that is not one of the compiler: it can have
++    an annotation, and that decides."""
++    db, is_equal = compare(SAME, destructor="Close")
++    assert db.is_match(ORIG + GUARD, RECOMP + GUARD)
++    assert not db.is_match(ORIG + DESTRUCTOR, RECOMP + DESTRUCTOR)
++    assert not is_equal
++
++
++def test_static_local_no_functions():
++    image = SAME.image(ORIG)
++    found = find_static_locals(EntityDb(), image, image)
++    assert not found.guards and not found.destructors and not found.variables
+-- 
+2.39.5
+

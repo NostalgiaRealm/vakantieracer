@@ -1,0 +1,67 @@
+From 79d2c50686ca0729e6a0ca071e50043a84b18e0c Mon Sep 17 00:00:00 2001
+From: NostalgiaRealm <66335078+NostalgiaRealm@users.noreply.github.com>
+Date: Fri, 1 Jan 2027 04:55:35 +0100
+Subject: [PATCH 4/4] Read the code of initializers with three guards
+
+With the setters inlined, such an initializer of VC6 is 92 bytes long.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ reccmp/analysis/crt_startup.py     |  2 +-
+ tests/test_analysis_crt_startup.py | 13 +++++++++++--
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/reccmp/analysis/crt_startup.py b/reccmp/analysis/crt_startup.py
+index a0523e93..e3ed19a4 100644
+--- a/reccmp/analysis/crt_startup.py
++++ b/reccmp/analysis/crt_startup.py
+@@ -378,7 +378,7 @@ def detect_crt_startup_arrays(
+     }
+ 
+ 
+-def read_code_shape(binfile: Image, addr: int, limit: int = 64) -> tuple[str, ...]:
++def read_code_shape(binfile: Image, addr: int, limit: int = 128) -> tuple[str, ...]:
+     """Return the mnemonics of the function at `addr` up to its first RET,
+     or an empty tuple if there is no RET within `limit` bytes. Two functions
+     with the same shape differ at most in their operands."""
+diff --git a/tests/test_analysis_crt_startup.py b/tests/test_analysis_crt_startup.py
+index 6730f805..fce40174 100644
+--- a/tests/test_analysis_crt_startup.py
++++ b/tests/test_analysis_crt_startup.py
+@@ -4,6 +4,7 @@
+     find_atexit_destructor,
+     find_object_file,
+     pair_entries_by_source_file,
++    read_code_shape,
+     find_crt_startup_labels,
+     read_crt_functions,
+     collect_crt_xrefs,
+@@ -566,8 +567,8 @@ def test_find_object_file_same_name():
+ # The uninitialized data behind them makes the image long enough to read from.
+ _SAME = b"\xb0\x01\xc3".ljust(16, b"\x90")
+ _OTHER = b"\x33\xc0\xc3".ljust(16, b"\x90")
+-_ORIG = RawImage.from_memory(_SAME + _SAME + _OTHER, base_addr=0x1000, bss=64)
+-_RECOMP = RawImage.from_memory(_SAME + _SAME + _OTHER, base_addr=0x2000, bss=64)
++_ORIG = RawImage.from_memory(_SAME + _SAME + _OTHER, base_addr=0x1000, bss=128)
++_RECOMP = RawImage.from_memory(_SAME + _SAME + _OTHER, base_addr=0x2000, bss=128)
+ 
+ 
+ def _pair_by_source(
+@@ -632,6 +633,14 @@ def test_pair_by_source_file_other_file_without_initializer():
+     )
+ 
+ 
++def test_read_code_shape():
++    """Should read a function with three guards, which is 92 bytes long, but not go on
++    forever if there is no RET."""
++    code = b"\x90" * 91 + b"\xc3"
++    assert len(read_code_shape(RawImage.from_memory(code, bss=128), 0)) == 92
++    assert not read_code_shape(RawImage.from_memory(b"\x90" * 200, bss=128), 0)
++
++
+ # std::ctype<unsigned short>::id in VC6: if the guard bit is not set, set it. Then jump
+ # to the atexit setter at the next 16-byte boundary.
+ GUARDED_INITIALIZER = (
+-- 
+2.39.5
+
