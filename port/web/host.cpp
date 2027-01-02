@@ -109,6 +109,10 @@ static bool g_isStarted;
 static bool g_isPauseShown;
 static float g_sound[2048 * 2];
 
+void render_game();
+void draw_2d_display();
+void ShowFrame();
+
 // What HandlePause waits for, once for every picture.
 static void WaitInPause()
 {
@@ -210,6 +214,17 @@ EMSCRIPTEN_KEEPALIVE int vr_frame(double time)
     exit_main();
     g_isStarted = false;
     return 0;
+}
+
+// The same moment again: the page changed its size or the quality while the race stands still.
+EMSCRIPTEN_KEEPALIVE void vr_redraw()
+{
+    if (!g_isStarted)
+        return;
+    render_game();
+    if (!g_overlayDisabled)
+        draw_2d_display();
+    ShowFrame();
 }
 
 // 0 driving, 1 paused, 2 the question to quit, 3 finished or game over.
