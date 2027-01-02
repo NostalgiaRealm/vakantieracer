@@ -1,0 +1,75 @@
+Vakantie Racer (2000, PC): port specification
+
+Written on 2 January 2027 and brought up to date after the release of 1.0.0 that day. Findings come from the discs, their programs and test runs unless marked otherwise.
+
+Outcome
+
+Port the complete Windows game Vakantie Racer (Davilex, 2000) to desktop and mobile browsers with its Dutch, English (Holiday Racer) and German (Urlaubs Raser) editions in one port at one address, and the same content in Windows, Linux and macOS downloads. Work in "/home/rick/Documents/Rebuilds/Vakantie Racer Port (2000, PC)". Publish on https://games.nostalgiarealm.com/, on Ready to Play, on GitHub NostalgiaRealm and GitLab Nostalgia_Realm, all checked signed out. The rules in /home/rick/Documents/Work/Ports/AGENTS.md and the files it links apply in full.
+
+/goal Complete the entire port of Vakantie Racer described in "/home/rick/Documents/Rebuilds/Vakantie Racer Port (2000, PC)/docs/request.txt". Work in that project folder. Implement, fix, rebuild and verify every required deliverable, including the authorized release and live checks. Test to the shared testing scope, not full parity. Compare every original screen, including the ending.
+
+Rick's decisions
+
+- Base the port on the matching decompilation NL-Retro-Decomps/vakantieracer and extend its C++ source and its port/ folder (by Berobloom). Do not recompile the x86 code.
+- Do not post on Discord and do not open issues or pull requests in the upstream project without asking Rick. Give gh an explicit --repo.
+- Leave "/home/rick/Documents/Rebuilds/Vakantie Racer (2000, PC)" and the worktrees in ~/.local/share/vakantieracer alone; they are for the decompilation.
+- GitHub allows one fork per account, so the port is in NostalgiaRealm/vakantieracer, which also holds the branches for pull requests. Rick kept that name on 2 January 2027; ask him before renaming it. The port is on branch port-web there and on main at GitLab Nostalgia_Realm/vakantieracer. Leave main and pr/* on GitHub to the decompilation.
+- Look very thoroughly for further language versions.
+
+Source media (read-only, SHA-256 of the images)
+
+- "/mnt/Storage/Cloud/YouTube/Games/Vakantie Racer (2000, PC)/": Dutch v1.00 (VRACER.iso, 9fd8df17...), Dutch v1.01 of 31 May 2000 (Vakantie Racer.iso, 222bb9ad...) and German v1.00 (URASER.iso, 9ea90307...).
+- "/mnt/Storage/Cloud/YouTube/Games/Holiday Racer (2001, PC)/": English v1.01 of 16 November 2001 (64a1d488...).
+- Dutch uses v1.01. It differs from v1.00 in cops.ini, raser.ini and version.txt only.
+- A second German image on archive.org (item URASER) is also v1.00.
+
+Editions
+
+Only these three are known. Searched: archive.org, redump, MobyGames, Wikidata, Wikipedia, old-games.ru, LastDodo, My Abandonware, OldGamesDownload and general searches for Russian, Polish, Czech, Hungarian, French, Spanish, Italian, Portuguese and Scandinavian versions. language.ini knows only 0 Dutch, 1 English and 2 German. PCGamingWiki, MobyGames' own pages, bdjogos and eBay could not be read.
+
+Existing work
+
+https://github.com/NL-Retro-Decomps/vakantieracer, started from commit 2e148c5 (GPL-3.0-or-later with a required credit, see NOTICE.md). All counted functions of spel.dat, Menu.exe and VRacer.exe match. Its port drives all six stages on Linux with sound, without a menu. No other port was found.
+
+The game
+
+- spel.dat, C++ with Direct3D 5: the race. Starts on the stage in game.ini and writes the result there.
+- Menu.exe, Delphi: everything around it. Saved players, characters, story with six stages, garage, wheel of fortune, quick race, options, films.
+- VRacer.exe starts them in turn.
+- Data: rcs.img (about 2,300 files, loose in our build), rc.img (pictures of the progress screen), .ini files, MenuData and an MPEG-1 intro.
+
+Differences between the editions
+
+- The Dutch spel.dat is one build, the English and German one is another, newer one. Both are the same file for English and German. tools/compare-editions.py compares them: apart from the padding of structures they differ in the HUD font (256 characters, needed for umlauts), the word for "lap" (taken from language.ini) and debug line numbers. Both are in port/CMakeLists.txt for all editions.
+- The Menu.exe files are three builds. The German one has 17.5 KB less code. The menu is built for each edition, see port/menu/changes.py and docs/intentional-differences.md.
+- German stage 0 is another track (Aachen), with its own data, and there are more animation settings.
+- Unpacked, 322 MB is different content: 126 MB shared by all, 8 by English and Dutch, 1 by German and Dutch, 54 Dutch only, 61 English only, 73 German only; most of that is speech and pictures. Store equal content once.
+
+Approach
+
+1. Race: the C++ source with Emscripten 7.0.5. src/ stays unchanged; port/CMakeLists.txt changes lines in a copy. port/platform/ is shared with the Linux build, port/web/ has WebGL 2 and the page's side.
+2. Menu: the decompiled Delphi units themselves, compiled to JavaScript with pas2js 3.2.0, on our own small version of the Delphi libraries (forms, labels, pictures, ini files, files). Forms come from each edition's own Menu.exe. Calls that wait for a dialog become await.
+3. Page, downloads, saves, settings, Electron, chooser and website scripts from "/home/rick/Documents/Rebuilds/A2 Racer II (1998, PC)" (source/, electron/, tools/); wheel, pedals and controller too. Checks, Mac packages and publishing from the port kit.
+4. Files per menu and per stage, in packs without doubles. Few requests.
+5. Photograph every original screen on the temporary Windows 98 PC (references/original-screens) before changing any.
+6. Language screen made from this game's art, on every start.
+7. Wide and upright screens: the game thinks in 640x480. The view fills the window; HUD and menus keep their proportions.
+8. Motion: find the original's step and clock. Same race at 30, 60, 120 and 240 pictures a second.
+
+Looked at in this game (results in docs/)
+
+- Names: a new player types a name (FormPlayerName).
+- Prizes: characters, extra cars and stages, in every edition; the wheel of fortune gives what it shows.
+- Hidden content: tweak mode (car_twk.cpp, keys M, D, U, F11), the Ferrari form, "copland", british=1 in game.ini, the demo setting, cheat keys Ctrl+Space+T and Ctrl+Space+I.
+- Tables: German has stages and animations that Dutch has not; best times exist for E0 to E8.
+- Vibration: no force feedback was found yet in inputlib; check before deciding.
+- Printing: none seen in the menu units; check.
+- Random numbers in gfx_sprk.cpp:126 depend on the order of evaluation, which Clang does the other way round.
+
+Testing scope
+
+Representative level: a new Dutch player with a typed name, the first stage of the story driven to the finish, the result, the garage, save, exit and relaunch. Smoke-load the other stages, menu screens, characters, quick race and films in all three languages. Configurations as in preferences/functional-parity.md. Say plainly in README.md what was only loaded.
+
+State
+
+1.0.0 is released. What was tested: docs/functional-parity.md. Hidden content: docs/hidden-content.md. Tables: docs/table-limits.md. Screens: docs/screens.json. Parts for the next port: docs/reuse.md.

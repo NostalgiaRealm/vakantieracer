@@ -1,6 +1,6 @@
-# Instructions for AI coding assistants
+# Vakantie Racer (2000, PC) port
 
-For the assistant that helps someone with this repository. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for everybody. Explain what you do to people who are new to this.
+Guide for anyone working in this folder. The assignment is [docs/request.txt](docs/request.txt). This is a fork of [NL-Retro-Decomps/vakantieracer](https://github.com/NL-Retro-Decomps/vakantieracer); their guide for the decompilation is [docs/upstream-AGENTS.md](docs/upstream-AGENTS.md).
 
 ## License and credit: read before copying, porting or forking
 
@@ -23,56 +23,47 @@ This repository is licensed under the [GNU General Public License, version 3 or 
 - Linking to <https://vakantieracer.retrodecomps.nl> (and our playable version once published).
 - Opening pull requests with improvements upstream.
 
-## What this project is
+## What is where
 
-A matching decompilation of the Windows game Vakantie Racer (Davilex, 2000, Dutch release v1.00): `spel.dat` and `VRacer.exe` in C++, `Menu.exe` in Delphi. A port follows later, built from `src/`. [docs/PLAN.md](docs/PLAN.md) says where it stands and what is next.
-
-## Rules that are never broken
-
-1. **No game or compiler files in git.** `orig/`, `toolchain/`, `.work/` and anything extracted from the game stay out. So does Ghidra's pseudo-code.
-2. **Every function keeps matching.** After a change in `src/`, `tools/check.sh` has to pass. Changing a declaration counts: it can change the code of other functions in the file.
-3. **No inline assembly and no pasted bytes** to force a match.
-4. **Never claim a result you have not seen.** Run the check and quote it. A test that ignores addresses is not enough: a wrong constant passes it. `reccmp` decides.
-5. **Never present an inference as fact.** Label findings CONFIRMED, STRONGLY SUPPORTED, LIKELY or SPECULATIVE, and give the address, capture or experiment they rest on. Evidence from the programs and from running them comes before outside documentation.
-6. **A finding about A2 Racer II is not a finding about this game.** The engines share much code, but a carried-over fact is at most LIKELY until it is checked here.
-7. **Never change the originals** in `orig/`.
-8. **Generated files are never edited by hand:** `data/spel.csv`, `data/vracer.csv`, `data/menu.csv`, `data/matched.txt` and the README's status block.
-9. **Say which names are ours.** The original names of functions and variables are not known, except where a string in the program gives one.
-
-## Before you start
-
-1. `git status --short`: an interrupted run may have left work behind.
-2. [docs/PLAN.md](docs/PLAN.md); for matching also [docs/MATCHING.md](docs/MATCHING.md).
-3. For research: search `docs/research/` and `docs/reference/` first, then look at how A2 Racer II solved the same subsystem.
-
-## Where things go
-
-| What | Where |
+| folder | what |
 |---|---|
-| Established facts, with evidence | `docs/research/discoveries.md` |
-| Ideas, open questions | `docs/research/hypotheses.md`, `docs/research/open-questions.md` |
-| Descriptions by subject | `docs/reference/` |
-| What a compiler does with a piece of source | `docs/COMPILER.md` |
-| Recordings of the running original | `data/captures/` |
+| `src/`, `data/`, `docs/reference/`, `docs/research/` | the decompilation: `src/spel` is the race (C++), `src/menu` the menu (Delphi), `src/vracer` the starter. **Never edit**: it compiles to the original programs |
+| `port/` | `CMakeLists.txt` changes lines in a copy of `src/spel` and stops when a line is not there. `platform/` does the work of Windows and DirectX, on Linux too. `web/` is ours: WebGL 2 (`renderer.cpp`), SDL's place (`sdl.cpp`), what the page calls (`host.cpp`). `menu/` is ours: the Delphi libraries (`Vcl.pas`) and the changes in a copy of `src/menu` (`changes.py`) |
+| `source/` | the page: `app.js` leads, `race.js` and `engine/` run the two halves, `files.js` and `fetch-retry.js` fetch, `input/`, `settings.js`, `saves.js`, `strings.js` |
+| `electron/`, `desktop/` | the desktop programs |
+| `game-data/` | generated, in git: engine, menu and packed data, so that `npm run build` needs no discs or compilers |
+| `tools/` | `build-*`, `package-release.sh`, `site/`, `checks/` and `game.mjs` are ours; `kit/` is the shared port kit; `analysis/`, `delphi/`, `research/` and the matching tools belong to the decompilation |
+| `work/`, `build/`, `toolchain/`, `dist/`, `release/` | not in git |
 
-Do not duplicate a finding; link to it.
+Original code of a function or screen: search `src/` by name or address, then `docs/reference/` and `docs/research/`.
 
-## Commands
+## Build, run, check
 
-```sh
-tools/setup.sh                                  # what is missing on this computer
-tools/check.sh                                  # build, compare, progress
-tools/lint.sh                                   # what CI checks
-tools/reccmp.sh spel --verbose 0x4773c0         # how one function differs
-.venv/bin/python -I tools/delphi/compare.py 0x47ae10    # the same for Menu.exe
-.venv/bin/python -I tools/delphi/disasm.py IniStuff      # a unit of Menu.exe, with names
-.venv/bin/python -I tools/analysis/disasm.py orig/spel.dat 0x4773c0
-```
+| command | makes |
+|---|---|
+| `npm ci && npm run build` | `dist/web/`, from `game-data/` |
+| `npm start` | serves `dist/web/` |
+| `npm run engine` | the race and the menu again, after a change in `port/` or `src/`; then `npm run data` |
+| `npm run desktop:linux`, `npm run desktop:win`, `node tools/kit/dist-mac.mjs --name Vakantie-Racer-VERSION` | the packages |
+| `tools/unpack-discs.py nl=DISC en=DISC de=DISC` | the files of the discs; only needed for new data |
 
-## Pull requests
+Checks and their results: [docs/functional-parity.md](docs/functional-parity.md#how-to-repeat). After a fix only the checks it can affect. Releasing: [docs/releasing.md](docs/releasing.md). Website and rollback: [docs/hosting.md](docs/hosting.md); old files stay on the server, so the earlier `index.html` (kept in `work/deployed/`) brings an earlier version back.
 
-Keep them small. Say that an assistant helped, what you ran and what it printed. Do not upload the game's files or a compiler anywhere.
+## Things to know
 
-## Grinding and improving the permuter
+- `time_t` has eight bytes in a browser and four in the game's files. Look for such types when a file is read wrong.
+- The original waits in loops for a key to come up. A page can't, so those became `if (down) PortReleaseKeys()`. Keep the condition: one of these loops runs on every picture.
+- Ask WebGL for its limits once. Asking on every picture cost 18 ms.
+- Per-picture amounts of the original go through `PortFollow` and `PortGetSteps` (1/60 second). Do the same for a new one; `tools/checks/steps.mjs` shows the difference.
+- A paused race draws nothing by itself: call `vr_redraw` after a change of size or settings.
+- The opening film gets the line to itself; voices and race data are fetched after it.
 
-This repository uses the shared permuter in `NL-Retro-Decomps/grind-machine` via [grind.toml](grind.toml) — do not add a separate `permute.py` here. When you close a near-miss by hand with a general compiler-steering rewrite that `grind` missed (not a struct fix, wrong callee, or missing inline), note it under `### Permuter idea` in your PR description or open a *Permuter trick* issue on `NL-Retro-Decomps/grind-machine`. See [PERMUTER.md](https://github.com/NL-Retro-Decomps/.github/blob/main/docs/PERMUTER.md).
+## Rules
+
+- Do not post on Discord or open issues or pull requests in the upstream project without asking Rick. `gh` picks the parent of a fork: always give `--repo NostalgiaRealm/vakantieracer`.
+- GitHub `NostalgiaRealm/vakantieracer`: the port is branch `port-web`. `main` and `pr/*` belong to the work on the decompilation; a push to `main` also starts its workflows. GitLab `Nostalgia_Realm/vakantieracer`: the port is `main` (`git push gitlab port-web:main`). Rick kept this name; ask before renaming.
+- Leave the other checkout of the decompilation alone: `/home/rick/Documents/Rebuilds/Vakantie Racer (2000, PC)` and `~/.local/share/vakantieracer`.
+- The discs are read-only: `/mnt/Storage/Cloud/YouTube/Games/Vakantie Racer (2000, PC)/` and `/mnt/Storage/Cloud/YouTube/Games/Holiday Racer (2001, PC)/`. Reusable tools for this game are in `Tools/` in the first.
+- Everything in `/home/rick/Documents/Work/Ports/AGENTS.md` applies: downloads without approval, silent tests through the quiet-audio helper, Chromium only until the release build, no long test jobs unasked, language screen on every start, keyboard, controller and touch for everything, the 404 and 416 cache checks, no claim of full parity. A small fix that was already checked is released without repeating the tests.
+- No `error_page` in the game's Nginx route: it would switch off the server's own handlers.
+- Keep upstream mergeable: change `port/platform/` as little as possible, `src/` never.
