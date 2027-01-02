@@ -1,0 +1,20 @@
+{
+ "nl": {
+  "stageAfterWin": 1,
+  "prizeKeptOnNextScreen": true,
+  "sameAfterRestart": true,
+  "wheelAfterRestart": false
+ },
+ "en": {
+  "stageAfterWin": 1,
+  "prizeKeptOnNextScreen": true,
+  "sameAfterRestart": true,
+  "wheelAfterRestart": false
+ },
+ "de": {
+  "stageAfterWin": 1,
+  "prizeKeptOnNextScreen": true,
+  "sameAfterRestart": true,
+  "wheelAfterRestart": false
+ }
+}

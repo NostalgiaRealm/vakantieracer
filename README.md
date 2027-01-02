@@ -1,111 +1,83 @@
-<div align="center">
+# Vakantie Racer, Holiday Racer and Urlaubs Raser
 
-# Vakantie Racer
+Davilex's holiday racing game from 2000, with its three languages in one port for the browser, phones, Windows, Linux and macOS:
 
-[![Build and compare](https://github.com/NL-Retro-Decomps/vakantieracer/actions/workflows/build.yml/badge.svg)](https://github.com/NL-Retro-Decomps/vakantieracer/actions/workflows/build.yml)
-[![CI](https://github.com/NL-Retro-Decomps/vakantieracer/actions/workflows/ci.yml/badge.svg)](https://github.com/NL-Retro-Decomps/vakantieracer/actions/workflows/ci.yml)
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+- *Vakantie Racer* 1.01, Dutch
+- *Holiday Racer* 1.01, English
+- *Urlaubs Raser* 1.00, German
 
-<!-- status -->
-| Matching | Port | Progress |
-|---|---|---|
-| 4,804 of 4,804 functions, 100.00% of the bytes | Not started | [Progress and scoreboard](https://vakantieracer.retrodecomps.nl) |
-<!-- /status -->
+Six stages with campers, caravans and holiday cars, from Maastricht to Monaco. The garage, the wheel of fortune, the films, the voices and the help are in it, each in its own language.
 
-<img src="docs/media/cover.jpg" width="220" alt="Box cover of Vakantie Racer: six cartoon holidaymakers behind a camper van, with the Eiffel Tower on the left and a palm beach on the right">
+**Play: <https://games.nostalgiarealm.com/vakantieracer/>** · Downloads: [GitHub](https://github.com/NostalgiaRealm/Vakantie-Racer/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/Vakantie-Racer/-/releases) · [Changelog](CHANGELOG.md)
 
-</div>
+This is a fork of [NL-Retro-Decomps/vakantieracer](https://github.com/NL-Retro-Decomps/vakantieracer) (GPL-3.0-or-later), the matching decompilation of the game by Berobloom and the other contributors, and of the Linux port in it. Both parts of the game run from that source: the race is its C++ compiled to WebAssembly, the menu is its Delphi compiled to JavaScript. This fork adds the browser, the menu's drawing library, the English and German editions, touch, controllers, settings and desktop programs. Their own introduction is in [docs/upstream-README.md](docs/upstream-README.md). Made with AI-assisted reverse engineering.
 
-> [!IMPORTANT]
-> **The game is not included.** You need your own copy of the Vakantie Racer CD. Nothing here changes or redistributes the original files.
+## Controls
 
-A matching decompilation of **Vakantie Racer** (Davilex, 2000, Windows): its source code, written again until it compiles to exactly the same machine code as the programs on the CD.
+| action | keyboard | controller | touch |
+|---|---|---|---|
+| steer, throttle, brake and reverse | arrow keys | left stick or D-pad; RT and LT | steering wheel |
+| turbo | Ctrl | A | turbo button |
+| handbrake | Alt | B | brake button |
+| horn | space | X | horn button |
+| look back | hold 3 | RB | button |
+| camera | 1, 2, 4 | Y | camera button |
+| pause | P | Start | pause button |
+| stop, back | Esc | Back; B in menus | back button |
+| choose in menus | mouse, or Tab and Enter | a stick moves the pointer, A clicks; or D-pad | slide to move the pointer, tap to click |
+| type a name | keys | letters on the screen | letters on the screen |
+| skip a film | E or Esc | X | tap |
+| port settings | cogwheel | L3 | cogwheel |
+| hide the port's buttons | F9 | R3 | three fingers |
 
-In the game you race campers, caravans and cars from Maastricht to the Côte d'Azur, by way of Paris, Lyon and Marseille. It runs on a later version of the engine of [A2 Racer II](https://github.com/NL-Retro-Decomps/a2racer2).
+The driving keys can be changed in the game's own options.
 
-It consists of three programs, and all three count:
+## What was tested
 
-| Program | What it does | Written in |
-|---|---|---|
-| `VRacer.exe` | Starts the menu, then the race, then the menu again | Visual C++ 6.0 |
-| `spel.dat` | The race. It is an ordinary program under another name | Visual C++ 6.0 |
-| `Menu.exe` | Everything around the race: characters, garage, wheel of fortune, results | Delphi 5 |
+See [docs/functional-parity.md](docs/functional-parity.md). **This is no claim of full parity.**
 
-## Play
+@@TESTED@@
 
-The port can't replace the game yet: you can drive a race, but there is no menu. It is being made from the decompiled source, for Linux, Windows and the browser: see [the plan](docs/PLAN.md#the-port).
+Different on purpose: [docs/intentional-differences.md](docs/intentional-differences.md). Hidden and unused things: [docs/hidden-content.md](docs/hidden-content.md).
 
-The original runs under Wine: [docs/reference/runtime-wine.md](docs/reference/runtime-wine.md).
+## Run it yourself
 
-## How it works
+You need Node.js 24. Everything else, the packed game files and the compiled programs too, is in this repository.
 
-```mermaid
-flowchart LR
-    VR["src/vracer/ (C++)"] --> VC6["Visual C++ 6.0 (Wine)"]
-    SP["src/spel/ (C++)"] --> VC6
-    VC6 --> REC["reccmp vs VRacer.exe & spel.dat"]
-
-    MN["src/menu/ (Delphi)"] --> D5["Delphi 5 (Wine)"]
-    D5 --> DCMP["tools/delphi/compare.py vs Menu.exe"]
+```bash
+npm ci
 ```
 
-## Matching decompilation
-
-Each function is compiled with the original compiler and compared with the original, instruction by instruction. It counts when nothing differs. [How matching works](https://github.com/NL-Retro-Decomps/.github/blob/main/docs/HOW-MATCHING-WORKS.md) explains the idea, [docs/MATCHING.md](docs/MATCHING.md) the workflow here and [docs/COMPILER.md](docs/COMPILER.md) the compilers.
-
-```sh
-tools/check.sh                               # build, compare, print the progress
-tools/reccmp.sh spel --nolib                 # the score of every function in src/spel
-tools/reccmp.sh spel --verbose 0x4773c0      # where one function differs
+```bash
+npm run build
 ```
 
-`VRacer.exe` is finished. `Menu.exe` has its own comparison, `tools/delphi/compare.py`. Code of Microsoft and Borland inside the programs does not count, and neither does the DelphiX library.
-
-## Setup
-
-You need Linux, Wine with its 32-bit part, Python 3.10 or newer, the CD and the compilers. The compilers are not included: [docs/COMPILER.md](docs/COMPILER.md) says which ones and where they go.
-
-```sh
-mkdir -p orig
-cp "<CD>/data/spel.dat" "<CD>/data/VRacer.exe" "<CD>/data/MenuData/Menu.exe" orig/
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/reccmp-project detect --search-path orig
-tools/setup.sh      # says what is still missing, and checks that your version of the game is ours
+```bash
+npm start
 ```
 
-Run `tools/setup.sh` again when a `git pull` changed `requirements.txt`: it says whether you need a newer reccmp, and how to get it.
+Then open the address it prints. The website is the folder `dist/web/`; [docs/hosting.md](docs/hosting.md) says how to put it on your own server.
 
-## Layout
+Desktop packages, into `release/`:
 
-| Path | Contents |
-|---|---|
-| `src/spel/`, `src/vracer/` | The decompiled C++ of `spel.dat` and `VRacer.exe` |
-| `src/menu/` | The decompiled Delphi of `Menu.exe` |
-| `tools/` | Setup and checks; `build/` compiles, `analysis/` reads the programs, `delphi/` is for `Menu.exe`, `research/` holds the older research scripts |
-| `data/` | The function lists, the functions that match, checksums; `captures/` has recordings of the running original |
-| `docs/` | [The plan](docs/PLAN.md), [a worked example](docs/EXAMPLE.md), [matching](docs/MATCHING.md), [the compilers](docs/COMPILER.md) |
-| `docs/research/` | [What has been established](docs/research/README.md) about the game, and what is open |
-| `docs/reference/` | File formats, physics, AI, police, traffic, the menu, running the original |
-| `port/` | [The port](port/README.md): you can drive a race, without a menu yet |
+```bash
+npm run desktop:linux
+```
 
-## Contributing
+```bash
+npm run desktop:win
+```
 
-[CONTRIBUTING.md](CONTRIBUTING.md) says how to help, and [docs/PLAN.md](docs/PLAN.md) what is next.
+```bash
+npm run desktop:mac
+```
 
-## Credits
+The last one needs a Mac; `node tools/kit/dist-mac.mjs` makes the Mac packages on Linux. The packages are not signed by a known company, so Windows and macOS ask before the first start.
 
-<details>
-<summary>Credits</summary>
+## Change the game
 
-- The game and its box cover: Davilex, 2000. The cover shown is that of the later "The Ultimate Race Collection" edition.
-- [reccmp](https://github.com/isledecomp/reccmp), from the LEGO Island decompilation, compares our build with the original. We use [our fork](https://github.com/NL-Retro-Decomps/reccmp).
-- The build, the function finder and the library matching come from [Grachten Racer](https://github.com/NL-Retro-Decomps/grachtenracer) and [A2 Racer II](https://github.com/NL-Retro-Decomps/a2racer2).
-- [Capstone](https://www.capstone-engine.org) disassembles, and [Wine](https://www.winehq.org) runs the compilers of 1999.
+`npm run engine` compiles the race and the menu ([docs/reuse.md](docs/reuse.md) says with what). `npm run data` packs the game's files again; that needs your own copy of the discs. The decompiled source in `src/` stays as it is; changes for the port are in `port/` and `source/`.
 
-</details>
+## Rights
 
-## License
-
-Our code and notes are under the [GNU General Public License, version 3 or later (GPL-3.0-or-later)](LICENSE), with an additional attribution term under GPL section 7(b) (see [NOTICE.md](NOTICE.md)). Any work containing this material must preserve the credit text ("Based on the Vakantie Racer decompilation by NL Retro Decomps / https://github.com/NL-Retro-Decomps/vakantieracer") in its Appropriate Legal Notices. New contributions come in under GPL-3.0-or-later with this term.
-
-Earlier versions published under the MIT License retain their notice in [LICENSES/MIT.txt](LICENSES/MIT.txt). The license does not cover the game: Vakantie Racer, its data and its box cover are the property of their rights holders. This repository contains no game data and is meant for people who own the game. It is a fan project, not affiliated with Davilex or its successors.
+The game and its pictures, sounds and texts belong to their owners. The decompilation and this port are under the GNU GPL 3.0 or later: [LICENSE](LICENSE), [NOTICE.md](NOTICE.md). The texts are in the website and in every download.

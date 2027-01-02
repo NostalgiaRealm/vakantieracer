@@ -1,0 +1,17 @@
+{
+ "nl": {
+  "asks": true,
+  "emptyAccepted": false,
+  "name": "Test"
+ },
+ "en": {
+  "asks": true,
+  "emptyAccepted": false,
+  "name": "Test"
+ },
+ "de": {
+  "asks": true,
+  "emptyAccepted": false,
+  "name": "Test"
+ }
+}

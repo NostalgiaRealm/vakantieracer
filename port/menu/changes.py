@@ -47,6 +47,15 @@ CHANGES = {
         ('var\n  Attributes: Integer;\n', ''),
     ],
     'MenuSoundUtils': [
+        # Some of the numbered lines are not on the disc (rac2s0, rac4s0, rac3f0), and the original then stays silent.
+        ('  Number: Integer;\n  FileName: string;\nbegin\n  Number := Round', '  Number, Tries: Integer;\n  FileName: string;\nbegin\n  Number := Round'),
+        ('  Number := Round(Random(Count));\n  FileName := Name + IntToStr(Number);\n',
+         '''  Number := Round(Random(Count));
+  for Tries := 1 to Count do
+    if not FileExists(Data.Path + Name + IntToStr(Number) + '.WAV') then
+      Number := (Number + 1) mod Count;
+  FileName := Name + IntToStr(Number);
+'''),
         ('Sound := Data.SoundBuffers[I];', 'Sound := TDaviSoundBuffer(Data.SoundBuffers[I]);'),
     ],
     'MenuData': [
@@ -191,4 +200,8 @@ CHANGES = {
         ('  if FTransparent or not EqualRect(GetDrawRect, ClientRect) then\n    ControlStyle := ControlStyle - [csOpaque]\n  else\n    ControlStyle := ControlStyle + [csOpaque];\n', ''),
         ('  if csDesigning in ComponentState then\n    Canvas.DrawFocusRect(ClientRect);\n', ''),
     ],
+    # MenuProgram.Save puts these back: saving moves them on, and here it happens more often than at the end
+    'DataMenu': [('property PrevState: Integer read FPrevState;', 'property PrevState: Integer read FPrevState write FPrevState;\n    property LastMusic: Integer read FLastMusic write FLastMusic;')],
+    # a name of only spaces is none
+    'FormPlayerName': [('  DirectSound, MenuData', '  SysUtils, DirectSound, MenuData'), ("btnOk.Enabled := txtPlayerName.Text <> '';", "btnOk.Enabled := Trim(txtPlayerName.Text) <> '';")],
 }

@@ -1,0 +1,44 @@
+{
+ "en": {
+  "character": "piinrac4",
+  "chosen": "rac4s1 or rac4s2",
+  "track": "printr0",
+  "garage": "sjaintro",
+  "result": "applaus",
+  "wheel": "prf1tr0",
+  "start": "startrad",
+  "stop": "stoprad",
+  "prize": "rac4win or rac4los",
+  "next": "nexttrck",
+  "lostResult": "applaus",
+  "lost": "prf2tr1"
+ },
+ "nl": {
+  "character": "piinrac4",
+  "chosen": "rac4s1 or rac4s2",
+  "track": "printr0",
+  "garage": "sjaintro",
+  "result": "applaus",
+  "wheel": "prf1tr0",
+  "start": "startrad",
+  "stop": "stoprad",
+  "prize": "rac4win or rac4los",
+  "next": "nexttrck",
+  "lostResult": "applaus",
+  "lost": "prf2tr1"
+ },
+ "de": {
+  "character": "piinrac4",
+  "chosen": "rac4s0 or rac4s1 or rac4s2",
+  "track": "printr0",
+  "garage": "sjaintro",
+  "result": "applaus",
+  "wheel": "prf1tr0",
+  "start": "startrad",
+  "stop": "stoprad",
+  "prize": "rac4win or rac4los",
+  "next": "nexttrck",
+  "lostResult": "applaus",
+  "lost": "prf2tr1"
+ }
+}

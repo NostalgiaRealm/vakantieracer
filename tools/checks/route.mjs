@@ -52,5 +52,6 @@ for (const [id, ...actions] of route) {
   if (process.env.TELL) console.log(id, await page.evaluate(() => vakantieracer.menu?.targets().map((x) => x[0]).join(' ')));
 }
 writeFileSync(join(out, 'walk.json'), JSON.stringify(walk));
+writeFileSync(join(out, 'save.json'), await page.evaluate((e) => localStorage.getItem(`vakantieracer:save:${e}`) || 'null', edition));
 await browser.close(); close();
 process.exit(failed ? 1 : 0);

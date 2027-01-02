@@ -1,0 +1,4200 @@
+{
+ "reference": "Vakantie Racer 1.01, Holiday Racer 1.01 and Urlaubs Raser 1.00 on Windows 98 SE (86Box), menu 800x600, race 640x480 with a 3D card",
+ "port": "dist/web in Chromium at the same size through tools/checks/route.mjs, without the buttons of the page",
+ "gamma": 1,
+ "screens": [
+  {
+   "id": "de-character-0",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-0\"",
+   "reference": "../evidence/original/screens/de-character-0.png",
+   "port": "../evidence/port/screens/de-character-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-character-1",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-1\"",
+   "reference": "../evidence/original/screens/de-character-1.png",
+   "port": "../evidence/port/screens/de-character-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-character-2",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-2\"",
+   "reference": "../evidence/original/screens/de-character-2.png",
+   "port": "../evidence/port/screens/de-character-2.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-character-3",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-3\"",
+   "reference": "../evidence/original/screens/de-character-3.png",
+   "port": "../evidence/port/screens/de-character-3.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-character-4",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-4\"",
+   "reference": "../evidence/original/screens/de-character-4.png",
+   "port": "../evidence/port/screens/de-character-4.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-character-won",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-won\"",
+   "reference": "../evidence/original/screens/de-character-won.png",
+   "port": "../evidence/port/screens/de-character-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-difficulty",
+   "source": "src/menu/FormDifficulty.pas",
+   "how": "tools/checks/route.mjs, the step \"difficulty\"",
+   "reference": "../evidence/original/screens/de-difficulty.png",
+   "port": "../evidence/port/screens/de-difficulty.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-garage-motor",
+   "source": "src/menu/FormGarage.pas",
+   "how": "tools/checks/route.mjs, the step \"garage-motor\"",
+   "reference": "../evidence/original/screens/de-garage-motor.png",
+   "port": "../evidence/port/screens/de-garage-motor.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-garage",
+   "source": "src/menu/FormGarage.pas",
+   "how": "tools/checks/route.mjs, the step \"garage\"",
+   "reference": "../evidence/original/screens/de-garage.png",
+   "port": "../evidence/port/screens/de-garage.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-lost-host",
+   "source": "src/menu/FormHost.pas",
+   "how": "tools/checks/route.mjs, the step \"lost-host\"",
+   "reference": "../evidence/original/screens/de-lost-host.png",
+   "port": "../evidence/port/screens/de-lost-host.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-lost-winner",
+   "source": "src/menu/FormTrackWinner.pas",
+   "how": "tools/checks/route.mjs, the step \"lost-winner\"",
+   "reference": "../evidence/original/screens/de-lost-winner.png",
+   "port": "../evidence/port/screens/de-lost-winner.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-main-won",
+   "source": "src/menu/FormMainScreen.pas",
+   "how": "tools/checks/route.mjs, the step \"main-won\"",
+   "reference": "../evidence/original/screens/de-main-won.png",
+   "port": "../evidence/port/screens/de-main-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-main",
+   "source": "src/menu/FormMainScreen.pas",
+   "how": "tools/checks/route.mjs, the step \"main\"",
+   "reference": "../evidence/original/screens/de-main.png",
+   "port": "../evidence/port/screens/de-main.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-name",
+   "source": "src/menu/FormPlayerName.pas",
+   "how": "tools/checks/route.mjs, the step \"name\"",
+   "reference": "../evidence/original/screens/de-name.png",
+   "port": "../evidence/port/screens/de-name.png",
+   "ignore": [],
+   "difference": "the port leaves the name empty instead of filling in Speler, Player or Spieler"
+  },
+  {
+   "id": "de-next-round",
+   "source": "src/menu/FormTrackIntro.pas",
+   "how": "tools/checks/route.mjs, the step \"next-round\"",
+   "reference": "../evidence/original/screens/de-next-round.png",
+   "port": "../evidence/port/screens/de-next-round.png",
+   "ignore": [],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-options-2d",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-2d\"",
+   "reference": "../evidence/original/screens/de-options-2d.png",
+   "port": "../evidence/port/screens/de-options-2d.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-options-gamepad",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-gamepad\"",
+   "reference": "../evidence/original/screens/de-options-gamepad.png",
+   "port": "../evidence/port/screens/de-options-gamepad.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-options-high",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-high\"",
+   "reference": "../evidence/original/screens/de-options-high.png",
+   "port": "../evidence/port/screens/de-options-high.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-options-joystick",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-joystick\"",
+   "reference": "../evidence/original/screens/de-options-joystick.png",
+   "port": "../evidence/port/screens/de-options-joystick.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-options-keys",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-keys\"",
+   "reference": "../evidence/original/screens/de-options-keys.png",
+   "port": "../evidence/port/screens/de-options-keys.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-options-wheel",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-wheel\"",
+   "reference": "../evidence/original/screens/de-options-wheel.png",
+   "port": "../evidence/port/screens/de-options-wheel.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-options",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options\"",
+   "reference": "../evidence/original/screens/de-options.png",
+   "port": "../evidence/port/screens/de-options.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-player-delete",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-delete\"",
+   "reference": "../evidence/original/screens/de-player-delete.png",
+   "port": "../evidence/port/screens/de-player-delete.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-player-deleted",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-deleted\"",
+   "reference": "../evidence/original/screens/de-player-deleted.png",
+   "port": "../evidence/port/screens/de-player-deleted.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-player-new",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-new\"",
+   "reference": "../evidence/original/screens/de-player-new.png",
+   "port": "../evidence/port/screens/de-player-new.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the port leaves the name empty instead of filling in Speler, Player or Spieler"
+  },
+  {
+   "id": "de-player-two",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-two\"",
+   "reference": "../evidence/original/screens/de-player-two.png",
+   "port": "../evidence/port/screens/de-player-two.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-player",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player\"",
+   "reference": "../evidence/original/screens/de-player.png",
+   "port": "../evidence/port/screens/de-player.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-quick-0",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-0\"",
+   "reference": "../evidence/original/screens/de-quick-0.png",
+   "port": "../evidence/port/screens/de-quick-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-quick-1",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-1\"",
+   "reference": "../evidence/original/screens/de-quick-1.png",
+   "port": "../evidence/port/screens/de-quick-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-quick-2",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-2\"",
+   "reference": "../evidence/original/screens/de-quick-2.png",
+   "port": "../evidence/port/screens/de-quick-2.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-quick-3",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-3\"",
+   "reference": "../evidence/original/screens/de-quick-3.png",
+   "port": "../evidence/port/screens/de-quick-3.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-quick-4",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-4\"",
+   "reference": "../evidence/original/screens/de-quick-4.png",
+   "port": "../evidence/port/screens/de-quick-4.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-quick-5",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-5\"",
+   "reference": "../evidence/original/screens/de-quick-5.png",
+   "port": "../evidence/port/screens/de-quick-5.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-result-last",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-last\"",
+   "reference": "../evidence/original/screens/de-result-last.png",
+   "port": "../evidence/port/screens/de-result-last.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-result-lost",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-lost\"",
+   "reference": "../evidence/original/screens/de-result-lost.png",
+   "port": "../evidence/port/screens/de-result-lost.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-result-record",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-record\"",
+   "reference": "../evidence/original/screens/de-result-record.png",
+   "port": "../evidence/port/screens/de-result-record.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "Urlaubs Raser 1.00 has no Help button in this window, the later versions and the port do; the cursor; the letters"
+  },
+  {
+   "id": "de-result",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result\"",
+   "reference": "../evidence/original/screens/de-result.png",
+   "port": "../evidence/port/screens/de-result.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-start-info",
+   "source": "src/menu/FormStartInfo.pas",
+   "how": "tools/checks/route.mjs, the step \"start-info\"",
+   "reference": "../evidence/original/screens/de-start-info.png",
+   "port": "../evidence/port/screens/de-start-info.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-track-0",
+   "source": "src/menu/FormTrack.pas",
+   "how": "tools/checks/route.mjs, the step \"track-0\"",
+   "reference": "../evidence/original/screens/de-track-0.png",
+   "port": "../evidence/port/screens/de-track-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      386,
+      134,
+      262,
+      204
+     ],
+     "why": "the film of the stage: the original shows another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-track-1",
+   "source": "src/menu/FormTrack.pas",
+   "how": "tools/checks/route.mjs, the step \"track-1\"",
+   "reference": "../evidence/original/screens/de-track-1.png",
+   "port": "../evidence/port/screens/de-track-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      386,
+      134,
+      262,
+      204
+     ],
+     "why": "the film of the stage: the original shows another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-wheel-won",
+   "source": "src/menu/FormWheelOfFortune.pas",
+   "how": "tools/checks/route.mjs, the step \"wheel-won\"",
+   "reference": "../evidence/original/screens/de-wheel-won.png",
+   "port": "../evidence/port/screens/de-wheel-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      176,
+      124,
+      258,
+      264
+     ],
+     "why": "the lamp that runs around the wheel: another moment"
+    },
+    {
+     "box": [
+      550,
+      280,
+      84,
+      90
+     ],
+     "why": "the prize is drawn by chance"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-wheel",
+   "source": "src/menu/FormWheelOfFortune.pas",
+   "how": "tools/checks/route.mjs, the step \"wheel\"",
+   "reference": "../evidence/original/screens/de-wheel.png",
+   "port": "../evidence/port/screens/de-wheel.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      176,
+      124,
+      258,
+      264
+     ],
+     "why": "the lamp that runs around the wheel: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "de-winner",
+   "source": "src/menu/FormWinRace.pas",
+   "how": "tools/checks/route.mjs, the step \"winner\"",
+   "reference": "../evidence/original/screens/de-winner.png",
+   "port": "../evidence/port/screens/de-winner.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      206,
+      126,
+      352,
+      268
+     ],
+     "why": "the film of the winner: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-character-0",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-0\"",
+   "reference": "../evidence/original/screens/en-character-0.png",
+   "port": "../evidence/port/screens/en-character-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-character-1",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-1\"",
+   "reference": "../evidence/original/screens/en-character-1.png",
+   "port": "../evidence/port/screens/en-character-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-character-2",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-2\"",
+   "reference": "../evidence/original/screens/en-character-2.png",
+   "port": "../evidence/port/screens/en-character-2.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-character-3",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-3\"",
+   "reference": "../evidence/original/screens/en-character-3.png",
+   "port": "../evidence/port/screens/en-character-3.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-character-4",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-4\"",
+   "reference": "../evidence/original/screens/en-character-4.png",
+   "port": "../evidence/port/screens/en-character-4.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-character-won",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-won\"",
+   "reference": "../evidence/original/screens/en-character-won.png",
+   "port": "../evidence/port/screens/en-character-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-difficulty",
+   "source": "src/menu/FormDifficulty.pas",
+   "how": "tools/checks/route.mjs, the step \"difficulty\"",
+   "reference": "../evidence/original/screens/en-difficulty.png",
+   "port": "../evidence/port/screens/en-difficulty.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-garage-motor",
+   "source": "src/menu/FormGarage.pas",
+   "how": "tools/checks/route.mjs, the step \"garage-motor\"",
+   "reference": "../evidence/original/screens/en-garage-motor.png",
+   "port": "../evidence/port/screens/en-garage-motor.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-garage",
+   "source": "src/menu/FormGarage.pas",
+   "how": "tools/checks/route.mjs, the step \"garage\"",
+   "reference": "../evidence/original/screens/en-garage.png",
+   "port": "../evidence/port/screens/en-garage.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-lost-host",
+   "source": "src/menu/FormHost.pas",
+   "how": "tools/checks/route.mjs, the step \"lost-host\"",
+   "reference": "../evidence/original/screens/en-lost-host.png",
+   "port": "../evidence/port/screens/en-lost-host.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-lost-winner",
+   "source": "src/menu/FormTrackWinner.pas",
+   "how": "tools/checks/route.mjs, the step \"lost-winner\"",
+   "reference": "../evidence/original/screens/en-lost-winner.png",
+   "port": "../evidence/port/screens/en-lost-winner.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-main-won",
+   "source": "src/menu/FormMainScreen.pas",
+   "how": "tools/checks/route.mjs, the step \"main-won\"",
+   "reference": "../evidence/original/screens/en-main-won.png",
+   "port": "../evidence/port/screens/en-main-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-main",
+   "source": "src/menu/FormMainScreen.pas",
+   "how": "tools/checks/route.mjs, the step \"main\"",
+   "reference": "../evidence/original/screens/en-main.png",
+   "port": "../evidence/port/screens/en-main.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-name",
+   "source": "src/menu/FormPlayerName.pas",
+   "how": "tools/checks/route.mjs, the step \"name\"",
+   "reference": "../evidence/original/screens/en-name.png",
+   "port": "../evidence/port/screens/en-name.png",
+   "ignore": [],
+   "difference": "the port leaves the name empty instead of filling in Speler, Player or Spieler"
+  },
+  {
+   "id": "en-next-round",
+   "source": "src/menu/FormTrackIntro.pas",
+   "how": "tools/checks/route.mjs, the step \"next-round\"",
+   "reference": "../evidence/original/screens/en-next-round.png",
+   "port": "../evidence/port/screens/en-next-round.png",
+   "ignore": [],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-options-2d",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-2d\"",
+   "reference": "../evidence/original/screens/en-options-2d.png",
+   "port": "../evidence/port/screens/en-options-2d.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-options-gamepad",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-gamepad\"",
+   "reference": "../evidence/original/screens/en-options-gamepad.png",
+   "port": "../evidence/port/screens/en-options-gamepad.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-options-high",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-high\"",
+   "reference": "../evidence/original/screens/en-options-high.png",
+   "port": "../evidence/port/screens/en-options-high.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-options-joystick",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-joystick\"",
+   "reference": "../evidence/original/screens/en-options-joystick.png",
+   "port": "../evidence/port/screens/en-options-joystick.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-options-keys",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-keys\"",
+   "reference": "../evidence/original/screens/en-options-keys.png",
+   "port": "../evidence/port/screens/en-options-keys.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-options-wheel",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-wheel\"",
+   "reference": "../evidence/original/screens/en-options-wheel.png",
+   "port": "../evidence/port/screens/en-options-wheel.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-options",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options\"",
+   "reference": "../evidence/original/screens/en-options.png",
+   "port": "../evidence/port/screens/en-options.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-player-delete",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-delete\"",
+   "reference": "../evidence/original/screens/en-player-delete.png",
+   "port": "../evidence/port/screens/en-player-delete.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-player-deleted",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-deleted\"",
+   "reference": "../evidence/original/screens/en-player-deleted.png",
+   "port": "../evidence/port/screens/en-player-deleted.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-player-new",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-new\"",
+   "reference": "../evidence/original/screens/en-player-new.png",
+   "port": "../evidence/port/screens/en-player-new.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the port leaves the name empty instead of filling in Speler, Player or Spieler"
+  },
+  {
+   "id": "en-player-two",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-two\"",
+   "reference": "../evidence/original/screens/en-player-two.png",
+   "port": "../evidence/port/screens/en-player-two.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-player",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player\"",
+   "reference": "../evidence/original/screens/en-player.png",
+   "port": "../evidence/port/screens/en-player.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-quick-0",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-0\"",
+   "reference": "../evidence/original/screens/en-quick-0.png",
+   "port": "../evidence/port/screens/en-quick-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-quick-1",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-1\"",
+   "reference": "../evidence/original/screens/en-quick-1.png",
+   "port": "../evidence/port/screens/en-quick-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-quick-2",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-2\"",
+   "reference": "../evidence/original/screens/en-quick-2.png",
+   "port": "../evidence/port/screens/en-quick-2.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-quick-3",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-3\"",
+   "reference": "../evidence/original/screens/en-quick-3.png",
+   "port": "../evidence/port/screens/en-quick-3.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-quick-4",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-4\"",
+   "reference": "../evidence/original/screens/en-quick-4.png",
+   "port": "../evidence/port/screens/en-quick-4.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-quick-5",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-5\"",
+   "reference": "../evidence/original/screens/en-quick-5.png",
+   "port": "../evidence/port/screens/en-quick-5.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-result-last",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-last\"",
+   "reference": "../evidence/original/screens/en-result-last.png",
+   "port": "../evidence/port/screens/en-result-last.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-result-lost",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-lost\"",
+   "reference": "../evidence/original/screens/en-result-lost.png",
+   "port": "../evidence/port/screens/en-result-lost.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-result-record",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-record\"",
+   "reference": "../evidence/original/screens/en-result-record.png",
+   "port": "../evidence/port/screens/en-result-record.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-result",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result\"",
+   "reference": "../evidence/original/screens/en-result.png",
+   "port": "../evidence/port/screens/en-result.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-start-info",
+   "source": "src/menu/FormStartInfo.pas",
+   "how": "tools/checks/route.mjs, the step \"start-info\"",
+   "reference": "../evidence/original/screens/en-start-info.png",
+   "port": "../evidence/port/screens/en-start-info.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-track-0",
+   "source": "src/menu/FormTrack.pas",
+   "how": "tools/checks/route.mjs, the step \"track-0\"",
+   "reference": "../evidence/original/screens/en-track-0.png",
+   "port": "../evidence/port/screens/en-track-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      386,
+      134,
+      262,
+      204
+     ],
+     "why": "the film of the stage: the original shows another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-track-1",
+   "source": "src/menu/FormTrack.pas",
+   "how": "tools/checks/route.mjs, the step \"track-1\"",
+   "reference": "../evidence/original/screens/en-track-1.png",
+   "port": "../evidence/port/screens/en-track-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      386,
+      134,
+      262,
+      204
+     ],
+     "why": "the film of the stage: the original shows another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-wheel-won",
+   "source": "src/menu/FormWheelOfFortune.pas",
+   "how": "tools/checks/route.mjs, the step \"wheel-won\"",
+   "reference": "../evidence/original/screens/en-wheel-won.png",
+   "port": "../evidence/port/screens/en-wheel-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      176,
+      124,
+      258,
+      264
+     ],
+     "why": "the lamp that runs around the wheel: another moment"
+    },
+    {
+     "box": [
+      550,
+      280,
+      84,
+      90
+     ],
+     "why": "the prize is drawn by chance"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-wheel",
+   "source": "src/menu/FormWheelOfFortune.pas",
+   "how": "tools/checks/route.mjs, the step \"wheel\"",
+   "reference": "../evidence/original/screens/en-wheel.png",
+   "port": "../evidence/port/screens/en-wheel.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      176,
+      124,
+      258,
+      264
+     ],
+     "why": "the lamp that runs around the wheel: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "en-winner",
+   "source": "src/menu/FormWinRace.pas",
+   "how": "tools/checks/route.mjs, the step \"winner\"",
+   "reference": "../evidence/original/screens/en-winner.png",
+   "port": "../evidence/port/screens/en-winner.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      206,
+      126,
+      352,
+      268
+     ],
+     "why": "the film of the winner: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-character-0",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-0\"",
+   "reference": "../evidence/original/screens/nl-character-0.png",
+   "port": "../evidence/port/screens/nl-character-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-character-1",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-1\"",
+   "reference": "../evidence/original/screens/nl-character-1.png",
+   "port": "../evidence/port/screens/nl-character-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-character-2",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-2\"",
+   "reference": "../evidence/original/screens/nl-character-2.png",
+   "port": "../evidence/port/screens/nl-character-2.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-character-3",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-3\"",
+   "reference": "../evidence/original/screens/nl-character-3.png",
+   "port": "../evidence/port/screens/nl-character-3.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-character-4",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-4\"",
+   "reference": "../evidence/original/screens/nl-character-4.png",
+   "port": "../evidence/port/screens/nl-character-4.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-character-won",
+   "source": "src/menu/FormCharacter.pas",
+   "how": "tools/checks/route.mjs, the step \"character-won\"",
+   "reference": "../evidence/original/screens/nl-character-won.png",
+   "port": "../evidence/port/screens/nl-character-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-difficulty",
+   "source": "src/menu/FormDifficulty.pas",
+   "how": "tools/checks/route.mjs, the step \"difficulty\"",
+   "reference": "../evidence/original/screens/nl-difficulty.png",
+   "port": "../evidence/port/screens/nl-difficulty.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-ferrari-won",
+   "source": "src/menu/FormFerrari2.pas",
+   "how": "tools/checks/route.mjs, the step \"ferrari-won\"",
+   "reference": "../evidence/original/screens/nl-ferrari-won.png",
+   "port": "../evidence/port/screens/nl-ferrari-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-garage-motor",
+   "source": "src/menu/FormGarage.pas",
+   "how": "tools/checks/route.mjs, the step \"garage-motor\"",
+   "reference": "../evidence/original/screens/nl-garage-motor.png",
+   "port": "../evidence/port/screens/nl-garage-motor.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-garage",
+   "source": "src/menu/FormGarage.pas",
+   "how": "tools/checks/route.mjs, the step \"garage\"",
+   "reference": "../evidence/original/screens/nl-garage.png",
+   "port": "../evidence/port/screens/nl-garage.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-lost-host",
+   "source": "src/menu/FormHost.pas",
+   "how": "tools/checks/route.mjs, the step \"lost-host\"",
+   "reference": "../evidence/original/screens/nl-lost-host.png",
+   "port": "../evidence/port/screens/nl-lost-host.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-lost-track",
+   "source": "src/menu/FormHost.pas",
+   "how": "tools/checks/route.mjs, the step \"lost-track\"",
+   "reference": "../evidence/original/screens/nl-lost-track.png",
+   "port": "../evidence/port/screens/nl-lost-track.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-main-won",
+   "source": "src/menu/FormMainScreen.pas",
+   "how": "tools/checks/route.mjs, the step \"main-won\"",
+   "reference": "../evidence/original/screens/nl-main-won.png",
+   "port": "../evidence/port/screens/nl-main-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-main",
+   "source": "src/menu/FormMainScreen.pas",
+   "how": "tools/checks/route.mjs, the step \"main\"",
+   "reference": "../evidence/original/screens/nl-main.png",
+   "port": "../evidence/port/screens/nl-main.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-name",
+   "source": "src/menu/FormPlayerName.pas",
+   "how": "tools/checks/route.mjs, the step \"name\"",
+   "reference": "../evidence/original/screens/nl-name.png",
+   "port": "../evidence/port/screens/nl-name.png",
+   "ignore": [],
+   "difference": "the port leaves the name empty instead of filling in Speler, Player or Spieler"
+  },
+  {
+   "id": "nl-next-round",
+   "source": "src/menu/FormTrackIntro.pas",
+   "how": "after the wheel",
+   "evidence": "one bitmap; the same window is compared in English and German"
+  },
+  {
+   "id": "nl-options-2d",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-2d\"",
+   "reference": "../evidence/original/screens/nl-options-2d.png",
+   "port": "../evidence/port/screens/nl-options-2d.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the original PC stood on 2D, the port starts on 3D: the picture beside the choice; the letters"
+  },
+  {
+   "id": "nl-options-gamepad",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-gamepad\"",
+   "reference": "../evidence/original/screens/nl-options-gamepad.png",
+   "port": "../evidence/port/screens/nl-options-gamepad.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the original PC stood on 2D, the port starts on 3D: the picture beside the choice; the letters"
+  },
+  {
+   "id": "nl-options-high",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-high\"",
+   "reference": "../evidence/original/screens/nl-options-high.png",
+   "port": "../evidence/port/screens/nl-options-high.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the original PC stood on 2D, the port starts on 3D: the picture beside the choice; the letters"
+  },
+  {
+   "id": "nl-options-joystick",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-joystick\"",
+   "reference": "../evidence/original/screens/nl-options-joystick.png",
+   "port": "../evidence/port/screens/nl-options-joystick.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the original PC stood on 2D, the port starts on 3D: the picture beside the choice; the letters"
+  },
+  {
+   "id": "nl-options-keys",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-keys\"",
+   "reference": "../evidence/original/screens/nl-options-keys.png",
+   "port": "../evidence/port/screens/nl-options-keys.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the original PC stood on 2D, the port starts on 3D: the picture beside the choice; the letters"
+  },
+  {
+   "id": "nl-options-wheel",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options-wheel\"",
+   "reference": "../evidence/original/screens/nl-options-wheel.png",
+   "port": "../evidence/port/screens/nl-options-wheel.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the original PC stood on 2D, the port starts on 3D: the picture beside the choice; the letters"
+  },
+  {
+   "id": "nl-options",
+   "source": "src/menu/FormOptions.pas",
+   "how": "tools/checks/route.mjs, the step \"options\"",
+   "reference": "../evidence/original/screens/nl-options.png",
+   "port": "../evidence/port/screens/nl-options.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the original PC stood on 2D, the port starts on 3D: the picture beside the choice; the letters"
+  },
+  {
+   "id": "nl-player-delete",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-delete\"",
+   "reference": "../evidence/original/screens/nl-player-delete.png",
+   "port": "../evidence/port/screens/nl-player-delete.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-player-deleted",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-deleted\"",
+   "reference": "../evidence/original/screens/nl-player-deleted.png",
+   "port": "../evidence/port/screens/nl-player-deleted.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-player-new",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-new\"",
+   "reference": "../evidence/original/screens/nl-player-new.png",
+   "port": "../evidence/port/screens/nl-player-new.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "the port leaves the name empty instead of filling in Speler, Player or Spieler"
+  },
+  {
+   "id": "nl-player-two",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player-two\"",
+   "reference": "../evidence/original/screens/nl-player-two.png",
+   "port": "../evidence/port/screens/nl-player-two.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-player",
+   "source": "src/menu/FormPlayer.pas",
+   "how": "tools/checks/route.mjs, the step \"player\"",
+   "reference": "../evidence/original/screens/nl-player.png",
+   "port": "../evidence/port/screens/nl-player.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-quick-0",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-0\"",
+   "reference": "../evidence/original/screens/nl-quick-0.png",
+   "port": "../evidence/port/screens/nl-quick-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-quick-1",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-1\"",
+   "reference": "../evidence/original/screens/nl-quick-1.png",
+   "port": "../evidence/port/screens/nl-quick-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-quick-2",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-2\"",
+   "reference": "../evidence/original/screens/nl-quick-2.png",
+   "port": "../evidence/port/screens/nl-quick-2.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-quick-3",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-3\"",
+   "reference": "../evidence/original/screens/nl-quick-3.png",
+   "port": "../evidence/port/screens/nl-quick-3.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-quick-4",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-4\"",
+   "reference": "../evidence/original/screens/nl-quick-4.png",
+   "port": "../evidence/port/screens/nl-quick-4.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-quick-5",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-5\"",
+   "reference": "../evidence/original/screens/nl-quick-5.png",
+   "port": "../evidence/port/screens/nl-quick-5.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-quick-won",
+   "source": "src/menu/FormQuickRace.pas",
+   "how": "tools/checks/route.mjs, the step \"quick-won\"",
+   "reference": "../evidence/original/screens/nl-quick-won.png",
+   "port": "../evidence/port/screens/nl-quick-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-race-pause",
+   "source": "src/spel (the race)",
+   "how": "tools/checks/route.mjs, the step \"race-pause\"",
+   "reference": "../evidence/original/screens/nl-race-pause.png",
+   "port": "../evidence/port/screens/nl-race-pause.png",
+   "ignore": [],
+   "difference": "another moment of the race: cars, clock and places move on"
+  },
+  {
+   "id": "nl-race-start",
+   "source": "src/spel (the race)",
+   "how": "tools/checks/route.mjs, the step \"race-start\"",
+   "reference": "../evidence/original/screens/nl-race-start.png",
+   "port": "../evidence/port/screens/nl-race-start.png",
+   "ignore": [],
+   "difference": "another moment of the race: cars, clock and places move on"
+  },
+  {
+   "id": "nl-race-stop",
+   "source": "src/spel (the race)",
+   "how": "tools/checks/route.mjs, the step \"race-stop\"",
+   "reference": "../evidence/original/screens/nl-race-stop.png",
+   "port": "../evidence/port/screens/nl-race-stop.png",
+   "ignore": [],
+   "difference": "another moment of the race: cars, clock and places move on"
+  },
+  {
+   "id": "nl-result-all",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-all\"",
+   "reference": "../evidence/original/screens/nl-result-all.png",
+   "port": "../evidence/port/screens/nl-result-all.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-result-last",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-last\"",
+   "reference": "../evidence/original/screens/nl-result-last.png",
+   "port": "../evidence/port/screens/nl-result-last.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-result-lost",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-lost\"",
+   "reference": "../evidence/original/screens/nl-result-lost.png",
+   "port": "../evidence/port/screens/nl-result-lost.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-result-record",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result-record\"",
+   "reference": "../evidence/original/screens/nl-result-record.png",
+   "port": "../evidence/port/screens/nl-result-record.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-result",
+   "source": "src/menu/FormResults.pas",
+   "how": "tools/checks/route.mjs, the step \"result\"",
+   "reference": "../evidence/original/screens/nl-result.png",
+   "port": "../evidence/port/screens/nl-result.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-start-info",
+   "source": "src/menu/FormStartInfo.pas",
+   "how": "tools/checks/route.mjs, the step \"start-info\"",
+   "reference": "../evidence/original/screens/nl-start-info.png",
+   "port": "../evidence/port/screens/nl-start-info.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-track-0",
+   "source": "src/menu/FormTrack.pas",
+   "how": "tools/checks/route.mjs, the step \"track-0\"",
+   "reference": "../evidence/original/screens/nl-track-0.png",
+   "port": "../evidence/port/screens/nl-track-0.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      386,
+      134,
+      262,
+      204
+     ],
+     "why": "the film of the stage: the original shows another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-track-1",
+   "source": "src/menu/FormTrack.pas",
+   "how": "tools/checks/route.mjs, the step \"track-1\"",
+   "reference": "../evidence/original/screens/nl-track-1.png",
+   "port": "../evidence/port/screens/nl-track-1.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      386,
+      134,
+      262,
+      204
+     ],
+     "why": "the film of the stage: the original shows another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-wheel-turn",
+   "source": "src/menu/FormWheelOfFortune.pas",
+   "how": "tools/checks/route.mjs, the step \"wheel-turn\"",
+   "reference": "../evidence/original/screens/nl-wheel-turn.png",
+   "port": "../evidence/port/screens/nl-wheel-turn.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      176,
+      124,
+      258,
+      264
+     ],
+     "why": "the lamp that runs around the wheel: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-wheel-won",
+   "source": "src/menu/FormWheelOfFortune.pas",
+   "how": "tools/checks/route.mjs, the step \"wheel-won\"",
+   "reference": "../evidence/original/screens/nl-wheel-won.png",
+   "port": "../evidence/port/screens/nl-wheel-won.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      176,
+      124,
+      258,
+      264
+     ],
+     "why": "the lamp that runs around the wheel: another moment"
+    },
+    {
+     "box": [
+      550,
+      280,
+      84,
+      90
+     ],
+     "why": "the prize is drawn by chance"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-wheel",
+   "source": "src/menu/FormWheelOfFortune.pas",
+   "how": "tools/checks/route.mjs, the step \"wheel\"",
+   "reference": "../evidence/original/screens/nl-wheel.png",
+   "port": "../evidence/port/screens/nl-wheel.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      176,
+      124,
+      258,
+      264
+     ],
+     "why": "the lamp that runs around the wheel: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-winner-all",
+   "source": "src/menu/FormWinRace.pas",
+   "how": "tools/checks/route.mjs, the step \"winner-all\"",
+   "reference": "../evidence/original/screens/nl-winner-all.png",
+   "port": "../evidence/port/screens/nl-winner-all.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      206,
+      126,
+      352,
+      268
+     ],
+     "why": "the film of the winner: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  },
+  {
+   "id": "nl-winner",
+   "source": "src/menu/FormWinRace.pas",
+   "how": "tools/checks/route.mjs, the step \"winner\"",
+   "reference": "../evidence/original/screens/nl-winner.png",
+   "port": "../evidence/port/screens/nl-winner.png",
+   "ignore": [
+    {
+     "box": [
+      160,
+      90,
+      620,
+      24
+     ],
+     "why": "the row of lamps blinks: another moment"
+    },
+    {
+     "box": [
+      780,
+      270,
+      20,
+      60
+     ],
+     "why": "the mouse cursor, which the original draws and a browser does not photograph"
+    },
+    {
+     "box": [
+      206,
+      126,
+      352,
+      268
+     ],
+     "why": "the film of the winner: another moment"
+    }
+   ],
+   "difference": "only the letters: the browser smooths them, Windows 98 does not; place, width and line breaks are the same"
+  }
+ ],
+ "replaced": [
+  {
+   "original": "text, buttons and windows of Delphi’s library (the program brings its own)",
+   "port": "port/menu/Vcl.pas",
+   "screens": [
+    "de-main",
+    "de-options",
+    "en-main",
+    "en-options",
+    "nl-main",
+    "nl-options"
+   ]
+  },
+  {
+   "original": "Direct3D and DirectDraw",
+   "port": "port/web/renderer.cpp",
+   "screens": [
+    "nl-race-pause",
+    "nl-race-start"
+   ]
+  }
+ ],
+ "behavior": [
+  {
+   "id": "new-save",
+   "source": "TSaveGame.CreateNewPlayer",
+   "how": "Urlaubs Raser on Windows 98: a new player Test starts the first race; SaveGame0.rcr, every byte",
+   "reference": "../evidence/original/behavior/new-save.json",
+   "port": "../evidence/port/behavior/new-save.json"
+  },
+  {
+   "id": "player-name",
+   "source": "FormPlayerName, MainForm",
+   "how": "the first window: Enter without a name, with only spaces, then Test",
+   "reference": "../evidence/original/behavior/player-name.json",
+   "port": "../evidence/port/behavior/player-name.json",
+   "evidence": "the original from its code and static.ini: tools/original-behavior.py",
+   "difference": "the original fills in Speler, Player or Spieler; the port asks for a name and takes no empty one"
+  },
+  {
+   "id": "sounds",
+   "source": "PlayWaveFromFile and PlayRandomWave in the forms",
+   "how": "a new holiday race, won, the wheel, the next stage; the sounds each screen starts",
+   "reference": "../evidence/original/behavior/sounds.json",
+   "port": "../evidence/port/behavior/sounds.json",
+   "evidence": "the original from its code and static.ini: tools/original-behavior.py"
+  },
+  {
+   "id": "given-once",
+   "source": "TfrmWheelOfFortune.GivePrize",
+   "how": "the prize of the wheel, on the next screen and after closing and starting again",
+   "reference": "../evidence/original/behavior/given-once.json",
+   "port": "../evidence/port/behavior/given-once.json",
+   "evidence": "the original from its code and static.ini: tools/original-behavior.py"
+  },
+  {
+   "id": "every-win",
+   "source": "TfrmMain.FillRaceResultsVR",
+   "how": "tools/checks/career.mjs: every stage won in order with all five characters",
+   "reference": "../evidence/original/behavior/every-win.json",
+   "port": "../evidence/port/behavior/every-win.json",
+   "evidence": "the original from its code and static.ini: tools/original-behavior.py"
+  },
+  {
+   "id": "shop-and-locks",
+   "source": "TfrmGarage.btnBuyTuneUpClick",
+   "how": "a new player without points wants tyres",
+   "reference": "../evidence/original/behavior/shop-and-locks.json",
+   "port": "../evidence/port/behavior/shop-and-locks.json",
+   "evidence": "the original from its code and static.ini: tools/original-behavior.py"
+  }
+ ],
+ "cases": {
+  "first-start": [
+   "de-main",
+   "de-name",
+   "de-player",
+   "en-main",
+   "en-name",
+   "en-player",
+   "nl-main",
+   "nl-name",
+   "nl-player"
+  ],
+  "every-menu": [
+   "de-character-0",
+   "de-character-1",
+   "de-character-2",
+   "de-character-3",
+   "de-character-4",
+   "de-character-won",
+   "de-difficulty",
+   "de-garage-motor",
+   "de-garage",
+   "de-lost-host",
+   "de-lost-winner",
+   "de-main-won",
+   "de-main",
+   "de-name",
+   "de-next-round",
+   "de-options-2d",
+   "de-options-gamepad",
+   "de-options-high",
+   "de-options-joystick",
+   "de-options-keys",
+   "de-options-wheel",
+   "de-options",
+   "de-player-delete",
+   "de-player-deleted",
+   "de-player-new",
+   "de-player-two",
+   "de-player",
+   "de-quick-0",
+   "de-quick-1",
+   "de-quick-2",
+   "de-quick-3",
+   "de-quick-4",
+   "de-quick-5",
+   "de-result-last",
+   "de-result-lost",
+   "de-result-record",
+   "de-result",
+   "de-start-info",
+   "de-track-0",
+   "de-track-1",
+   "de-wheel-won",
+   "de-wheel",
+   "de-winner",
+   "en-character-0",
+   "en-character-1",
+   "en-character-2",
+   "en-character-3",
+   "en-character-4",
+   "en-character-won",
+   "en-difficulty",
+   "en-garage-motor",
+   "en-garage",
+   "en-lost-host",
+   "en-lost-winner",
+   "en-main-won",
+   "en-main",
+   "en-name",
+   "en-next-round",
+   "en-options-2d",
+   "en-options-gamepad",
+   "en-options-high",
+   "en-options-joystick",
+   "en-options-keys",
+   "en-options-wheel",
+   "en-options",
+   "en-player-delete",
+   "en-player-deleted",
+   "en-player-new",
+   "en-player-two",
+   "en-player",
+   "en-quick-0",
+   "en-quick-1",
+   "en-quick-2",
+   "en-quick-3",
+   "en-quick-4",
+   "en-quick-5",
+   "en-result-last",
+   "en-result-lost",
+   "en-result-record",
+   "en-result",
+   "en-start-info",
+   "en-track-0",
+   "en-track-1",
+   "en-wheel-won",
+   "en-wheel",
+   "en-winner",
+   "nl-character-0",
+   "nl-character-1",
+   "nl-character-2",
+   "nl-character-3",
+   "nl-character-4",
+   "nl-character-won",
+   "nl-difficulty",
+   "nl-ferrari-won",
+   "nl-garage-motor",
+   "nl-garage",
+   "nl-lost-host",
+   "nl-lost-track",
+   "nl-main-won",
+   "nl-main",
+   "nl-name",
+   "nl-next-round",
+   "nl-options-2d",
+   "nl-options-gamepad",
+   "nl-options-high",
+   "nl-options-joystick",
+   "nl-options-keys",
+   "nl-options-wheel",
+   "nl-options",
+   "nl-player-delete",
+   "nl-player-deleted",
+   "nl-player-new",
+   "nl-player-two",
+   "nl-player",
+   "nl-quick-0",
+   "nl-quick-1",
+   "nl-quick-2",
+   "nl-quick-3",
+   "nl-quick-4",
+   "nl-quick-5",
+   "nl-quick-won",
+   "nl-race-pause",
+   "nl-race-start",
+   "nl-race-stop",
+   "nl-result-all",
+   "nl-result-last",
+   "nl-result-lost",
+   "nl-result-record",
+   "nl-result",
+   "nl-start-info",
+   "nl-track-0",
+   "nl-track-1",
+   "nl-wheel-turn",
+   "nl-wheel-won",
+   "nl-wheel",
+   "nl-winner-all",
+   "nl-winner"
+  ],
+  "settings": [
+   "de-options-2d",
+   "de-options-gamepad",
+   "de-options-high",
+   "de-options-joystick",
+   "de-options-keys",
+   "de-options-wheel",
+   "de-options",
+   "en-options-2d",
+   "en-options-gamepad",
+   "en-options-high",
+   "en-options-joystick",
+   "en-options-keys",
+   "en-options-wheel",
+   "en-options",
+   "nl-options-2d",
+   "nl-options-gamepad",
+   "nl-options-high",
+   "nl-options-joystick",
+   "nl-options-keys",
+   "nl-options-wheel",
+   "nl-options"
+  ],
+  "in-game-menu": [
+   "nl-race-pause"
+  ],
+  "quit": [
+   "nl-race-stop"
+  ],
+  "failure": [
+   "de-lost-host",
+   "de-lost-winner",
+   "de-result-lost",
+   "en-lost-host",
+   "en-lost-winner",
+   "en-result-lost",
+   "nl-lost-host",
+   "nl-result-lost"
+  ],
+  "result": [
+   "de-next-round",
+   "de-result-record",
+   "de-result",
+   "de-wheel-won",
+   "de-wheel",
+   "en-next-round",
+   "en-result-record",
+   "en-result",
+   "en-wheel-won",
+   "en-wheel",
+   "nl-next-round",
+   "nl-result-record",
+   "nl-result",
+   "nl-wheel-won",
+   "nl-wheel"
+  ],
+  "finished-game": [
+   "de-character-won",
+   "de-main-won",
+   "de-wheel-won",
+   "en-character-won",
+   "en-main-won",
+   "en-wheel-won",
+   "nl-character-won",
+   "nl-ferrari-won",
+   "nl-main-won",
+   "nl-quick-won",
+   "nl-result-all",
+   "nl-wheel-won"
+  ],
+  "reward": [
+   "de-winner",
+   "en-winner",
+   "nl-ferrari-won",
+   "nl-winner-all",
+   "nl-winner"
+  ],
+  "full-list": {
+   "none": "no list scrolls: five players, five results, six stages"
+  },
+  "longest-text": [
+   "de-player-delete",
+   "de-player-two",
+   "en-player-delete",
+   "en-player-two",
+   "nl-player-delete",
+   "nl-player-two"
+  ],
+  "control-states": [
+   "de-garage-motor",
+   "de-garage",
+   "de-options-2d",
+   "de-quick-5",
+   "en-garage-motor",
+   "en-garage",
+   "en-options-2d",
+   "en-quick-5",
+   "nl-garage-motor",
+   "nl-garage",
+   "nl-options-2d",
+   "nl-quick-5",
+   "nl-wheel-turn"
+  ],
+  "new-save": [
+   "new-save"
+  ],
+  "player-name": [
+   "player-name"
+  ],
+  "sounds": [
+   "sounds"
+  ],
+  "given-once": [
+   "given-once"
+  ],
+  "every-win": [
+   "every-win"
+  ],
+  "shop-and-locks": [
+   "shop-and-locks"
+  ],
+  "old-save": {
+   "none": "there is no earlier release"
+  },
+  "unused-files": {
+   "none": "menu and race load their files with the original code; what is left out is named nowhere in the code or the ini files: docs/hidden-content.md"
+  }
+ }
+}

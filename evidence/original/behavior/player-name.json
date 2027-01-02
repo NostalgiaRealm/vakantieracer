@@ -1,0 +1,17 @@
+{
+ "nl": {
+  "asks": true,
+  "emptyAccepted": false,
+  "name": "Speler"
+ },
+ "en": {
+  "asks": true,
+  "emptyAccepted": false,
+  "name": "Player"
+ },
+ "de": {
+  "asks": true,
+  "emptyAccepted": false,
+  "name": "Spieler"
+ }
+}

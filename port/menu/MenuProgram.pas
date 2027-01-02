@@ -19,10 +19,16 @@ end;
 
 { What the original saves when it ends, for a page that is closed. }
 procedure TFinish.Save(Sender: TObject);
+var
+  PrevState, LastMusic: Integer;
 begin
   if Data.Player = nil then
     Exit;
+  PrevState := Data.MenuIni.PrevState;
+  LastMusic := Data.MenuIni.LastMusic;
   Data.MenuIni.SaveToFile(Data.Path + 'menu.ini');
+  Data.MenuIni.PrevState := PrevState;
+  Data.MenuIni.LastMusic := LastMusic;
   Data.SavePlayer;
 end;
 

@@ -136,6 +136,15 @@ struct ScriptItem
     patch_source(davi_script/items.h "void* m_set;" "ScriptPointer m_set;")
 endif()
 
+# The game and the script library had another size for a value, so the library wrote 4 bytes past each one.
+patch_source(game/script.h "#pragma pack(push, 1)
+#include \"../davi_script/args.h\"
+#pragma pack(pop)" "#include \"../davi_script/args.h\"")
+
+# This one looks at the place behind the last car before it looks at the number.
+patch_source(game/ai_nwtrf.cpp "g_trafficCars[i].m_object != object && i < TRAFFIC_COUNT; i++)"
+    "i < TRAFFIC_COUNT && g_trafficCars[i].m_object != object; i++)")
+
 # The script engine takes a value from every method. WebAssembly stops the program when there is none.
 patch_source(game/script.cpp "void SetVector(Vector3* vector, ScriptArgs* arguments)
 {

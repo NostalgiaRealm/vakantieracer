@@ -56,7 +56,7 @@ const script = put('src', 'main.js', await minified('source/main.js', 'esm'));
 const style = put('src', 'style.css', readFileSync(join(root, 'source/style.css')));
 cpSync(join(root, 'source/assets'), join(out, 'assets'), { recursive: true });
 // The license asks for its text in every copy: the website, and through it each package.
-writeFileSync(join(out, 'assets/licenses.txt'), ['NOTICE.md', 'LICENSE', 'LICENSES/MIT.txt'].map((file) => `${readFileSync(join(root, file), 'utf8').trim()}\n`).join(`\n${'='.repeat(78)}\n\n`));
+writeFileSync(join(out, 'assets/licenses.txt'), ['NOTICE.md', 'LICENSE', 'LICENSES/MIT.txt', 'LICENSES/emscripten.txt', 'LICENSES/SDL3.txt'].map((file) => `${readFileSync(join(root, file), 'utf8').trim()}\n`).join(`\n${'='.repeat(78)}\n\n`));
 const icon = join(root, 'source/favicon.ico');
 if (existsSync(icon)) cpSync(icon, join(out, 'favicon.ico'));
 

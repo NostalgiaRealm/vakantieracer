@@ -1,0 +1,74 @@
+{
+ "nl": {
+  "points": 0,
+  "turbo": 0,
+  "tuneUps": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "refused": true,
+  "afterBuying": {
+   "next": 0,
+   "points": 0,
+   "won": false,
+   "damage": 0,
+   "turbo": 0,
+   "tuneUps": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "en": {
+  "points": 0,
+  "turbo": 0,
+  "tuneUps": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "refused": true,
+  "afterBuying": {
+   "next": 0,
+   "points": 0,
+   "won": false,
+   "damage": 0,
+   "turbo": 0,
+   "tuneUps": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "de": {
+  "points": 0,
+  "turbo": 0,
+  "tuneUps": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "refused": true,
+  "afterBuying": {
+   "next": 0,
+   "points": 0,
+   "won": false,
+   "damage": 0,
+   "turbo": 0,
+   "tuneUps": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

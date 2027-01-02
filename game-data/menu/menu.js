@@ -25721,8 +25721,13 @@ rtl.module("MenuSoundUtils",["System","JS","Types","Vcl"],function () {
   };
   this.PlayRandomWave = function (Name, MakeCurrent, StopCurrent, Count) {
     var number = 0;
+    var Tries = 0;
     var FileName = "";
     number = Math.round(pas.System.Random(Count));
+    for (var $l = 1, $end = Count; $l <= $end; $l++) {
+      Tries = $l;
+      if (!pas.Vcl.FileExists(pas.MenuData.Data.FPath + Name + pas.SysUtils.IntToStr(number) + ".WAV")) number = (number + 1) % Count;
+    };
     FileName = Name + pas.SysUtils.IntToStr(number);
     $mod.PlayWaveFromFile(FileName,MakeCurrent,StopCurrent,-1);
   };
@@ -32259,13 +32264,13 @@ rtl.module("FormPlayerName",["System","CaptionFrm","DaviGraphicButton","JS","Typ
     };
     this.FormShow = function (Sender) {
       pas.MenuData.Data.LoadPicture(this.imgBackGround,this.Picture);
-      this.btnOk.SetEnabled(this.txtPlayerName.FText !== "");
+      this.btnOk.SetEnabled(pas.SysUtils.Trim(this.txtPlayerName.FText) !== "");
       this.txtPlayerName.SetColor(0xD6FF);
       this.txtPlayerName.SetFocus();
       this.txtPlayerName.SelectAll();
     };
     this.txtPlayerNameChange = function (Sender) {
-      this.btnOk.SetEnabled(this.txtPlayerName.FText !== "");
+      this.btnOk.SetEnabled(pas.SysUtils.Trim(this.txtPlayerName.FText) !== "");
     };
     this.FormClose = function (Sender, Action) {
       if (pas.DirectSound.SoundAvailable) ;
@@ -32287,7 +32292,7 @@ rtl.module("FormPlayerName",["System","CaptionFrm","DaviGraphicButton","JS","Typ
     $r.addMethod("btnHelpClick",0,[["Sender",pas.System.$rtti["TObject"]]],4);
   });
   this.frmPlayerName = null;
-},["DirectSound","MenuData"]);
+},["SysUtils","DirectSound","MenuData"]);
 rtl.module("FormWinRace",["System","BaseForm","DaviGraphicButton","JS","Types","Vcl"],function () {
   "use strict";
   var $mod = this;
@@ -33070,8 +33075,14 @@ rtl.module("program",["System","Vcl","MenuStrings","MenuData","MainForm","FormPl
       pas.MenuData.Data.DataDestroy(null);
     };
     this.Save = function (Sender) {
+      var PrevState = 0;
+      var LastMusic = 0;
       if (pas.MenuData.Data.FPlayer === null) return;
+      PrevState = pas.MenuData.Data.FMenuIni.FPrevState;
+      LastMusic = pas.MenuData.Data.FMenuIni.FLastMusic;
       pas.MenuData.Data.FMenuIni.SaveToFile(pas.MenuData.Data.FPath + "menu.ini");
+      pas.MenuData.Data.FMenuIni.FPrevState = PrevState;
+      pas.MenuData.Data.FMenuIni.FLastMusic = LastMusic;
       pas.MenuData.Data.SavePlayer();
     };
   });
