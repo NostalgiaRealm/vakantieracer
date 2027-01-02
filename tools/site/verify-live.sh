@@ -1,6 +1,6 @@
 #!/bin/bash
 # The published game and its card, without signing in: every file, the cache rules on errors, and
-# play in three browsers. Needs dist/web of the same version. GAME_URL can name another copy.
+# play in three browsers. Leave WAYLAND_DISPLAY set: without it headless Firefox has no WebGL. Needs dist/web of the same version. GAME_URL can name another copy.
 cd "$(dirname "$0")/../.." || exit 1
 export GAME_URL=${GAME_URL:-https://games.nostalgiarealm.com/vakantieracer/}
 Q=$HOME/Documents/Work/Ports/references/quiet-audio/quiet-audio
