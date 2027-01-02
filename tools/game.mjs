@@ -77,5 +77,5 @@ export default {
     check('the menu knows the player', (await names(p)).includes('btnQuickRace'));
   },
   async scene(p) { await choose(p); await newPlayer(p); await race(p); await p.page.keyboard.down('ArrowUp'); },
-  async repeat(p) { await p.page.keyboard.up('ArrowUp'); await leave(p); await race(p); await drive(p, 1500, false); },
+  async repeat(p) { await p.page.keyboard.up('ArrowUp'); if (p.touch) { await p.press('#game', 0.5, 0.6); await p.sleep(300); } await leave(p); await race(p); await drive(p, 1500, false); },
 };

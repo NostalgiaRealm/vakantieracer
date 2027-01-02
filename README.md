@@ -34,9 +34,9 @@ The driving keys can be changed in the game's own options.
 
 ## What was tested
 
-See [docs/functional-parity.md](docs/functional-parity.md). **This is no claim of full parity.**
+See [docs/functional-parity.md](docs/functional-parity.md).
 
-@@TESTED@@
+A test program played a new player's quick race in each language, went back to the menu, and found the player again after a restart. It also took all five characters through all six stages in each language, with races that end after some seconds. Each stage was driven for 40 seconds; no race was driven by hand to the finish. Browsers: Playwright's Chromium, Firefox and WebKit, installed Chrome and Firefox, Chrome on the Android emulator. The Windows packages ran under Wine, not on Windows; the Mac packages were built but not started on a Mac. **No claim of full parity.**
 
 Different on purpose: [docs/intentional-differences.md](docs/intentional-differences.md). Hidden and unused things: [docs/hidden-content.md](docs/hidden-content.md).
 

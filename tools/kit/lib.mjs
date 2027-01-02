@@ -62,13 +62,19 @@ export function player(page, { touch = false, patience = 1, out, kind = 'browser
   page.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) errors.push(m.text()); });
   const spot = async (t, fx = 0.5, fy = 0.5) => { if (Array.isArray(t)) return t; const b = await page.locator(t).first().boundingBox(); if (!b) throw new Error('not on the page: ' + t); return [b.x + b.width * fx, b.y + b.height * fy]; };
   let cdp; const finger = async (type, at) => { cdp ??= await page.context().newCDPSession(page); await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: at[0], y: at[1] }] : [] }); };
+  // After a tap Playwright's Firefox sends mousedown without the pointerdown that Firefox itself always sends, so the page gets one from here.
+  const pen = (type, [x, y]) => page.evaluate(([type, x, y]) => {
+    const own = Element.prototype.setPointerCapture; Element.prototype.setPointerCapture = function (id) { if (id !== 77) own.call(this, id); };
+    document.elementFromPoint(x, y)?.dispatchEvent(new PointerEvent(type, { pointerId: 77, pointerType: 'touch', isPrimary: true, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    Element.prototype.setPointerCapture = own;
+  }, [type, x, y]);
   const real = touch && engine === 'chromium'; // a finger that stays down; the other engines only know a short tap
   const p = {
     page, errors, kind, touch, patience, sleep, spot,
     /** One press: a selector or a point in the page. */
     press: input.press ? async (t, fx, fy) => input.press(await spot(t, fx, fy)) : async (t, fx, fy) => { const [x, y] = await spot(t, fx, fy); if (real) { await finger('touchStart', [x, y]); await sleep(120); await finger('touchEnd'); } else if (touch) await page.touchscreen.tap(x, y); else { await page.mouse.move(x, y); await sleep(40); await page.mouse.down(); await sleep(90); await page.mouse.up(); } },
     /** Holds the mouse or a finger down for ms. */
-    hold: input.hold ? async (t, ms, fx, fy) => input.hold(await spot(t, fx, fy), ms) : async (t, ms, fx, fy) => { const at = await spot(t, fx, fy); if (real) { await finger('touchStart', at); await sleep(ms); await finger('touchEnd'); } else { await page.mouse.move(...at); await page.mouse.down(); await sleep(ms); await page.mouse.up(); } },
+    hold: input.hold ? async (t, ms, fx, fy) => input.hold(await spot(t, fx, fy), ms) : async (t, ms, fx, fy) => { const at = await spot(t, fx, fy); if (real) { await finger('touchStart', at); await sleep(ms); await finger('touchEnd'); } else if (touch && engine === 'firefox') { await pen('pointerdown', at); await sleep(ms); await pen('pointerup', at); } else { await page.mouse.move(...at); await page.mouse.down(); await sleep(ms); await page.mouse.up(); } },
     async key(k, wait = 250) { await page.keyboard.press(k, { delay: 80 }); await sleep(wait); },
     async type(text) { await page.keyboard.type(text, { delay: 70 }); await sleep(200); },
     shot: async (name) => { if (out) { fs.mkdirSync(out, { recursive: true }); if (input.shot) input.shot(path.join(out, name + '.png')); else await page.screenshot({ path: path.join(out, name + '.png') }); } },

@@ -22,7 +22,7 @@
 - **Errors:** never let a 404 or an error page be cached (`no-store`), and never answer a missing file with the start page.
 - **Compression:** gzip for `.js`, `.css`, `.json`, `.wasm`, `.svg` and `.html`. Leave `.gz` and `.webm` alone.
 - **Byte ranges** must work for `.webm`: Safari plays no film without them.
-- **Request limits:** @@REQ@@. On 429 or 503 the game waits, tells the player, and goes on.
+- **Request limits:** a first visit asks for 15 files up to the start screen and about 75 in all with the opening film and a race. On 429 or 503 the game waits, tells the player, and goes on.
 - **Updates:** copy the new files first and `index.html` last, and keep the old files: open tabs still use them.
 
 `tools/site/vakantieracer.conf` is a complete Nginx example with these rules.
