@@ -93,7 +93,7 @@ def main():
     for path in (ROOT / 'port/menu').glob('*.pas'):
         (src / path.name).write_text(path.read_text())
     done = subprocess.run([PAS2JS / 'bin/pas2js', '-n', f'-Fu{PAS2JS}/packages/*/src', f'-Fu{PAS2JS}/packages/rtl/src', f'-Fu{src}', '-Jc',
-                           '-Jirtl.js', '-Tbrowser', '-OoRemoveNotUsedPrivates-', '-OoRemoveNotUsedDeclarations-', '-Mdelphi', '-vewnh' if '-v' in sys.argv else '-ve', f'-o{OUT}/program.js',
+                           '-Jirtl.js', '-Tbrowser', *(['-Cr'] if '--range' in sys.argv else []), '-OoRemoveNotUsedPrivates-', '-OoRemoveNotUsedDeclarations-', '-Mdelphi', '-vewnh' if '-v' in sys.argv else '-ve', f'-o{OUT}/program.js',
                            src / 'MenuProgram.pas'], capture_output=True, text=True)
     lines = [l for l in done.stdout.splitlines() if re.search('Error|Fatal|Warning', l)]
     print('\n'.join(lines[:60]))

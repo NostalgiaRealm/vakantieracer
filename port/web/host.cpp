@@ -21,6 +21,7 @@
 #include "engine/rd_main.h"
 #include "engine/waypoint.h"
 #include "game/ai_radio.h"
+#include "game/cm_main.h"
 #include "game/gm_config.h"
 #include "game/overlay.h"
 #include "game/plr_car.h"
@@ -228,10 +229,10 @@ EMSCRIPTEN_KEEPALIVE float* vr_sound(int count)
 EMSCRIPTEN_KEEPALIVE void vr_mute(int isMuted) { PortMuteSound(isMuted); }
 
 // For the checks, which drive a whole race: the angle from the nose of the player's car to the road this many pieces
-// ahead (4096 is a full turn), in the middle or on a lane, and how far the race is.
+// ahead (4096 is a full turn), in the middle or on a lane, how far the race is, and the places of the camera and the car.
 EMSCRIPTEN_KEEPALIVE float* vr_road(int ahead, int lane)
 {
-    static float road[7];
+    static float road[13];
     Object& car = g_objects[g_playerObject];
     Chunk& chunk = g_chunks[g_chunkOrder[(car.m_chunk + ahead + g_chunkOrderCount) % g_chunkOrderCount]];
     int count = g_direction ? chunk.m_laneCount : chunk.m_oppositeLaneCount;
@@ -244,6 +245,10 @@ EMSCRIPTEN_KEEPALIVE float* vr_road(int ahead, int lane)
     road[4] = g_playerPosition;
     road[5] = g_playerDamage;
     road[6] = count;
+    const Vector3& eye = g_cameras[g_raceCameras.m_numbers[g_cameraKind]].m_position;
+    const Vector3& place = g_objectTypes[car.m_type].m_position;
+    const float places[6] = {eye.x, eye.y, eye.z, place.x, place.y, place.z};
+    std::copy(places, places + 6, road + 7);
     return road;
 }
 

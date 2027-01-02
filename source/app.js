@@ -73,8 +73,6 @@ export class App {
     requestAnimationFrame((now) => this.look(now));
     if (this.developer) this.prepareDeveloper();
     else {
-      // The sound and the next race come while the player is in the menu.
-      this.files.group(['voices']).catch(() => {});
       await this.playMenu(true);
     }
     while (!this.stopped) {
@@ -262,8 +260,9 @@ export class App {
   modeNow() {
     if (this.waiting) return MODE.WAIT;
     if (this.race) return { [STATE.PAUSE]: MODE.PAUSE, [STATE.QUESTION]: MODE.QUESTION, [STATE.OVER]: MODE.OVER }[this.race.state] ?? MODE.DRIVE;
-    if (this.menu?.field()) return MODE.NAME;
-    return this.menu?.film()?.startsWith('intro') ? MODE.FILM : MODE.MENU;
+    if (!this.menu) return MODE.WAIT; // loading
+    if (this.menu.field()) return MODE.NAME;
+    return this.menu.film()?.startsWith('intro') ? MODE.FILM : MODE.MENU;
   }
 
   // The menu keeps its 4:3; the race fills the page, and its instruments make room for the buttons.
@@ -728,7 +727,7 @@ export class App {
     this.dirty = true; // the buttons say where the instruments go
   }
 
-  /** While the player is in the menu: what every race needs, after the voices. */
+  /** While the player is in the menu: what every race needs. Not earlier: the film at the start needs the line. */
   loadAhead() {
     if (this.ahead || navigator.connection?.saveData) return;
     this.ahead = true;

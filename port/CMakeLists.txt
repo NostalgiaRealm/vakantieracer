@@ -192,6 +192,162 @@ patch_source(engine/tmg_main.cpp "            float time = (float)counter.QuadPa
             m_elapsed = (float)((double)(counter.QuadPart - g_lastCounter) / m_frequency);
             g_lastCounter = counter.QuadPart;")
 
+# Much that moves took one step in every picture: the camera behind the car, smoke, loose objects, trains and planes, a
+# car that hits something. Some of it counted its pictures from the time of the first one. Now a step is 1/60 second:
+# with 60 pictures a second it is as it was, and at other and uneven rates it goes as fast. tools/checks/steps.mjs
+patch_source(engine/timing.h "extern Timing g_timing; // 0x00565a88" "extern Timing g_timing; // 0x00565a88
+
+const float PORT_STEP_TIME = 1.0f / 60.0f;
+float PortGetSteps();                                          // in this picture, with a part of one
+int PortGetWholeSteps();                                       // 0, 1 or more
+float PortGetStepPower(float factor);                          // for what is multiplied in every step
+float PortFollow(float behind, float moved, float factor);     // for what goes a part of its way in every step")
+patch_source(engine/tmg_main.cpp "// FUNCTION: SPEL 0x004777e0" "static float g_wholeSteps = 0.0f; // with the part that is left
+static int g_stepsNow = 1;
+
+
+static void CountSteps(float steps)
+{
+    g_wholeSteps += steps + 0.0001f; // 60 pictures a second are one step each
+    g_stepsNow = (int)g_wholeSteps;
+    g_wholeSteps -= g_stepsNow;
+    if (g_wholeSteps < 0.01f)
+        g_wholeSteps = 0.0f;
+}
+
+float PortGetSteps() { return g_timing.GetElapsed() / PORT_STEP_TIME; }
+int PortGetWholeSteps() { return g_stepsNow; }
+float PortGetStepPower(float factor) { return powf(factor, PortGetSteps()); }
+
+// What is followed moved in the picture before this one.
+float PortFollow(float behind, float moved, float factor)
+{
+    float left = 1.0f - factor;
+    if (left <= 0.0f)
+        return 0.0f;
+    float power = powf(left, g_portStepsBefore);
+    return power * behind - moved / g_portStepsBefore * left * (1.0f - power) / factor;
+}
+
+// FUNCTION: SPEL 0x004777e0")
+patch_source(engine/tmg_main.cpp "void Timing::Update()
+{
+    LARGE_INTEGER counter;" "static void CountSteps(float steps);
+static float g_portStepsBefore = 1.0f;
+
+void Timing::Update()
+{
+    LARGE_INTEGER counter;
+    g_portStepsBefore = PortGetSteps();")
+patch_source(engine/tmg_main.cpp "    if (g_elapsedIndex >= ELAPSED_COUNT)
+        g_elapsedIndex = 0;
+}" "    if (g_elapsedIndex >= ELAPSED_COUNT)
+        g_elapsedIndex = 0;
+    CountSteps(PortGetSteps());
+}")
+patch_source(engine/camera.h "    T_ARRAY<D3DMATRIX> m_followMatrices;" "    T_ARRAY<D3DMATRIX> m_followMatrices;
+    Vector3 m_lastWanted; // where it would have been in the picture before, without the damping")
+patch_source(engine/cam_main.cpp "#include \"object3d.h\"" "#include \"object3d.h\"
+#include \"timing.h\"")
+patch_source(engine/cam_main.cpp "    m_followIndex = 0;
+    m_followPositions.Allocate(5);" "    m_followIndex = 0;
+    m_lastWanted = g_noOffset;
+    m_followPositions.Allocate(5);")
+patch_source(engine/cam_main.cpp "        if (m_dampening == 1)
+        {
+            Log(\"DAMPENING is ON.\\n\");
+            difference = m_position - m_lastPosition;
+            Vector3 offset;
+            offset = RotateVector(difference, TransposeMatrix(g_objectTypes[m_targetLockType].m_matrix));
+            local = offset * m_dampeningFactor;
+            world = RotateVector(local, g_objectTypes[m_targetLockType].m_matrix);
+            m_position = world + m_lastPosition;
+        }" "        Vector3 wanted = m_position;
+        if (m_dampening == 1)
+        {
+            D3DMATRIX back = TransposeMatrix(g_objectTypes[m_targetLockType].m_matrix);
+            Vector3 behind = RotateVector(m_lastPosition - m_lastWanted, back);
+            Vector3 moved = RotateVector(wanted - m_lastWanted, back);
+            local.x = PortFollow(behind.x, moved.x, m_dampeningFactor.x);
+            local.y = PortFollow(behind.y, moved.y, m_dampeningFactor.y);
+            local.z = PortFollow(behind.z, moved.z, m_dampeningFactor.z);
+            world = RotateVector(local, g_objectTypes[m_targetLockType].m_matrix);
+            m_position = world + wanted;
+        }
+        m_lastWanted = wanted;")
+patch_source(game/ai_main.cpp "    g_objects[object].m_sideSpeed *= 0.95f;
+    g_objects[object].m_upSpeed *= 0.95f;
+    g_objects[object].m_speed *= 0.95f;" "    float part = PortGetStepPower(0.95f);
+    g_objects[object].m_sideSpeed *= part;
+    g_objects[object].m_upSpeed *= part;
+    g_objects[object].m_speed *= part;")
+patch_source(game/tob_main.cpp "int HandleType10(int object);" "#include \"../engine/timing.h\"
+int HandleType10(int object);")
+patch_source(game/tob_main.cpp "    g_objects[object].GetVelocity() *= 0.9f;
+    g_objects[object].m_turnSpeed *= 0.9f;" "    g_objects[object].GetVelocity() *= PortGetStepPower(0.9f);
+    g_objects[object].m_turnSpeed *= PortGetStepPower(0.9f);")
+patch_source(game/tob_type21.cpp "#include \"../engine/object.h\"" "#include \"../engine/object.h\"
+#include \"../engine/timing.h\"")
+patch_source(game/tob_type21.cpp "    g_objects[object].GetVelocity() *= 0.95f;
+    g_objects[object].m_turnSpeed *= 0.95f;" "    g_objects[object].GetVelocity() *= PortGetStepPower(0.95f);
+    g_objects[object].m_turnSpeed *= PortGetStepPower(0.95f);")
+patch_source(game/par_mail.cpp "    m_speed.x *= 0.99f;
+    m_speed.z *= 0.99f;" "    m_speed.x *= powf(0.99f, time * 60.0f);
+    m_speed.z *= powf(0.99f, time * 60.0f);")
+patch_source(game/gfx_wolk.cpp "    GrowCloud(index);
+    FadeCloud(index);
+    Vector3 speed = g_cloudTable[CheckCloudIndex(index)].m_speed;
+    g_cloudTable[CheckCloudIndex(index)].m_speed *= 0.9f;" "    Vector3 speed(0.0f, 0.0f, 0.0f);
+    for (int step = PortGetWholeSteps(); step > 0; step--)
+    {
+        GrowCloud(index);
+        FadeCloud(index);
+        speed += g_cloudTable[CheckCloudIndex(index)].m_speed;
+        g_cloudTable[CheckCloudIndex(index)].m_speed *= 0.9f;
+    }")
+patch_source(game/gfx_wolk.cpp "m_life = 4.0f / g_timing.GetElapsed();" "m_life = 4.0f / PORT_STEP_TIME;")
+patch_source(game/gfx_wolk.cpp "if (++g_cloudTable[CheckCloudIndex(i)].m_age >=" "if ((g_cloudTable[CheckCloudIndex(i)].m_age += PortGetWholeSteps()) >=")
+patch_source(game/gfx_skid.cpp "int life = (int)(20.0f / g_timing.GetElapsed());" "int life = (int)(20.0f / PORT_STEP_TIME);")
+patch_source(game/gfx_skid.cpp "            g_skidMarkTable[CheckSkidIndex(i)].m_age++;" "            if (!PortGetWholeSteps())
+                continue;
+            g_skidMarkTable[CheckSkidIndex(i)].m_age += PortGetWholeSteps();")
+patch_source(game/gfx_skid.cpp "        ContinueSkidMark(g_currentSkidMark, object, skid);" "        if (PortGetWholeSteps())
+            ContinueSkidMark(g_currentSkidMark, object, skid);")
+patch_source(game/gfx_flag.cpp "g_flag.m_frameCount = (int)(2.0f / g_timing.GetElapsed());" "g_flag.m_frameCount = (int)(2.0f / PORT_STEP_TIME);")
+patch_source(game/gfx_flag.cpp "    g_flag.m_frame++;
+    if (g_flag.m_frame >= g_flag.m_frameCount)
+        g_flag.m_frame = 0;" "    g_flag.m_frame = (g_flag.m_frame + PortGetWholeSteps()) % g_flag.m_frameCount;")
+patch_source(game/ev_g_ovr.cpp "int g_orbitAngleStep = 0;" "int g_orbitAngleStep = 0;
+static float g_orbitTurned = 0.0f;")
+patch_source(game/ev_g_ovr.cpp "    g_orbitAngle = -1024;" "    g_orbitAngle = -1024;
+    g_orbitTurned = 0.0f;")
+patch_source(game/ev_g_ovr.cpp "    g_orbitAngle += g_orbitAngleStep;" "    g_orbitTurned += 4096.0f / 8.0f * g_timing.GetElapsed();
+    g_orbitAngle = -1024 + (int)g_orbitTurned;")
+# The paths: trains, helicopters, planes and the camera of the start. Their step has a part now.
+patch_source(game/paths.h "    int m_step;" "    float m_step;")
+patch_source(game/paths.h "// Something that moves along a path." "#include \"../engine/timing.h\"
+
+// Something that moves along a path.")
+patch_source(game/paths.h "GetPathPosition(int index, int stepCount, int step," "GetPathPosition(int index, int stepCount, float step,")
+patch_source(game/pth_main.cpp "GetPathPosition(int index, int stepCount, int step," "GetPathPosition(int index, int stepCount, float step,")
+patch_source(game/pth_main.cpp "    int point = step / pieceSteps;" "    int point = (int)(step / pieceSteps);")
+patch_source(game/pth_main.cpp "    int pieceStep = step - point * pieceSteps;" "    float pieceStep = step - point * pieceSteps;")
+patch_source(game/pth_main.cpp "        pieceSteps = pieceStep + 1;" "        pieceSteps = (int)pieceStep + 1;")
+patch_source(game/pth_main.cpp "float BlendPath(float* values, int step, int stepCount);" "float BlendPath(float* values, float step, int stepCount);")
+patch_source(game/pth_main.cpp "float BlendPath(float* values, int step, int stepCount)
+{" "float BlendPath(float* values, float step, int stepCount)
+{")
+patch_source(game/pth_main.cpp "224, SOURCE, step, stepCount);" "224, SOURCE, (int)step, stepCount);")
+patch_source(game/pth_main.cpp "m_time * 0.001f / g_timing.GetElapsed());" "m_time * 0.001f / PORT_STEP_TIME);")
+patch_source(game/pth_trfc.cpp "(int)(time / g_timing.GetElapsed());" "(int)(time / PORT_STEP_TIME);")
+patch_source(game/pth_cam.cpp "    int step = state->m_step % state->m_stepCount;" "    float step = fmodf(state->m_step, (float)state->m_stepCount);")
+patch_source(game/pth_cam.cpp "MoveToPlayer(0.1f)" "MoveToPlayer(1.0f - PortGetStepPower(0.9f))")
+foreach(path cam heli plane rond train trfc)
+    patch_source(game/pth_${path}.cpp "state->m_step++;" "state->m_step += PortGetSteps();")
+endforeach()
+patch_source(game/pth_heli.cpp "m_angle += 512.0f;" "m_angle += 512.0f * PortGetSteps();")
+patch_source(game/pth_heli.cpp "m_pitch += 512.0f;" "m_pitch += 512.0f * PortGetSteps();")
+
 # In a browser the page calls the game for every picture, so the game can't wait in a loop: web/host.cpp waits for it.
 if(EMSCRIPTEN)
     patch_source(game/gm_main.cpp "    switch (g_pauseMode)
