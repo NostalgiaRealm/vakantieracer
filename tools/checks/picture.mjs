@@ -27,7 +27,7 @@ const look = () => page.evaluate(async () => {
   // the largest buffer that the race draws in
   const target = () => window.drawn || [0, 0];
   const app = vakantieracer, c = app.race.canvas;
-  await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 60))));
+  await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f, 120))));
   const box = c.getBoundingClientRect(), gl = app.race.engine.GLctx || c.getContext('webgl2');
   const paint = target(gl);
   const want = app.settings.renderSize(box.width * (app.settings.get('resolution') === 'auto' ? devicePixelRatio : 1), box.height * (app.settings.get('resolution') === 'auto' ? devicePixelRatio : 1), app.limits);

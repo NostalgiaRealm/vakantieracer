@@ -309,14 +309,13 @@ export class App {
       ? { left: safe.left, top: Math.max(safe.top, corner ? corner.bottom + 2 : 0), right: w - safe.right, bottom: Math.min(h - safe.bottom, wheel ? wheel.top - 4 : h, actions ? actions.top - 4 : h) }
       : { left: wheel ? wheel.right + 4 : safe.left, top: safe.top, right: actions ? actions.left - 4 : w - safe.right, bottom: h - safe.bottom };
     // A pause leaves the instruments where the buttons left them.
-    const paused = [MODE.PAUSE, MODE.QUESTION].includes(this.mode);
-    const still = paused && this.roomFor === `${w}x${h}` && !this.hidden;
+    const still = [MODE.PAUSE, MODE.QUESTION].includes(this.mode) && this.roomFor === `${w}x${h}` && !this.hidden;
     if (!still) this.room = room;
     this.roomFor = `${w}x${h}`;
     const view = viewOf(w, h);
     const u = view.width / w;
     engine._vr_view(view.left, view.top, view.width, view.height, view.left + this.room.left * u, view.top + this.room.top * u, view.left + this.room.right * u, view.top + this.room.bottom * u);
-    if (!this.waiting && (paused || !this.running)) engine._vr_redraw();
+    this.redraws = 3; // WebKit loses what is drawn in the same picture as the new size
   }
 
   // Keys, for the menu or the race: as Windows numbers them.
@@ -770,6 +769,10 @@ export class App {
         else race.stick(false);
         if (!race.frame(seconds)) this.raceOver();
         this.audio.fill();
+      }
+      if (this.redraws > 0) {
+        this.redraws--;
+        if (this.race && !this.waiting && (!this.running || mode === MODE.PAUSE || mode === MODE.QUESTION)) this.race.engine._vr_redraw();
       }
       this.countFrames(now);
     } catch (error) {
