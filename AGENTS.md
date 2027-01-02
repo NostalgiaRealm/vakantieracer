@@ -61,7 +61,7 @@ Checks and their results: [docs/functional-parity.md](docs/functional-parity.md#
 ## Rules
 
 - Do not post on Discord or open issues or pull requests in the upstream project without asking Rick. `gh` picks the parent of a fork: always give `--repo NostalgiaRealm/vakantieracer`.
-- GitHub `NostalgiaRealm/vakantieracer`: the port is branch `port-web`. `main` and `pr/*` belong to the work on the decompilation; a push to `main` also starts its workflows. GitLab `Nostalgia_Realm/vakantieracer`: the port is `main` (`git push gitlab port-web:main`). Rick kept this name; ask before renaming.
+- GitHub `NostalgiaRealm/vakantieracer`: the port is branch `port-web`, the default branch since 2 January 2027. `main` and `pr/*` belong to the work on the decompilation; a push to `main` also starts its workflows. GitLab `Nostalgia_Realm/vakantieracer`: the port is `main` (`git push gitlab port-web:main`). Rick kept this name; ask before renaming.
 - Leave the other checkout of the decompilation alone: `/home/rick/Documents/Rebuilds/Vakantie Racer (2000, PC)` and `~/.local/share/vakantieracer`.
 - The discs are read-only: `/mnt/Storage/Cloud/YouTube/Games/Vakantie Racer (2000, PC)/` and `/mnt/Storage/Cloud/YouTube/Games/Holiday Racer (2001, PC)/`. Reusable tools for this game are in `Tools/` in the first.
 - Everything in `/home/rick/Documents/Work/Ports/AGENTS.md` applies: downloads without approval, silent tests through the quiet-audio helper, Chromium only until the release build, no long test jobs unasked, language screen on every start, keyboard, controller and touch for everything, the 404 and 416 cache checks, no claim of full parity. A small fix that was already checked is released without repeating the tests.
