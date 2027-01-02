@@ -10,7 +10,8 @@ add_executable(vakantieracer web/host.cpp web/renderer.cpp web/sdl.cpp platform/
     platform/directinput.cpp platform/directsound.cpp platform/files.cpp platform/mixer.cpp platform/settings.cpp
     platform/window.cpp platform/windows.cpp $<TARGET_OBJECTS:game>)
 target_include_directories(vakantieracer PRIVATE compat/linux ${SDL_INCLUDE})
-set_source_files_properties(web/host.cpp PROPERTIES INCLUDE_DIRECTORIES ${GAME_TREE})
+set_source_files_properties(web/host.cpp PROPERTIES INCLUDE_DIRECTORIES ${GAME_TREE}
+    COMPILE_OPTIONS "-include;${CMAKE_CURRENT_SOURCE_DIR}/compat/vc6.h")
 target_compile_options(vakantieracer PRIVATE -Wall ${EXCEPTIONS})
 target_link_options(vakantieracer PRIVATE ${EXCEPTIONS} -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2
     -sALLOW_MEMORY_GROWTH -sINITIAL_MEMORY=64MB -sSTACK_SIZE=1MB -sEXIT_RUNTIME=0 -sFORCE_FILESYSTEM -sMODULARIZE

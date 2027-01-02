@@ -4,9 +4,12 @@
 // What the page calls. It is WinMain of src/spel/game/main.cpp in pieces, because a page can't wait in a loop: vr_start
 // is what comes before the loop, vr_frame goes round once, and vr_end is what comes after it.
 #include <emscripten.h>
+#include <math.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/stat.h>
 #include <windows.h>
+#include <algorithm>
 
 #include "../platform/files.h"
 #include "../platform/mixer.h"
@@ -15,6 +18,7 @@
 #include "picture.h"
 #include "game/ai_radio.h"
 #include "game/gm_config.h"
+#include "game/overlay.h"
 
 void init_main(HINSTANCE instance, int show);
 void exit_main();
@@ -29,6 +33,62 @@ void PortReleaseKeys();
 void SetGameState(int state);
 extern int g_isRunning;
 extern int g_pauseMode;
+
+static struct
+{
+    bool m_isUsed;
+    float m_steer, m_throttle, m_brake;
+} g_stick;
+
+// For Controls::UpdatePedals (CMakeLists.txt). The wheel turns as far as the stick, as fast as with the keys or up to
+// STICK_RATE times that. What a key does counts too.
+static const float STICK_RATE = 3.0f;
+
+void PortUseStick(float before, float rate, float& steer, float& throttle, int& brake)
+{
+    if (!g_stick.m_isUsed)
+        return;
+    if (g_stick.m_steer != 0.0f || steer == 0.0f)
+    {
+        float most = rate * STICK_RATE * 100.0f;
+        float wanted = g_stick.m_steer * 100.0f;
+        steer = before + fminf(fmaxf(wanted - before, -most), most);
+    }
+    throttle = fmaxf(throttle, g_stick.m_throttle * 100.0f);
+    brake = std::max(brake, (int) (g_stick.m_brake * 100.0f));
+}
+
+// Where an instrument of the game goes on a screen with another shape (CMakeLists.txt): by the place it has on the
+// game's own. Texts go as a whole. At the finish the portraits move to the middle.
+void PortPlaceHud(const char* name, bool isElement, float x, float y)
+{
+    static float finish = 0.0f;
+    static long long lastTime = 0;
+    bool isText = !strncmp(name, "STRING_", 7);
+    if (isText && isElement)
+        return;
+    long long now = PortGetGameTime();
+    float step = (now - lastTime) / 700000.0f;
+    lastTime = now;
+    finish = g_overlay.m_state == OVERLAY_FINISH ? fminf(1.0f, finish + step) : 0.0f;
+    bool isPortrait = !strncmp(name, "PLAYER_", 7) || !strcmp(name, "OVL_PLAYER_OUTLINE");
+    PortHudPlace& place = g_portHudPlace;
+    place = {0.0f, 0.0f, true, !strcmp(name, "OVL_FROZEN_FRAME")};
+    if (!strncmp(name, "STRING_FINISH", 13))
+        return;
+    if (isPortrait)
+    {
+        place.m_y = finish - 1.0f;
+        return;
+    }
+    place.m_x = x > 0.5f ? 1.0f : x < -0.5f ? -1.0f : 0.0f;
+    place.m_y = y > 0.4f ? -1.0f : y < -0.2f ? 1.0f : 0.0f;
+}
+
+void PortEndHud()
+{
+    g_portHudPlace = {0.0f, 0.0f, false, false};
+}
 
 static bool g_isStarted;
 static bool g_isPauseShown;
@@ -67,12 +127,24 @@ static void WaitInPause()
 
 extern "C" {
 
-EMSCRIPTEN_KEEPALIVE void vr_picture(float scaleX, float scaleY, int width, int height, int samples)
+// width and height: what is drawn; pageWidth and pageHeight: the canvas.
+EMSCRIPTEN_KEEPALIVE void vr_picture(int width, int height, int pageWidth, int pageHeight, int samples)
 {
-    PortSetPicture({scaleX, scaleY, width, height, samples});
+    PortSetPicture({width, height, pageWidth, pageHeight, samples});
+}
+EMSCRIPTEN_KEEPALIVE void vr_view(float left, float top, float width, float height, float hudLeft, float hudTop,
+                                  float hudRight, float hudBottom)
+{
+    g_portView = {left, top, width, height, hudLeft, hudTop, hudRight, hudBottom};
 }
 EMSCRIPTEN_KEEPALIVE int vr_most_samples() { return PortGetMostSamples(); }
 EMSCRIPTEN_KEEPALIVE int vr_largest_picture() { return PortGetLargestPicture(); }
+
+// A wheel or stick from -1 to 1 and pedals from 0 to 1. While isUsed is 0 the keys steer.
+EMSCRIPTEN_KEEPALIVE void vr_stick(int isUsed, float steer, float throttle, float brake)
+{
+    g_stick = {isUsed != 0, steer, throttle, brake};
+}
 
 EMSCRIPTEN_KEEPALIVE void vr_key(int place, int isDown) { HostSetKey(place, isDown); }
 
@@ -100,11 +172,12 @@ EMSCRIPTEN_KEEPALIVE int vr_start(const char* game, const char* save, int seed)
     return 1;
 }
 
-// 0 when the race is over.
-EMSCRIPTEN_KEEPALIVE int vr_frame()
+// 0 when the race is over. time: in milliseconds, of the picture that is made.
+EMSCRIPTEN_KEEPALIVE int vr_frame(double time)
 {
     if (!g_isStarted)
         return 0;
+    PortSetGameTime((long long) (time * 1000.0));
     if (g_pauseMode)
         WaitInPause();
     else

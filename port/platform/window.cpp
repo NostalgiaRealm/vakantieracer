@@ -65,9 +65,21 @@ long long PortGetMicroseconds()
     return std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
 }
 
+static long long g_gameTime = -1;
+
+void PortSetGameTime(long long microseconds)
+{
+    g_gameTime = microseconds;
+}
+
+long long PortGetGameTime()
+{
+    return g_gameTime >= 0 ? g_gameTime : PortGetMicroseconds();
+}
+
 DWORD GetTickCount()
 {
-    return PortGetMicroseconds() / 1000;
+    return PortGetGameTime() / 1000;
 }
 
 DWORD timeGetTime()
@@ -77,7 +89,7 @@ DWORD timeGetTime()
 
 BOOL QueryPerformanceCounter(LARGE_INTEGER* count)
 {
-    count->QuadPart = PortGetMicroseconds();
+    count->QuadPart = PortGetGameTime();
     return TRUE;
 }
 

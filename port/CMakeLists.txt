@@ -153,6 +153,36 @@ patch_source(game/script.cpp "void SetVector(Vector3* vector, ScriptArgs* argume
     return ScriptValue();
 }")
 
+# The instruments go to the edges of a screen that is wider or higher than that of the game.
+patch_source(game/hud_object.cpp "void CHudObject::DrawObject(const HudTransform& parent)
+{" "void PortPlaceHud(const char* name, bool isElement, float x, float y);
+
+void CHudObject::DrawObject(const HudTransform& parent)
+{
+    PortPlaceHud(m_name.c_str(), AsElement() != 0, GetPosition().x * parent.m_width + parent.m_position.x,
+                 GetPosition().y * parent.m_height / 0.75f + parent.m_position.y / 0.75f);")
+patch_source(game/hud_manager.cpp "    g_d3dDevice.SetView(*view);" "    void PortEndHud();
+    PortEndHud();
+    g_d3dDevice.SetView(*view);")
+
+# A wheel on the screen or the stick of a controller, as a part of what the keys do.
+patch_source(game/input.cpp "void Controls::UpdatePedals(int object)
+{" "void PortUseStick(float before, float rate, float& steer, float& throttle, int& brake);
+
+void Controls::UpdatePedals(int object)
+{
+    float steerBefore = g_steer;")
+patch_source(game/input.cpp "    g_steer = (left + right) * 0.5f;" "    g_steer = (left + right) * 0.5f;
+    PortUseStick(steerBefore, rate, g_steer, g_throttle, g_brake);")
+
+# The time in a float gets coarser the longer a race lasts.
+patch_source(engine/tmg_main.cpp "int g_elapsedIndex = 0;" "int g_elapsedIndex = 0;
+static long long g_lastCounter = 0;")
+patch_source(engine/tmg_main.cpp "            float time = (float)counter.QuadPart / m_frequency;
+            m_elapsed = time - m_time;" "            float time = (float)((double)counter.QuadPart / m_frequency);
+            m_elapsed = (float)((double)(counter.QuadPart - g_lastCounter) / m_frequency);
+            g_lastCounter = counter.QuadPart;")
+
 # In a browser the page calls the game for every picture, so the game can't wait in a loop: web/host.cpp waits for it.
 if(EMSCRIPTEN)
     patch_source(game/gm_main.cpp "    switch (g_pauseMode)

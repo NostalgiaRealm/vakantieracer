@@ -122,7 +122,7 @@ static EMSCRIPTEN_WEBGL_CONTEXT_HANDLE g_context;
 static GLuint g_program, g_showProgram, g_vertexArray, g_emptyArray, g_vertexBuffer;
 static GLint g_fogColor, g_mix, g_part, g_up, g_step, g_count;
 static RenderTexture* g_white;
-static PictureSize g_size = {1.0f, 1.0f, 640, 480, 0};
+static PictureSize g_size = {640, 480, 640, 480, 0};
 static float g_mostAnisotropy = 1.0f;
 static PictureCounts g_counts;
 
@@ -257,8 +257,8 @@ static void FreeBuffers(RenderTarget* target)
 
 static void MakeBuffers(RenderTarget* target)
 {
-    target->m_realWidth = std::max(1, (int) lroundf(target->m_width * g_size.m_scaleX));
-    target->m_realHeight = std::max(1, (int) lroundf(target->m_height * g_size.m_scaleY));
+    target->m_realWidth = std::max(1, g_size.m_width);
+    target->m_realHeight = std::max(1, g_size.m_height);
     target->m_samples = std::min(g_size.m_samples, PortGetMostSamples());
     target->m_isFresh = target->m_isResolved = true;
     glGenTextures(1, &target->m_color);
@@ -343,8 +343,8 @@ static void DrawPicture(GLuint texture, float realWidth, float realHeight, const
 // The picture as the page wants it now. What was on it stays.
 static void UpdateSize(RenderTarget* target)
 {
-    int width = std::max(1, (int) lroundf(target->m_width * g_size.m_scaleX));
-    int height = std::max(1, (int) lroundf(target->m_height * g_size.m_scaleY));
+    int width = std::max(1, g_size.m_width);
+    int height = std::max(1, g_size.m_height);
     if (width == target->m_realWidth && height == target->m_realHeight &&
         target->m_samples == std::min(g_size.m_samples, PortGetMostSamples()))
         return;
@@ -598,10 +598,6 @@ void PortShowTarget(RenderTarget* target)
     glClearColor(0, 0, 0, 1);
     glClear(GL_COLOR_BUFFER_BIT);
     const float all[4] = {0, 0, 1, 1};
-    // The pixels of the game can be wider than high: what counts is the shape of the picture as it is drawn.
-    float shape = (float) target->m_realWidth / target->m_realHeight;
-    int fitWidth = std::min(width, (int) lroundf(height * shape)), fitHeight = std::min(height, (int) lroundf(width / shape));
-    DrawPicture(target->m_color, target->m_realWidth, target->m_realHeight, all, (width - fitWidth) / 2,
-                (height - fitHeight) / 2, fitWidth, fitHeight, true);
+    DrawPicture(target->m_color, target->m_realWidth, target->m_realHeight, all, 0, 0, width, height, true);
     g_counts.m_shown++;
 }

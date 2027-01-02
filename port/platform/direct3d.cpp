@@ -6,6 +6,7 @@
 #include <d3d.h>
 #include <math.h>
 
+#include "port.h"
 #include "renderer.h"
 #include "surface.h"
 
@@ -14,6 +15,26 @@ const GUID IID_IDirect3DTexture2 = {0x93281502, 0x8cf8, 0x11d0, {0x89, 0xab, 0x0
 const GUID IID_IDirect3DHALDevice = {0x84e63de0, 0x46aa, 0x11cf, {0x81, 0x6f, 0x00, 0x00, 0xc0, 0x20, 0x15, 0x6e}};
 const GUID IID_IDirect3DRampDevice = {0xf2086b20, 0x259f, 0x11cf, {0xa3, 0x1a, 0x00, 0xaa, 0x00, 0xb9, 0x33, 0x56}};
 const GUID IID_IDirect3DRGBDevice = {0xa4665c60, 0x2673, 0x11cf, {0xa3, 0x1a, 0x00, 0xaa, 0x00, 0xb9, 0x33, 0x56}};
+
+PortView g_portView = {0, 0, 640, 480, 0, 0, 640, 480};
+PortHudPlace g_portHudPlace = {0, 0, false, false};
+
+// From the picture of the game to the part of the world that is shown.
+static void ShowPart(RenderVertex& vertex, const PortHudPlace& place)
+{
+    const PortView& view = g_portView;
+    if (place.m_isWhole)
+        return;
+    float left = -view.m_left;
+    float top = -view.m_top;
+    if (place.m_isHud)
+    {
+        left += place.m_x < 0.0f ? -place.m_x * view.m_hudLeft : place.m_x * (view.m_hudRight - 640.0f);
+        top += place.m_y < 0.0f ? -place.m_y * view.m_hudTop : place.m_y * (view.m_hudBottom - 480.0f);
+    }
+    vertex.m_x = ((vertex.m_x + vertex.m_w) * 640.0f + 2.0f * left * vertex.m_w) / view.m_width - vertex.m_w;
+    vertex.m_y = vertex.m_w - ((vertex.m_w - vertex.m_y) * 480.0f + 2.0f * top * vertex.m_w) / view.m_height;
+}
 
 Texture::Texture(Surface* surface) : SideOf(surface), m_surface(surface)
 {
@@ -311,6 +332,7 @@ RenderVertex Device::Place(float x, float y, float z) const
     result.m_z = (placedZ - viewport.dvMinZ * w) / (viewport.dvMaxZ - viewport.dvMinZ);
     result.m_w = w;
     Finish(result);
+    ShowPart(result, g_portHudPlace);
     return result;
 }
 
@@ -323,6 +345,8 @@ RenderVertex Device::PlaceOnScreen(const D3DTLVERTEX& vertex, const DDSURFACEDES
     result.m_y = (1.0f - 2.0f * (vertex.sy + 0.5f) / screen.dwHeight) * w;
     result.m_z = depth * w;
     result.m_w = w;
+    // Only the map comes this way.
+    ShowPart(result, {-1.0f, 1.0f, true, false});
     return result;
 }
 

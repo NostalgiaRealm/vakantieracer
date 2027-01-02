@@ -41,4 +41,27 @@ void PortFixSeed(unsigned int seed);
 // The time since the start, in millionths of a second.
 long long PortGetMicroseconds();
 
+// The time for the game. The page sets it for every picture (-1: the real time), so that all of one picture happens at
+// one time and a pause takes none.
+void PortSetGameTime(long long microseconds);
+long long PortGetGameTime();
+
+// The part of the world that is on the screen, in pixels of the game. Its own picture is 0, 0, 640, 480; a wider or
+// higher screen shows more around it. The instruments go as far to the edges as the hud edges say.
+struct PortView
+{
+    float m_left, m_top, m_width, m_height;
+    float m_hudLeft, m_hudTop, m_hudRight, m_hudBottom;
+};
+extern PortView g_portView;
+
+// Where the next instrument goes: -1 left or top, 0 in the middle, 1 right or bottom, and all between them. isWhole: it
+// covers the whole screen.
+struct PortHudPlace
+{
+    float m_x, m_y;
+    bool m_isHud, m_isWhole;
+};
+extern PortHudPlace g_portHudPlace;
+
 #endif

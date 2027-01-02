@@ -8,7 +8,7 @@
 
 struct PictureSize
 {
-    float m_scaleX, m_scaleY;      // pixels that are drawn for one of the game's
+    int m_width, m_height;         // that is drawn
     int m_pageWidth, m_pageHeight; // of the canvas
     int m_samples;                 // of MSAA: 0, 2, 4 or 8
 };
