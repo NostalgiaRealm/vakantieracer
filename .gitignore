@@ -17,3 +17,8 @@ __pycache__/
 reccmp-user.yml
 reccmp-build.yml
 .claude/settings.local.json
+/work/
+/toolchain
+/node_modules/
+/dist/
+/release/

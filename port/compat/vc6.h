@@ -45,6 +45,7 @@
 #include "../platform/files.h"
 int PortRandom();
 void PortSeedRandom(unsigned int seed);
+void PortReleaseKeys(); // web/sdl.cpp
 #define fopen PortOpenFile
 #define rand PortRandom
 #define srand PortSeedRandom

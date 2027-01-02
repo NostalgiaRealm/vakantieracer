@@ -2,6 +2,7 @@
 // Copyright (C) 2027 The vakantieracer contributors
 // Additional attribution term under GPL section 7(b): see NOTICE.md
 // Direct3D: puts the corners in their place on the screen and gives them to renderer.cpp.
+#include <algorithm>
 #include <d3d.h>
 #include <math.h>
 
@@ -249,10 +250,10 @@ public:
 
 private:
     RenderVertex Place(float x, float y, float z) const;
-    RenderVertex PlaceOnScreen(const D3DTLVERTEX& vertex) const;
+    RenderVertex PlaceOnScreen(const D3DTLVERTEX& vertex, const DDSURFACEDESC& screen) const;
     void Finish(RenderVertex& vertex) const;
     DWORD AddFog(DWORD specular, float distance) const;
-    void MakeVertices(D3DVERTEXTYPE type, const void* vertices, DWORD count);
+    void MakeVertices(D3DVERTEXTYPE type, const void* vertices, DWORD first, DWORD count);
     RenderState GetState(D3DPRIMITIVETYPE primitive) const;
     HRESULT Draw(D3DPRIMITIVETYPE primitive, D3DVERTEXTYPE type, const void* vertices, DWORD vertexCount,
                  const WORD* indices, DWORD count);
@@ -313,10 +314,8 @@ RenderVertex Device::Place(float x, float y, float z) const
     return result;
 }
 
-RenderVertex Device::PlaceOnScreen(const D3DTLVERTEX& vertex) const
+RenderVertex Device::PlaceOnScreen(const D3DTLVERTEX& vertex, const DDSURFACEDESC& screen) const
 {
-    DDSURFACEDESC screen;
-    m_screen->GetSurfaceDesc(&screen);
     RenderVertex result;
     float w = vertex.rhw > 0.0f ? 1.0f / vertex.rhw : 1.0f;
     float depth = fminf(fmaxf(vertex.sz, 0.0f), 1.0f);
@@ -353,7 +352,7 @@ DWORD Device::AddFog(DWORD specular, float distance) const
     return RGBA_SETALPHA(specular, ToByte(clear));
 }
 
-void Device::MakeVertices(D3DVERTEXTYPE type, const void* vertices, DWORD count)
+void Device::MakeVertices(D3DVERTEXTYPE type, const void* vertices, DWORD first, DWORD count)
 {
     if (m_isMatrixOld)
     {
@@ -361,18 +360,21 @@ void Device::MakeVertices(D3DVERTEXTYPE type, const void* vertices, DWORD count)
         m_toScreen = Multiply(m_worldView, m_matrices[2]);
         m_isMatrixOld = false;
     }
-    m_placed.resize(count);
+    if (m_placed.size() < count)
+        m_placed.resize(count);
     // The game has no lamps, so what Direct3D has to light gets only the light of its material.
     DWORD light = 0xffffffff;
     if (Material* material = (Material*) (uintptr_t) m_lightStates[D3DLIGHTSTATE_MATERIAL])
         light = ToColor(material->m_data.emissive, material->m_data.diffuse.a);
-    for (DWORD i = 0; i < count; i++)
+    DDSURFACEDESC screen;
+    m_screen->GetSurfaceDesc(&screen);
+    for (DWORD i = first; i < count; i++)
     {
         RenderVertex& placed = m_placed[i];
         if (type == D3DVT_TLVERTEX)
         {
             const D3DTLVERTEX& vertex = ((const D3DTLVERTEX*) vertices)[i];
-            placed = PlaceOnScreen(vertex);
+            placed = PlaceOnScreen(vertex, screen);
             placed.m_color = vertex.color;
             placed.m_specular = m_states[D3DRENDERSTATE_FOGENABLE] ? vertex.specular : vertex.specular | 0xff000000;
             placed.m_u = vertex.tu;
@@ -430,7 +432,15 @@ HRESULT Device::Draw(D3DPRIMITIVETYPE primitive, D3DVERTEXTYPE type, const void*
         return D3D_OK;
     if (!m_viewport)
         return DDERR_INVALIDPARAMS;
-    MakeVertices(type, vertices, vertexCount);
+    // A mesh gives all its corners with every part of it that has another texture.
+    DWORD first = 0;
+    if (indices && count)
+    {
+        auto used = std::minmax_element(indices, indices + count);
+        first = *used.first;
+        vertexCount = std::min<DWORD>(vertexCount, *used.second + 1);
+    }
+    MakeVertices(type, vertices, first, vertexCount);
     auto add = [&](DWORD index)
     {
         m_corners.push_back(m_placed[indices ? indices[index] : index]);

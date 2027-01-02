@@ -94,6 +94,108 @@ patch_source(davi_script/program.cpp "    m_unit->Execute(\"OnUnLoad\");" "    i
 patch_source(davi_script/program.cpp "stream(file.c_str()," "stream(PortFindFile(file.c_str()),")
 patch_source(davi_script/script_log.cpp "std::ofstream(path)" "std::ofstream(PortPathToWrite(path))")
 
+# The file has a time of four bytes, and time_t has eight on most systems of today.
+patch_source(davi_script/module.cpp
+    "in.read((char*)&m_compileTime, sizeof(m_compileTime));" "m_compileTime = ReadInt(in);")
+
+# What the English and German spel.dat (one program, newer than the Dutch one) does in another way. It works for Dutch
+# too: the small letters of this font are its capitals. tools/compare-editions.py found these places.
+patch_source(game/hud_font.h "HUD_CHARACTER_COUNT = 128" "HUD_CHARACTER_COUNT = 256")
+foreach(FUNCTION "int CHudFont::GetAnimation(char " "float CHudFont::GetWidth(char " "void CHudFont::SetCharacter(char ")
+    string(REPLACE "(char " "(unsigned char " WITH_SIGN "${FUNCTION}")
+    patch_source(game/hud_font.cpp "${FUNCTION}" "${WITH_SIGN}")
+endforeach()
+patch_source(game/hud_font.h "int GetAnimation(char " "int GetAnimation(unsigned char ")
+patch_source(game/hud_font.h "float GetWidth(char " "float GetWidth(unsigned char ")
+patch_source(game/hud_font.h "void SetCharacter(char " "void SetCharacter(unsigned char ")
+patch_source(game/ovl_statistics.cpp "FormatString(\"Ronde %d/%d\", g_lap + 1, g_lapCount)"
+    "std::string(GET_TEXT(39)) + FormatString(\" %d/%d\", g_lap + 1, g_lapCount)")
+patch_source(game/ovl_statistics.cpp "#include \"ovl_statistics.h\"" "#include \"ovl_statistics.h\"
+#include \"lan_main.h\"")
+
+# Clang's library declares cout in a namespace of its own.
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    patch_source(davi_script/log.cpp "namespace std
+{
+extern ostream cout;
+}" "#include <iostream>")
+    # Clang never lets a function be a void*.
+    patch_source(davi_script/items.h "struct ScriptItem
+{" "struct ScriptPointer
+{
+    void* m_pointer;
+    ScriptPointer(int = 0) : m_pointer(0) {}
+    template <class Result, class... Arguments>
+    ScriptPointer(Result (*function)(Arguments...)) : m_pointer((void*) function) {}
+    operator void*() const { return m_pointer; }
+};
+
+struct ScriptItem
+{")
+    patch_source(davi_script/items.h "void* m_get;" "ScriptPointer m_get;")
+    patch_source(davi_script/items.h "void* m_set;" "ScriptPointer m_set;")
+endif()
+
+# The script engine takes a value from every method. WebAssembly stops the program when there is none.
+patch_source(game/script.cpp "void SetVector(Vector3* vector, ScriptArgs* arguments)
+{
+    float value = (float)arguments->Get(0).GetDouble();
+    vector->x = value;
+    vector->y = value;
+    vector->z = value;
+}"
+    "ScriptValue SetVector(Vector3* vector, ScriptArgs* arguments)
+{
+    float value = (float)arguments->Get(0).GetDouble();
+    vector->x = value;
+    vector->y = value;
+    vector->z = value;
+    return ScriptValue();
+}")
+
+# In a browser the page calls the game for every picture, so the game can't wait in a loop: web/host.cpp waits for it.
+if(EMSCRIPTEN)
+    patch_source(game/gm_main.cpp "    switch (g_pauseMode)
+    {
+    case 1:
+        WaitForKey();
+        break;
+    case 2:
+        AskToQuit();
+        break;
+    }
+" "    g_pausedVolume = volume;
+}
+
+void PortEndPause()
+{
+    int timers[3] = {0, 3, 11};
+    int volume = g_pausedVolume;
+    int i;
+")
+    patch_source(game/gm_main.cpp "// The time that the game waits does not count, and there is no sound.
+" "static int g_pausedVolume;
+")
+    patch_source(game/gm_main.cpp "        HandlePause();
+        g_pauseMode = 0;" "        HandlePause();")
+    patch_source(game/gm_main.cpp "            while (IsKeyDown('M'))
+                ;" "            if (IsKeyDown('M'))
+                PortReleaseKeys();")
+    patch_source(game/gm_main.cpp "        while (IsKeyDown('D'))
+            ;" "        if (IsKeyDown('D'))
+                PortReleaseKeys();")
+    patch_source(game/ev_finis.cpp "    while (IsKeyDown(VK_ESCAPE) || IsKeyDown(VK_RETURN) || IsKeyDown(VK_SPACE))
+        ;" "    if (IsKeyDown(VK_ESCAPE) || IsKeyDown(VK_RETURN) || IsKeyDown(VK_SPACE))
+                PortReleaseKeys();")
+    patch_source(game/ai_racer.cpp "        while (IsKeyDown(VK_F11))
+            ;" "        if (IsKeyDown(VK_F11))
+                PortReleaseKeys();")
+    patch_source(game/cm_look.cpp "        while (IsKeyDown('U'))
+        {
+        }" "        if (IsKeyDown('U'))
+                PortReleaseKeys();")
+endif()
+
 # All files of the game, in the order of the original: the constructors of global objects run in that order, and some
 # need what another one made. The place of a file is the middle one of its addresses, as in tools/build/build.py.
 file(GLOB_RECURSE GAME_FILES CONFIGURE_DEPENDS RELATIVE ${ORIGINAL_SRC} ${ORIGINAL_SRC}/*.cpp)
@@ -119,13 +221,21 @@ target_include_directories(game PRIVATE ${GAME_TREE} compat compat/linux)
 # The original reads one type as another in many places, now and then asks whether "this" is NULL, and has the maths
 # of the x87 processor. Some loops read one item past the end of an array before they look at the index; GCC would leave
 # out that look.
-target_compile_options(game PRIVATE -mfpmath=387 -fno-strict-aliasing -fno-delete-null-pointer-checks
-    -fno-aggressive-loop-optimizations -fwrapv
-    "SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/compat/vc6.h"
+if(NOT EMSCRIPTEN)
+    target_compile_options(game PRIVATE -mfpmath=387)
+endif()
+target_compile_options(game PRIVATE -fno-strict-aliasing -fno-delete-null-pointer-checks
+    $<$<CXX_COMPILER_ID:GNU>:-fno-aggressive-loop-optimizations> -fwrapv
+    "SHELL:-include \"${CMAKE_CURRENT_SOURCE_DIR}/compat/vc6.h\""
     -Wno-unknown-pragmas -Wno-unused-result -Wno-deprecated)
 # These two keep functions of all kinds as void*.
 set_source_files_properties(${GAME_TREE}/davi_script/builtins.cpp ${GAME_TREE}/game/script.cpp
     PROPERTIES COMPILE_OPTIONS "-fpermissive;-w")
+
+if(EMSCRIPTEN)
+    include(web/web.cmake)
+    return()
+endif()
 
 # SDL3: the installed one if there is one for 32-bit programs, else its source.
 option(PORT_SYSTEM_SDL "Use the SDL3 of the system" OFF)
