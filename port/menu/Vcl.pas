@@ -957,13 +957,35 @@ end;
 
 function LineHeight(Context: HDC): Double; assembler;
 asm
+  var gdi = $host.metrics(Context.font);
+  if (gdi) return gdi.ascent + gdi.descent;
   var m = Context.measureText("Hg");
   return Math.round(m.fontBoundingBoxAscent) + Math.round(m.fontBoundingBoxDescent);
 end;
 
 function Ascent(Context: HDC): Double; assembler;
 asm
+  var gdi = $host.metrics(Context.font);
+  if (gdi) return gdi.ascent;
   return Math.round(Context.measureText("Hg").fontBoundingBoxAscent);
+end;
+
+function TextWide(Context: HDC; const S: string): Double; assembler;
+asm
+  var gdi = $host.metrics(Context.font);
+  return gdi ? gdi.width(S) : Context.measureText(S).width;
+end;
+
+{ A line as wide as Windows makes it: without kerning, the rest divided over the letters. }
+procedure DrawLine(Context: HDC; const S: string; X, Y: Double); assembler;
+asm
+  if (S && $host.metrics(Context.font)) {
+    Context.fontKerning = "none";
+    Context.letterSpacing = "0px";
+    Context.letterSpacing = (($impl.TextWide(Context, S) - Context.measureText(S).width) / S.length) + "px";
+  }
+  Context.fillText(S, X, Y);
+  Context.letterSpacing = "0px";
 end;
 
 function BreakLines(Context: HDC; const S: string; Width: Integer; Wrap: Boolean): TStringDynArray;
@@ -982,7 +1004,7 @@ begin
     for Word in Paragraph.Split([' ']) do
       if Line = '' then
         Line := Word
-      else if Context.measureText(Line + ' ' + Word).width > Width then
+      else if TextWide(Context, Line + ' ' + Word) > Width then
       begin
         Result := Concat(Result, [Line]);
         Line := Word;
@@ -1026,10 +1048,10 @@ begin
   begin
     X := R.Left;
     if Flags and DT_CENTER <> 0 then
-      X := R.Left + Trunc((R.Right - R.Left - Context.measureText(Line).width) / 2)
+      X := R.Left + Trunc((R.Right - R.Left - TextWide(Context, Line)) / 2)
     else if Flags and DT_RIGHT <> 0 then
-      X := R.Right - Context.measureText(Line).width;
-    Context.fillText(Line, X, Y + Ascent(Context));
+      X := R.Right - TextWide(Context, Line);
+    DrawLine(Context, Line, X, Y + Ascent(Context));
     Y := Y + High;
   end;
   Context.restore;
@@ -1823,7 +1845,8 @@ begin
     Exit;
   end;
   FocusedControl := Self;
-  if Was <> nil then
+  { Windows leaves a button as it is when another form opens over it. }
+  if (Was <> nil) and not ((Modals.Count > 0) and (Was is TButton) and not Inside(Was, TopForm)) then
     Was.FocusChanged(False);
   if FocusedControl = Self then
     FocusChanged(True);
@@ -1963,7 +1986,7 @@ begin
   begin
     Wide := Width;
     if not FWordWrap then
-      Wide := Ceil(Context.measureText(Lines[0]).width);
+      Wide := Ceil(TextWide(Context, Lines[0]));
     if (Wide <> Width) or (High <> Height) then
     begin
       // like Delphi, a label that fits its text keeps the side it is aligned to
@@ -2623,6 +2646,8 @@ begin
   Before := FocusedControl;
   FModalResult := mrNone;
   Modals.Add(Self);
+  if UnderMouse <> nil then
+    UnderMouse.Perform(CM_MOUSELEAVE, 0, 0);
   UnderMouse := nil;
   Visible := True;
   if not Inside(FocusedControl, Self) then

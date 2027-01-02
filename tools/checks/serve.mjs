@@ -21,3 +21,5 @@ export async function serve(root) {
   await new Promise((done) => server.listen(0, '127.0.0.1', done));
   return { url: `http://127.0.0.1:${server.address().port}/`, close: () => server.close() };
 }
+
+if (process.argv[1] === import.meta.filename) console.log((await serve(process.argv[2] || 'dist/web')).url); // until Ctrl+C

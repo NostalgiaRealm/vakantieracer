@@ -144,3 +144,12 @@ body.still.drives, body.still.drives #game { cursor: none; }
   #chooser .host { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { #chooser *, #chooser button { transition: none !important; } }
+
+/* The help page on show, as the original's help window printed it. */
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; }
+  body > :not(#port), #port > :not(#help), #help header { display: none !important; }
+  #port, #help { position: static; display: block; width: auto; height: auto; border: 0; box-shadow: none; background: none; }
+  #help article { overflow: visible; padding: 0; }
+  #help tr, #help img { break-inside: avoid; }
+}

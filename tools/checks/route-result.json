@@ -1,0 +1,9 @@
+[
+ ["result-record"],
+ ["result", "key:Enter", "wait:600"],
+ ["wheel", "key:Enter", "wait:600"],
+ ["wheel-turn", "btnStartWheel", "wait:600"],
+ ["wheel-won", "btnStopWheel", "wait:8000"],
+ ["next-round", "btnOk"],
+ ["track-1", "wait:8000"]
+]

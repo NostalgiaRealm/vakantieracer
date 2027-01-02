@@ -1,0 +1,10 @@
+[
+ ["", "type:Test", "key:Enter", "wait:600", "btnVacRace", "btnEasy", "btnOk", "btnOk", "btnOk"],
+ ["", "btnOk"],
+ ["race-start", "race:4", "wait:1500"],
+ ["race-drive", "hold:ArrowUp,5000"],
+ ["race-stop", "key:Escape"],
+ ["race-camera", "key:KeyN", "key:KeyC"],
+ ["race-pause", "key:KeyP"],
+ ["race-quit", "key:KeyP", "key:Escape", "key:KeyJ", "menu:", "wait:800"]
+]

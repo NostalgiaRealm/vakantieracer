@@ -20,7 +20,7 @@ export class Help {
   /** pages: what the packer made; context: the number the game asks for. */
   open({ contexts, topics }, context) {
     const { root } = this;
-    root.innerHTML = `<header><select aria-label="${t('help')}"></select><button type="button" class="close">${t('close')}</button></header><article tabindex="0"></article>`;
+    root.innerHTML = `<header><select aria-label="${t('help')}"></select><button type="button" class="print">${t('print')}</button><button type="button" class="close">${t('close')}</button></header><article tabindex="0"></article>`;
     const list = root.querySelector('select');
     list.append(...topics.map(({ id, title }) => new Option(title, id)));
     const show = () => {
@@ -31,7 +31,8 @@ export class Help {
     };
     list.value = contexts[context] || topics[0].id;
     list.addEventListener('change', show);
-    root.querySelector('button').addEventListener('click', () => this.close());
+    root.querySelector('.print').addEventListener('click', () => window.print()); // the page on show, see @media print
+    root.querySelector('.close').addEventListener('click', () => this.close());
     show();
     root.hidden = false;
     root.querySelector('article').focus();
@@ -46,6 +47,7 @@ export class Help {
 
   pad(pad, now) {
     if (pad.pressed(PAD.A) || pad.pressed(PAD.B) || pad.pressed(PAD.START)) { this.close(); return; }
+    if (pad.pressed(PAD.X)) { window.print(); return; }
     const step = this.repeat.step(pad.x, pad.y, now);
     if (step?.[0]) change(this.root.querySelector('select'), step[0]);
     if (step?.[1]) this.root.querySelector('article').scrollBy(0, step[1] * 80);

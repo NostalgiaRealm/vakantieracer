@@ -70,6 +70,7 @@ const WORDS = {
   choose: ['Kiezen in het menu', 'Choose in the menu', 'Im Menü wählen'],
   horn: ['Claxon', 'Horn', 'Hupe'],
   help: ['Help', 'Help', 'Hilfe'],
+  print: ['Afdrukken', 'Print', 'Drucken'],
   touchCursor: ['Vinger beweegt de aanwijzer in het menu', 'Finger moves the pointer in the menu', 'Finger bewegt den Zeiger im Menü'],
   touchHint: ['Schuif om de aanwijzer te bewegen, tik om te klikken. Even vasthouden en dan schuiven sleept.', 'Slide to move the pointer, tap to click. Hold still, then slide to drag.', 'Wische, um den Zeiger zu bewegen, tippe zum Klicken. Kurz halten und dann wischen zieht.'],
 };

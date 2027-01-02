@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  "appId": "com.nostalgiarealm.vakantieracer.port",
+  "productName": "Vakantie Racer",
+  "directories": { "output": "release", "buildResources": "desktop" },
+  "artifactName": "Vakantie-Racer-${version}-${os}-${arch}.${ext}",
+  "asar": true,
+  "npmRebuild": false,
+  "afterPack": "tools/verify-desktop-package.mjs",
+  "files": ["electron/**/*", "desktop/icons/icon.png", "package.json", "!node_modules/**"],
+  "extraResources": [
+    { "from": "dist/web", "to": "game", "filter": ["**/*"] }
+  ],
+  "linux": {
+    "extraFiles": [{ "from": "dist/web/assets/licenses.txt", "to": "LICENSE.vakantieracer.txt" }],
+    "executableName": "vakantieracer",
+    "target": ["AppImage", "tar.gz"],
+    "icon": "desktop/icons/icon.png",
+    "category": "Game",
+    "syncDesktopName": true,
+    "desktop": { "entry": { "Categories": "Game;ArcadeGame;" } }
+  },
+  "win": { "extraFiles": [{ "from": "dist/web/assets/licenses.txt", "to": "LICENSE.vakantieracer.txt" }], "target": ["nsis", "zip"], "icon": "desktop/icons/icon.ico", "executableName": "vakantieracer" },
+  "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false, "include": "desktop/installer.nsh" },
+  "mac": {
+    "target": ["dmg"],
+    "icon": "desktop/icons/icon.icns",
+    "category": "public.app-category.racing-games",
+    "identity": "-",
+    "hardenedRuntime": true,
+    "entitlements": "desktop/entitlements.mac.plist",
+    "entitlementsInherit": "desktop/entitlements.mac.plist",
+    "notarize": false
+  }
+}

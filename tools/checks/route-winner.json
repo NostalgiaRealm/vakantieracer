@@ -1,0 +1,7 @@
+[
+ [""],
+ ["result-last", "key:Enter", "wait:600"],
+ ["winner", "key:Enter", "wait:12000"],
+ ["character-won", "btnOk", "wait:800"],
+ ["main-won", "btnMain", "wait:800"]
+]

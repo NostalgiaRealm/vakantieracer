@@ -19,6 +19,12 @@ page.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) e
 await page.addInitScript({ path: 'tools/checks/drive.js' });
 await page.goto(`${url}?test-edition=${edition}`);
 await page.waitForFunction(() => window.vakantieracer?.menu);
+// What is saved at the end of each race, before the menu sees it: the original shows the same results with these files.
+await page.evaluate(() => {
+  const app = vakantieracer, play = app.playMenu;
+  window.states = [];
+  app.playMenu = function (...rest) { states.push(Object.entries(localStorage).find(([key]) => key.startsWith('vakantieracer:save:'))[1]); return play.apply(this, rest); };
+});
 await page.keyboard.press('Escape');
 await page.waitForFunction(() => vakantieracer.menu?.field());
 await page.keyboard.type('Test');
@@ -103,6 +109,7 @@ for (const character of characters) {
 }
 await page.evaluate(() => vakantieracer.store());
 writeFileSync(join(out, 'saved.json'), await page.evaluate(() => JSON.stringify({ ...localStorage })));
+writeFileSync(join(out, 'states.json'), await page.evaluate(() => JSON.stringify(states)));
 writeFileSync(join(out, 'screens.txt'), `${[...seen].map(([text, i]) => `${String(i).padStart(2, '0')} ${text}`).join('\n')}\n\n${story.join('\n')}\n`);
 await browser.close();
 close();

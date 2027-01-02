@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Runs the menu (build/menu/menu.js, from the game's own Delphi source) on a canvas. This is the Host of port/menu/Vcl.pas.
 
+import { gdiFont } from './gdi-font.js';
+
 // Sizes the original menu was drawn for.
 export const WIDTH = 800, HEIGHT = 600;
 
@@ -39,6 +41,7 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
   settings, help, message, error, exit, letters = () => true }) {
   const context = canvas.getContext('2d');
   const playing = new Set(), films = new Set(), waves = new WeakMap();
+  const gdi = new Map(); // what Windows makes of the forms' fonts
   let menu, field, edited, asked = 0, over = false;
 
   const repaint = () => {
@@ -117,6 +120,11 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
       return film;
     },
     font() { /* loaded below, before the first picture */ },
+    /** What Windows makes of a font, by its CSS; null: as the browser draws it. */
+    metrics(css) {
+      const [, size, name] = /^(\d+)px "menu ([^"]+)"/.exec(css) || [];
+      return (name && gdi.get(name)?.(Number(size))) || null;
+    },
     edit(control) {
       edited = control;
       if (!control) { field?.remove(); field = null; return; }
@@ -149,6 +157,7 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
     if (node.c === 'TDaviEmbeddedFont') {
       const font = new FontFace('menu ' + props.FaceName, assets.get(props.Data.b));
       document.fonts.add(font);
+      gdi.set(props.FaceName, gdiFont(assets.get(props.Data.b)));
       loading.push(font.load());
     }
     node.k.forEach(look);

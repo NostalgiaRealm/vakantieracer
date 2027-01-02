@@ -1,0 +1,10 @@
+[
+ ["won-main"],
+ ["won-quick", "btnQuickRace", "btnEasy"],
+ ["", "btnOk", "btnOk"],
+ ["ferrari-race", "race:4", "wait:1500", "hold:ArrowUp,6000"],
+ ["ferrari-finish", "finish:1"],
+ ["ferrari-result", "key:Enter", "menu:", "wait:1200"],
+ ["ferrari-next", "btnOk", "wait:800"],
+ ["ferrari-main", "btnMain", "wait:800"]
+]

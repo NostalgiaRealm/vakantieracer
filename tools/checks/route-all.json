@@ -1,0 +1,6 @@
+[
+ ["result-all", "wait:600"],
+ ["winner-all", "key:Enter", "wait:12000"],
+ ["ferrari-won", "btnOk", "wait:800"],
+ ["quick-won", "key:Enter", "wait:600"]
+]

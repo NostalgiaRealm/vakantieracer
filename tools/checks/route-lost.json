@@ -1,0 +1,5 @@
+[
+ ["result-lost", "wait:600"],
+ ["lost-host", "key:Enter"],
+ ["lost-winner", "btnOk", "wait:1000"]
+]

@@ -7,7 +7,7 @@
   "main": "electron/main.mjs",
   "desktopName": "vakantieracer.desktop",
   "author": "NostalgiaRealm",
-  "homepage": "https://github.com/NostalgiaRealm/vakantieracer",
+  "homepage": "https://github.com/NostalgiaRealm/Vakantie-Racer",
   "license": "GPL-3.0-or-later",
   "engines": {
     "node": "24.x"
@@ -16,7 +16,7 @@
     "engine": "bash tools/build-engine.sh && python3 tools/build-menu.py",
     "data": "node tools/build-assets.mjs && node tools/update-game-data.mjs",
     "build": "node tools/update-game-data.mjs --check && node tools/build-web.mjs",
-    "start": "node tools/serve.mjs dist/web",
+    "start": "node tools/checks/serve.mjs dist/web",
     "screens": "node tools/screens.mjs check docs/screens.json",
     "desktop": "electron .",
     "desktop:linux": "npm run build && electron-builder --linux --x64 --publish never",
