@@ -35,11 +35,11 @@ export function readWave(bytes, audio) {
  * files: Map of lower case name → bytes; changed(name) is called for every file the menu writes or removes.
  * start: the function of menu.js. forms, assets: what tools/menu-forms.py made.
  */
-export async function runMenu({ start, canvas, overlay, files, forms, assets, audio, output, firstTime, changed, filmURL,
-  settings, help, message, error, exit }) {
+export async function runMenu({ start, canvas, overlay, files, forms, assets, audio, output, firstTime, changed, filmURL, filmAgain,
+  settings, help, message, error, exit, letters = () => true }) {
   const context = canvas.getContext('2d');
   const playing = new Set(), films = new Set(), waves = new WeakMap();
-  let menu, field, asked = 0, over = false;
+  let menu, field, edited, asked = 0, over = false;
 
   const repaint = () => {
     asked = 0;
@@ -57,8 +57,9 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
     write(name, bytes) { files.set(name, bytes); changed(name); },
     remove(name) { files.delete(name); changed(name); },
     list: () => [...files.keys()].sort(),
+    // bytes: a wave, or { later } that gives one; then it plays as soon as it is here.
     sound(bytes) {
-      if (!waves.has(bytes)) waves.set(bytes, readWave(bytes, audio));
+      if (!bytes.later && !waves.has(bytes)) waves.set(bytes, readWave(bytes, audio));
       const gain = audio.createGain();
       gain.connect(output);
       let source;
@@ -66,16 +67,26 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
         playing: () => !!source,
         play(loop) {
           sound.stop();
-          const mine = source = audio.createBufferSource();
-          source.buffer = waves.get(bytes);
-          source.loop = loop;
-          source.connect(gain);
-          source.onended = () => { if (source === mine) { source = null; playing.delete(sound); } };
-          source.start();
           playing.add(sound);
+          if (waves.has(bytes)) { begin(loop); return; }
+          const mine = source = { stop() {} };
+          const give = (wave) => {
+            if (wave && !waves.has(bytes)) waves.set(bytes, readWave(wave, audio));
+            if (source !== mine) return;
+            if (wave) begin(loop); else sound.stop();
+          };
+          bytes.later().then(give, () => give(null)); // without its sound the menu goes on
         },
         stop() { const was = source; source = null; playing.delete(sound); was?.stop(); },
         volume(hundredths) { gain.gain.value = hundredths <= -10000 ? 0 : 10 ** (hundredths / 2000); },
+      };
+      const begin = (loop) => {
+        const mine = source = audio.createBufferSource();
+        source.buffer = waves.get(bytes);
+        source.loop = loop;
+        source.connect(gain);
+        source.onended = () => { if (source === mine) { source = null; playing.delete(sound); } };
+        source.start();
       };
       return sound;
     },
@@ -86,14 +97,19 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
       const source = audio.createMediaElementSource(video);
       source.connect(output);
       const film = {
+        name,
         play() {
-          video.onended = video.onerror = () => film.onended?.();
-          video.play().catch(() => film.onended?.()); // without a film the menu goes on
+          const lost = () => filmAgain(name).then((url) => { video.onerror = ended; video.src = url; return video.play(); }).catch(ended);
+          const ended = () => film.onended?.();
+          video.onended = ended;
+          video.onerror = lost;
+          video.play().catch((e) => { if (e.name !== 'AbortError' && !video.error) ended(); }); // without a film the menu goes on
           const next = () => { if (films.has(film)) { invalidate(); requestAnimationFrame(next); } };
           films.add(film);
           next();
         },
         stop() { video.pause(); },
+        pause(on) { if (on) video.pause(); else if (!video.ended) video.play().catch(() => {}); },
         close() { video.pause(); films.delete(film); source.disconnect(); video.removeAttribute('src'); video.load(); },
         draw(target, x, y, w, h) { if (video.readyState >= 2) target.drawImage(video, x, y, w, h); },
       };
@@ -101,11 +117,13 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
     },
     font() { /* loaded below, before the first picture */ },
     edit(control) {
+      edited = control;
       if (!control) { field?.remove(); field = null; return; }
       if (!field) {
         field = document.createElement('input');
         field.autocomplete = 'off';
         field.spellcheck = false;
+        field.inputMode = letters() ? 'text' : 'none'; // the port's own keys on a touch screen
         field.setAttribute('aria-label', control.FHint || 'Name');
         field.oninput = () => call('Typed', control, field.value);
         overlay.append(field);
@@ -137,34 +155,8 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
   Object.values(forms).forEach(look);
   await Promise.all(loading);
 
-  const listeners = new AbortController(), { signal } = listeners;
-  const mouse = (kind) => (event) => {
-    const box = canvas.getBoundingClientRect();
-    call('Mouse', kind, Math.floor((event.clientX - box.left) * WIDTH / box.width),
-      Math.floor((event.clientY - box.top) * HEIGHT / box.height));
-  };
-  canvas.addEventListener('pointermove', mouse('move'), { signal });
-  canvas.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    event.preventDefault();
-    canvas.setPointerCapture(event.pointerId);
-    mouse('move')(event);
-    mouse('down')(event);
-  }, { signal });
-  canvas.addEventListener('pointerup', (event) => { if (event.button === 0) mouse('up')(event); }, { signal });
-  canvas.addEventListener('pointerleave', mouse('leave'), { signal });
-  const ours = new Set([9, 13, 27, 32, 33, 34, 35, 36, 37, 38, 39, 40]);
-  const key = (down) => (event) => {
-    if (event.target === field && ![9, 13, 27, 38, 40].includes(event.keyCode)) return;
-    if (ours.has(event.keyCode)) event.preventDefault();
-    call('Key', event.keyCode, down);
-  };
-  addEventListener('keydown', key(true), { signal });
-  addEventListener('keyup', key(false), { signal });
-
   function finish() {
     over = true;
-    listeners.abort();
     field?.remove();
     for (const sound of [...playing]) sound.stop();
     for (const film of [...films]) film.close();
@@ -173,11 +165,26 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
   menu = start(host);
   invalidate();
   return {
-    resized() { if (field) host.edit(menu.Focus()); repaint(); },
+    resized() { if (edited) host.edit(edited); repaint(); },
     targets: () => menu.Targets(),
     key: (code, down) => call('Key', code, down),
     mouse: (kind, x, y) => call('Mouse', kind, x, y),
     save: () => call('Save'),
+    field: () => field,
+    /** Letters from the page's own keys, at the place of the cursor. */
+    insert(text) {
+      if (!field || field.value.length - (field.selectionEnd - field.selectionStart) >= field.maxLength) return;
+      field.setRangeText(text, field.selectionStart, field.selectionEnd, 'end');
+      field.oninput();
+    },
+    erase() {
+      if (!field) return;
+      if (field.selectionStart === field.selectionEnd && field.selectionStart) field.selectionStart--;
+      field.setRangeText('', field.selectionStart, field.selectionEnd, 'end');
+      field.oninput();
+    },
+    film: () => [...films].at(-1)?.name || null,
+    pause(on) { for (const film of films) film.pause(on); },
     finish,
   };
 }

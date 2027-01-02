@@ -33,6 +33,7 @@ void PortReleaseKeys();
 void SetGameState(int state);
 extern int g_isRunning;
 extern int g_pauseMode;
+extern int g_gameState;
 
 static struct
 {
@@ -195,6 +196,14 @@ EMSCRIPTEN_KEEPALIVE int vr_frame(double time)
     exit_main();
     g_isStarted = false;
     return 0;
+}
+
+// 0 driving, 1 paused, 2 the question to quit, 3 finished or game over.
+EMSCRIPTEN_KEEPALIVE int vr_state()
+{
+    if (g_pauseMode)
+        return g_pauseMode;
+    return g_gameState == 3 || g_gameState == 6 ? 3 : 0;
 }
 
 // Left and right in turns, at most 2048 of each.

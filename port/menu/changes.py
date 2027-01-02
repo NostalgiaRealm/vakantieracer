@@ -184,6 +184,8 @@ CHANGES = {
         ('      AskForNewPlayer;\n    end\n  else\n    AskForNewPlayer;',
          '      await(AskForNewPlayer);\n    end\n  else\n    await(AskForNewPlayer);'),
         ('    frmPlayerName.ShowModal;', '    await(frmPlayerName.ShowModal);'),
+        # a new player types a name; the original had 'Speler' ready
+        ('frmPlayerName.txtPlayerName.Text := Strings[8];', "frmPlayerName.txtPlayerName.Text := '';"),
     ],
     'DaviImage': [
         ('  if FTransparent or not EqualRect(GetDrawRect, ClientRect) then\n    ControlStyle := ControlStyle - [csOpaque]\n  else\n    ControlStyle := ControlStyle + [csOpaque];\n', ''),

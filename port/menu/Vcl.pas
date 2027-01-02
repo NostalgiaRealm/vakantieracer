@@ -685,7 +685,6 @@ type
     procedure Mouse(Kind: string; X, Y: Integer);
     procedure Key(Code: Integer; Down: Boolean);
     function Targets: TJSArray;
-    function Focus: TWinControl;
     procedure Typed(Control: TEdit; Value: string);
     procedure Save;
   end;
@@ -899,6 +898,13 @@ begin
     Result := TForm(Modals[Modals.Count - 1])
   else
     Result := Application.MainForm;
+end;
+
+function Inside(Control: TControl; Form: TControl): Boolean;
+begin
+  while (Control <> nil) and (Control <> Form) do
+    Control := Control.Parent;
+  Result := Control <> nil;
 end;
 
 function CompareTabOrder(A, B: JSValue): Integer;
@@ -1787,13 +1793,34 @@ begin
   Result := FocusedControl = Self;
 end;
 
-procedure TWinControl.SetFocus;
+procedure LoseFocus;
 var
   Was: TWinControl;
 begin
   Was := FocusedControl;
+  FocusedControl := nil;
+  if Was <> nil then
+    Was.FocusChanged(False);
+end;
+
+procedure TWinControl.SetFocus;
+var
+  Was: TWinControl;
+  Form: TControl;
+begin
+  Was := FocusedControl;
   if Was = Self then
     Exit;
+  { A form under a modal one is disabled: it only remembers. }
+  if (Modals.Count > 0) and not Inside(Self, TopForm) then
+  begin
+    Form := Self;
+    while Form.Parent <> nil do
+      Form := Form.Parent;
+    if Form is TForm then
+      TForm(Form).FActiveControl := Self;
+    Exit;
+  end;
   FocusedControl := Self;
   if Was <> nil then
     Was.FocusChanged(False);
@@ -2534,13 +2561,6 @@ begin
   Context.fillRect(0, 0, Width, Height);
 end;
 
-function Inside(Control: TControl; Form: TControl): Boolean;
-begin
-  while (Control <> nil) and (Control <> Form) do
-    Control := Control.Parent;
-  Result := Control <> nil;
-end;
-
 function TForm.GetActiveControl: TWinControl;
 begin
   if Inside(FocusedControl, Self) then
@@ -2609,7 +2629,11 @@ begin
     begin
       FModalDone := Resolve;
     end));
-  if (Before <> nil) and Inside(Before, TopForm) then
+  if (Before = nil) or not Inside(Before, TopForm) then
+    Before := TopForm.FActiveControl;
+  if Inside(FocusedControl, Self) then
+    LoseFocus;
+  if Before <> nil then
     Before.SetFocus;
 end;
 
@@ -3012,14 +3036,14 @@ begin
       if (Keys.FKeyPreview or (Keys = FocusedControl)) and Assigned(Keys.FOnKeyDown) then
       begin
         Keys.FOnKeyDown(Keys, Key, []);
-        if Keys.WantsAllKeys then
+        if Keys.WantsAllKeys or (TopForm <> Form) then
           Exit;
       end;
     end;
     Control := Control.Parent;
   end;
   if (FocusedControl = nil) or not Inside(FocusedControl, Form) then
-    FocusedControl := nil;
+    LoseFocus;
   if FocusedControl <> nil then
   begin
     FocusedControl.KeyDown(Key, []);
@@ -3068,11 +3092,6 @@ begin
     Result.push(TJSArray._of(Control.Name, Control.Origin.X, Control.Origin.Y, Control.Width, Control.Height,
       Control.Focused));
   end;
-end;
-
-function TMenuForPage.Focus: TWinControl;
-begin
-  Result := FocusedControl;
 end;
 
 procedure TMenuForPage.Typed(Control: TEdit; Value: string);

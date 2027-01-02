@@ -1,0 +1,5 @@
+{
+  "nl": { "title": "Vakantie Racer", "language": "nl", "label": "Nederlands", "intro": "intro-nl", "stages": ["Maastricht – Parijs", "Parijs", "Parijs – Lyon", "Lyon – Marseille", "Marseille", "Monaco"] },
+  "en": { "title": "Holiday Racer", "language": "en", "label": "English", "intro": "intro-en", "stages": ["Calais – Paris", "Paris", "Paris – Lyon", "Lyon – Marseille", "Marseille", "Monaco"] },
+  "de": { "title": "Urlaubs Raser", "language": "de", "label": "Deutsch", "intro": "intro-de", "stages": ["Aachen – Paris", "Paris", "Paris – Lyon", "Lyon – Marseille", "Marseille", "Monaco"] }
+}

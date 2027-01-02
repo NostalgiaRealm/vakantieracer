@@ -9,6 +9,7 @@ uses
 type
   TFinish = class
     procedure Finish(Sender: TObject);
+    procedure Save(Sender: TObject);
   end;
 
 procedure TFinish.Finish(Sender: TObject);
@@ -16,10 +17,20 @@ begin
   Data.DataDestroy(nil);
 end;
 
+{ What the original saves when it ends, for a page that is closed. }
+procedure TFinish.Save(Sender: TObject);
+begin
+  if Data.Player = nil then
+    Exit;
+  Data.MenuIni.SaveToFile(Data.Path + 'menu.ini');
+  Data.SavePlayer;
+end;
+
 begin
   Language := laDutch;
   Application.Title := 'Vakantie Racer Menu';
   OnFinish := @TFinish.Create.Finish;
+  OnSave := @TFinish.Create.Save;
   Data := TData.Create(Application);
   Data.DataCreate(nil);
   frmMain := TfrmMain.Create(Application);

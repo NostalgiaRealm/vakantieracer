@@ -1,0 +1,32 @@
+{
+  "name": "vakantieracer-port",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser and desktop port of Vakantie Racer, Holiday Racer and Urlaubs Raser, extended from the decompiled source by NL Retro Decomps",
+  "main": "electron/main.mjs",
+  "desktopName": "vakantieracer.desktop",
+  "author": "NostalgiaRealm",
+  "homepage": "https://github.com/NostalgiaRealm/vakantieracer",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "engine": "bash tools/build-engine.sh && python3 tools/build-menu.py",
+    "data": "node tools/build-assets.mjs && node tools/update-game-data.mjs",
+    "build": "node tools/update-game-data.mjs --check && node tools/build-web.mjs",
+    "start": "node tools/serve.mjs dist/web",
+    "screens": "node tools/screens.mjs check docs/screens.json",
+    "desktop": "electron .",
+    "desktop:linux": "npm run build && electron-builder --linux --x64 --publish never",
+    "desktop:win": "npm run build && electron-builder --win --x64 --publish never",
+    "desktop:mac": "npm run build && electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.9.2",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2"
+  }
+}
