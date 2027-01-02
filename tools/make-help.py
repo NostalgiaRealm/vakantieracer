@@ -86,6 +86,8 @@ for edition in ("nl", "en", "de"):
     numbers = re.findall(r"^(\S+) (\d+)\s*$", (folder / "help.hpj").read_bytes().decode("cp1252").split("[MAP]")[1], re.M)
     known = {t["id"] for t in topics}
     contexts = {int(number): name for name, number in numbers if name in known}
+    if 27 in contexts: # the German menu asks for the difficulty under another number
+        contexts.setdefault(3, contexts[27])
     out = ROOT / "build/help" / f"{edition}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"contexts": contexts, "topics": topics}, ensure_ascii=False))

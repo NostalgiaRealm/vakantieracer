@@ -241,7 +241,7 @@ export class App {
     if (key === 'touch' && this.settings.get('touch') === 'on') this.input = 'touch';
     if (key === 'touchCursor') this.placePointer(false);
     this.dirty = true;
-    this.mode = -1;
+    this.stale = true;
   }
 
   fillScreen() {
@@ -274,6 +274,7 @@ export class App {
     const ratio = devicePixelRatio || 1;
     const k = Math.min(w / WIDTH, h / HEIGHT);
     const box = { left: (w - WIDTH * k) / 2, top: (h - HEIGHT * k) / 2, width: WIDTH * k, height: HEIGHT * k };
+    if (this.names?.isOpen && w >= h * 1.25) box.left -= h * 0.25; // the letters stand to the right of the game's window
     for (const id of ['menu', 'field']) for (const side in box) $(id).style[side] = `${box[side]}px`;
     this.menuBox = box;
     const menu = $('menu');
@@ -417,7 +418,7 @@ export class App {
       this.releaseAll();
     }
     this.port.hidden = this.hidden;
-    this.mode = -1;
+    this.stale = true;
     this.dirty = true;
   }
 
@@ -450,7 +451,7 @@ export class App {
     if (this.input === input) return;
     this.input = input;
     if (input === 'keys') this.placePointer(false);
-    this.mode = -1;
+    this.stale = true;
     this.dirty = true;
   }
 
@@ -709,6 +710,7 @@ export class App {
 
   // Which buttons there are now.
   showButtons(mode) {
+    this.stale = false;
     const { touch } = this;
     const drives = mode === MODE.DRIVE;
     document.body.classList.toggle('drives', drives || mode === MODE.FILM || mode === MODE.WAIT);
@@ -755,8 +757,9 @@ export class App {
         if (this.mode >= 0) this.settlePad();
         if (this.mode === MODE.DRIVE) this.releaseAll();
         this.mode = mode;
-        this.showButtons(mode);
+        this.stale = true;
       }
+      if (this.stale) this.showButtons(mode);
       if (this.dirty) this.layout();
       if (this.race && !this.waiting && this.running) {
         const { race } = this;
