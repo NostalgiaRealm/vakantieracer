@@ -54,7 +54,7 @@ async function leave(p) {
 }
 
 export default {
-  title: 'Vakantie Racer', github: 'NostalgiaRealm/Vakantie-Racer', gitlab: 'Nostalgia_Realm/Vakantie-Racer',
+  title: 'Vakantie Racer', github: 'NostalgiaRealm/vakantieracer', gitlab: 'Nostalgia_Realm/vakantieracer',
   site: 'dist/web', path: '/vakantieracer/', live: 'https://games.nostalgiarealm.com/vakantieracer/', locale: 'nl-NL',
   host: { immutable: /\/(src|engine|data)\// },
   app: { linux: 'vakantieracer', windows: 'vakantieracer.exe', scheme: 'vakantieracer', profile: 'VAKANTIERACER_USER_DATA' },

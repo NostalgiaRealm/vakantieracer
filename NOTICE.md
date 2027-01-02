@@ -39,7 +39,7 @@ their original copyright and permission notice in
 Changed by NostalgiaRealm in 2027: a page, menu and desktop program around the decompiled source, in `source/`, `port/web/`,
 `port/menu/`, `electron/`, `tools/` and `game-data/`, under the same license (GPL-3.0-or-later). The files in `src/` are those of the
 decompilation; `port/CMakeLists.txt` and `tools/build-menu.py` change lines in a copy while building. The source of every
-release is at <https://github.com/NostalgiaRealm/Vakantie-Racer>.
+release is at <https://github.com/NostalgiaRealm/vakantieracer>.
 
 Parts of others in the program:
 

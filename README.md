@@ -8,7 +8,7 @@ Davilex's holiday racing game from 2000, with its three languages in one port fo
 
 Six stages with campers, caravans and holiday cars, from Maastricht to Monaco. The garage, the wheel of fortune, the films, the voices and the help are in it, each in its own language.
 
-**Play: <https://games.nostalgiarealm.com/vakantieracer/>** · Downloads: [GitHub](https://github.com/NostalgiaRealm/Vakantie-Racer/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/Vakantie-Racer/-/releases) · [Changelog](CHANGELOG.md)
+**Play: <https://games.nostalgiarealm.com/vakantieracer/>** · Downloads: [GitHub](https://github.com/NostalgiaRealm/vakantieracer/releases/latest), [GitLab](https://gitlab.com/Nostalgia_Realm/vakantieracer/-/releases) · [Changelog](CHANGELOG.md)
 
 This is a fork of [NL-Retro-Decomps/vakantieracer](https://github.com/NL-Retro-Decomps/vakantieracer) (GPL-3.0-or-later), the matching decompilation of the game by Berobloom and the other contributors, and of the Linux port in it. Both parts of the game run from that source: the race is its C++ compiled to WebAssembly, the menu is its Delphi compiled to JavaScript. This fork adds the browser, the menu's drawing library, the English and German editions, touch, controllers, settings and desktop programs. Their own introduction is in [docs/upstream-README.md](docs/upstream-README.md). Made with AI-assisted reverse engineering.
 

@@ -3,8 +3,8 @@
 # play in three browsers. Needs dist/web of the same version. GAME_URL can name another copy.
 cd "$(dirname "$0")/../.." || exit 1
 export GAME_URL=${GAME_URL:-https://games.nostalgiarealm.com/vakantieracer/}
-Q=/home/rick/Documents/Work/Ports/references/quiet-audio/quiet-audio
-C=/home/rick/Documents/Work/Ports/references/nginx/check-game-cache.py
+Q=$HOME/Documents/Work/Ports/references/quiet-audio/quiet-audio
+C=$HOME/Documents/Work/Ports/references/nginx/check-game-cache.py
 bad=0; t() { echo "== $1"; shift; "$@" || bad=1; }
 t files python3 -I tools/site/public.py "$GAME_URL" dist/web
 for f in index.html $(cd dist/web && ls -S src/main-*.js engine/vakantieracer-*.wasm data/vakantieracer-*.json assets/preview/preview.jpg data/packs/* data/films/* | awk -F. '!seen[$NF]++'); do

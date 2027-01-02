@@ -7,7 +7,7 @@
   "main": "electron/main.mjs",
   "desktopName": "vakantieracer.desktop",
   "author": "NostalgiaRealm",
-  "homepage": "https://github.com/NostalgiaRealm/Vakantie-Racer",
+  "homepage": "https://github.com/NostalgiaRealm/vakantieracer",
   "license": "GPL-3.0-or-later",
   "engines": {
     "node": "24.x"
