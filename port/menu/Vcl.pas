@@ -503,6 +503,7 @@ type
   TMediaPlayer = class(TWinControl)
   private
     FFilm: THostFilm;
+    FDisplay: TWinControl;
     FMode: TMPMode;
     FOnNotify: TNotifyEvent;
     procedure Ended;
@@ -510,7 +511,6 @@ type
     procedure PaintTo(Context: HDC); override;
   public
     FileName: string;
-    Display: TWinControl;
     DisplayRect: TRect;
     Notify: Boolean;
     destructor Destroy; override;
@@ -521,6 +521,7 @@ type
     procedure Rewind;
     property Mode: TMPMode read FMode;
   published
+    property Display: TWinControl read FDisplay write FDisplay;
     property OnNotify: TNotifyEvent read FOnNotify write FOnNotify;
   end;
 
@@ -2271,9 +2272,18 @@ begin
   Bytes := Host.read(PlainName(AFileName));
 end;
 
+var
+  PlayedWave: THostSound; // sndPlaySound has one at a time
+
 procedure TDaviWavPlayer.Play;
 begin
-  Host.sound(Bytes).play(False);
+  if PlayedWave <> nil then
+    PlayedWave.stop;
+  PlayedWave := nil;
+  if Bytes = nil then // the wheel has an empty one
+    Exit;
+  PlayedWave := Host.sound(Bytes);
+  PlayedWave.play(False);
 end;
 
 function CreateWaveBuffer(Wave: TDaviWave): IDirectSoundBuffer;
@@ -2996,7 +3006,7 @@ procedure TMenuForPage.Key(Code: Integer; Down: Boolean);
 var
   Form, Keys: TForm;
   Order: TFPList;
-  Control: TControl;
+  Control, Focused: TControl;
   Key: Word;
   I, Step: Integer;
 
@@ -3027,7 +3037,8 @@ begin
     Exit;
   end;
   // the form around the focused control that wants the keys first
-  Control := FocusedControl;
+  Focused := FocusedControl;
+  Control := Focused;
   while Control <> nil do
   begin
     if Control is TForm then
@@ -3036,7 +3047,8 @@ begin
       if (Keys.FKeyPreview or (Keys = FocusedControl)) and Assigned(Keys.FOnKeyDown) then
       begin
         Keys.FOnKeyDown(Keys, Key, []);
-        if Keys.WantsAllKeys or (TopForm <> Form) then
+        // a key that went to another screen is not for that screen too
+        if Keys.WantsAllKeys or (TopForm <> Form) or (FocusedControl <> Focused) then
           Exit;
       end;
     end;

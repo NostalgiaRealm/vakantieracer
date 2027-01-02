@@ -16,9 +16,17 @@
 #include "../platform/port.h"
 #include "host.h"
 #include "picture.h"
+#include "engine/camera.h"
+#include "engine/object.h"
+#include "engine/rd_main.h"
+#include "engine/waypoint.h"
 #include "game/ai_radio.h"
 #include "game/gm_config.h"
 #include "game/overlay.h"
+#include "game/plr_car.h"
+#include "game/plr_main.h"
+#include "game/settings.h"
+#include "game/tob_main.h"
 
 void init_main(HINSTANCE instance, int show);
 void exit_main();
@@ -28,12 +36,17 @@ void UpdateBonusEffects();
 void CountFrame();
 int HandleGameMessages();
 int IsKeyDown(int key);
+int GetAngleTo(int object, Vector3 position);
+void UpdatePlaces();
+void CompleteLap();
+void SaveRaceRecord();
 void PortEndPause();
 void PortReleaseKeys();
 void SetGameState(int state);
 extern int g_isRunning;
 extern int g_pauseMode;
 extern int g_gameState;
+extern int g_lap;
 
 static struct
 {
@@ -213,6 +226,38 @@ EMSCRIPTEN_KEEPALIVE float* vr_sound(int count)
     return g_sound;
 }
 EMSCRIPTEN_KEEPALIVE void vr_mute(int isMuted) { PortMuteSound(isMuted); }
+
+// For the checks, which drive a whole race: the angle from the nose of the player's car to the road this many pieces
+// ahead (4096 is a full turn), in the middle or on a lane, and how far the race is.
+EMSCRIPTEN_KEEPALIVE float* vr_road(int ahead, int lane)
+{
+    static float road[7];
+    Object& car = g_objects[g_playerObject];
+    Chunk& chunk = g_chunks[g_chunkOrder[(car.m_chunk + ahead + g_chunkOrderCount) % g_chunkOrderCount]];
+    int count = g_direction ? chunk.m_laneCount : chunk.m_oppositeLaneCount;
+    int* lanes = g_direction ? chunk.m_lanes : chunk.m_oppositeLanes;
+    Vector3 target = lane >= 0 && count ? g_waypoints[lanes[std::min(lane, count - 1)]].m_position : chunk.m_position;
+    road[0] = GetAngleTo(g_playerObject, target);
+    road[1] = car.m_speed;
+    road[2] = g_playerChunksDriven;
+    road[3] = g_lapCount * g_chunkCount;
+    road[4] = g_playerPosition;
+    road[5] = g_playerDamage;
+    road[6] = count;
+    return road;
+}
+
+// For the checks of the results and the prizes: the finish at once (TriggerFinish), first when isFirst is 1.
+EMSCRIPTEN_KEEPALIVE void vr_finish(int isFirst)
+{
+    if (isFirst)
+        g_playerChunksDriven = g_lapCount * g_chunkCount - 1;
+    UpdatePlaces();
+    while (g_lap < g_lapCount)
+        CompleteLap();
+    SaveRaceRecord();
+    SetGameState(3);
+}
 
 EMSCRIPTEN_KEEPALIVE int* vr_counts()
 {

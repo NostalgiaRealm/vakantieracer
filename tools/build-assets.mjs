@@ -3,7 +3,7 @@
 // Puts the files of the game in packs for the page: build/data/<edition>.json says where each file is, and
 // build/data/packs/ has them, once for all editions. From work/files (the discs), build/menu/forms, build/help and
 // build/films.
-//   node tools/build-assets.mjs       FFMPEG: another ffmpeg, for the two menu sounds that are ADPCM
+//   node tools/build-assets.mjs       FFMPEG: another ffmpeg, for the menu sounds that are ADPCM
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -32,9 +32,9 @@ function songsOf(folder) {
   return { all: [...files.values()], played: [...list.matchAll(/^\d+=(\S+)/gm)].map(([, name]) => files.get(name.toUpperCase())) };
 }
 
-/** A sound as plain PCM: the menu has two in MS-ADPCM. */
-function plainSound(name, data, path) {
-  if (!name.endsWith('.wav') || data.readUInt16LE(20) === 1) return data;
+/** A sound as plain PCM: the menu has two in MS-ADPCM, and its wheel another. */
+function plainSound(data, path) {
+  if (data.length < 44 || data.toString('latin1', 8, 12) !== 'WAVE' || data.readUInt16LE(20) === 1) return data;
   const folder = join(root, 'build/sounds');
   const file = join(folder, `${hash(data)}.wav`);
   if (!existsSync(file)) {
@@ -88,9 +88,9 @@ for (const [id, edition] of Object.entries(editions)) {
     const name = file.toLowerCase();
     if (name.endsWith('.avi')) plan.films[name] = film(name.slice(0, -4));
     // The menu starts without its speech and music, which come while it runs (source/files.js).
-    else add(name, plainSound(name, readFileSync(join(menu, file)), join(menu, file)), name.endsWith('.wav') ? 'voices' : 'menu');
+    else add(name, plainSound(readFileSync(join(menu, file)), join(menu, file)), name.endsWith('.wav') ? 'voices' : 'menu');
   }
-  for (const file of readdirSync(forms).sort()) add(file === 'forms.json' ? file : `asset:${file}`, readFileSync(join(forms, file)), 'menu');
+  for (const file of readdirSync(forms).sort()) add(file === 'forms.json' ? file : `asset:${file}`, plainSound(readFileSync(join(forms, file)), join(forms, file)), 'menu');
   add('help.json', readFileSync(join(root, 'build/help', `${id}.json`)), 'help');
   const names = readdirSync(race).sort();
   const mentioned = new Set(names.filter((n) => n.endsWith('.ini')).flatMap((n) => text(join(race, n)).toLowerCase().match(/[a-z0-9_&.-]+/g)));

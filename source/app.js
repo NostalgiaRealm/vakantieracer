@@ -716,7 +716,7 @@ export class App {
     $('back').hidden = $('pause').hidden = $('camera').hidden = $('drive').hidden = !touch || !drives;
     $('answers').hidden = mode !== MODE.QUESTION || this.input === 'keys';
     $('skip').hidden = mode !== MODE.FILM || !this.settings.get('skipButton');
-    $('fps').hidden = !this.settings.get('fps');
+    $('fps').hidden = !this.settings.get('fps') || !this.race;
     if (mode === MODE.NAME && this.input !== 'keys') this.names.open(this.input === 'pad', this.menu.targets().some(([name]) => name === 'btnCancel'));
     else this.names.close();
     const field = this.menu?.field();

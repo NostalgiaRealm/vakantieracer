@@ -111,7 +111,8 @@ export async function runMenu({ start, canvas, overlay, files, forms, assets, au
         stop() { video.pause(); },
         pause(on) { if (on) video.pause(); else if (!video.ended) video.play().catch(() => {}); },
         close() { video.pause(); films.delete(film); source.disconnect(); video.removeAttribute('src'); video.load(); },
-        draw(target, x, y, w, h) { if (video.readyState >= 2) target.drawImage(video, x, y, w, h); },
+        // Without a rectangle of its own a film has its own size, as in Windows.
+        draw(target, x, y, w, h) { if (video.readyState >= 2) target.drawImage(video, x, y, w || video.videoWidth, h || video.videoHeight); },
       };
       return film;
     },

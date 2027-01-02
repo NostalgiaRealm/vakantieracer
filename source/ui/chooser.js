@@ -1,16 +1,18 @@
-// Before the game: which of the two. Two roads side by side, each a picture of the race itself
-// with its own title (tools/make-chooser-art.py). Pointing at one drives closer; choosing drives
-// off. Added by the port; the originals were separate discs. It comes at every start: what was
-// chosen before only has the focus. Mouse, touch, keyboard (arrows, Enter) and controller work.
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Before the game: which language. The stage of the game's own lottery show, as its film opens: a prize wheel for each
+// language, with the name of its show, its car and its title (tools/make-chooser-art.py), and the presenter. The wheel
+// that is pointed at turns to the front; the chosen one spins and its car drives up. Added by the port; the originals
+// were separate discs. It comes at every start: what was chosen before only has the focus. Mouse, touch, keyboard
+// (arrows, Enter) and controller work.
 import { t } from '../strings.js';
 
 export function choose(root, editions, preferred) {
   return new Promise((resolve) => {
-    root.innerHTML = '<h1></h1><div class="roads"></div>';
+    root.innerHTML = `<div class="rays"></div><div class="bulbs">${'<i></i>'.repeat(24)}</div><h1></h1><div class="wheels"></div><img class="host" src="assets/chooser/host.webp" alt="" draggable="false">`;
     root.querySelector('h1').textContent = t('chooseVersion');
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-label', t('chooseVersion'));
-    const list = root.querySelector('.roads');
+    const list = root.querySelector('.wheels');
     let done = false;
     let focus = 0;
     const buttons = editions.map((edition) => {
@@ -19,9 +21,7 @@ export function choose(root, editions, preferred) {
       button.lang = edition.language;
       button.dataset.edition = edition.id;
       button.setAttribute('aria-label', `${edition.title}, ${edition.label}`);
-      button.innerHTML = '<i class="road"></i><img alt="" draggable="false"><span></span>';
-      button.querySelector('i').style.backgroundImage = `url("assets/chooser/${edition.id}.webp")`;
-      button.querySelector('img').src = `assets/chooser/${edition.id}-logo.webp`;
+      button.innerHTML = ['wheel', 'car', 'title'].map((part) => `<img class="${part}" src="assets/chooser/${edition.id}-${part}.webp" alt="" draggable="false">`).join('') + '<span></span>';
       button.querySelector('span').textContent = edition.label;
       button.addEventListener('click', () => finish(edition, button));
       list.append(button);
@@ -31,8 +31,8 @@ export function choose(root, editions, preferred) {
       focus = Math.max(0, Math.min(buttons.length - 1, i));
       buttons[focus].focus({ preventScroll: true });
     };
-    // A mouse at rest also enters what appears under it, and must not take the choice from a
-    // controller or the keyboard: only one that moved counts.
+    // A mouse at rest also enters what appears under it, and must not take the choice from a controller or the
+    // keyboard: only one that moved counts.
     let mouse = null;
     buttons.forEach((button, i) => {
       button.addEventListener('pointermove', (e) => {
@@ -53,7 +53,7 @@ export function choose(root, editions, preferred) {
         root.classList.remove('away');
         root.replaceChildren();
         resolve(edition);
-      }, still ? 0 : 650);
+      }, still ? 0 : 800);
     };
     root.onkeydown = (e) => {
       if (['ArrowLeft', 'ArrowUp'].includes(e.key)) setFocus(focus - 1);
