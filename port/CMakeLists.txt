@@ -192,6 +192,18 @@ patch_source(engine/tmg_main.cpp "            float time = (float)counter.QuadPa
             m_elapsed = (float)((double)(counter.QuadPart - g_lastCounter) / m_frequency);
             g_lastCounter = counter.QuadPart;")
 
+# Behind the last piece of road FindChunk gave the number after it, and the camera of the finish looked three pieces ahead.
+patch_source(engine/rd_main.cpp "                return GetPrevious(i, count);
+        }
+    }
+    return i;" "                return GetPrevious(i, count);
+        }
+    }
+    return std::min(i, count - 1);")
+patch_source(engine/rd_main.cpp "inline int GetPrevious(int place, int count)" "#include <algorithm>
+inline int GetPrevious(int place, int count)")
+patch_source(game/ev_finis.cpp "g_chunkOrder[g_objects[g_playerObject].m_chunk + 3]" "g_chunkOrder[g_objects[g_playerObject].m_chunk + 3 < g_chunkOrderCount ? g_objects[g_playerObject].m_chunk + 3 : g_chunkOrderCount - 1]")
+
 # Much that moves took one step in every picture: the camera behind the car, smoke, loose objects, trains and planes, a
 # car that hits something. Some of it counted its pictures from the time of the first one. Now a step is 1/60 second:
 # with 60 pictures a second it is as it was, and at other and uneven rates it goes as fast. tools/checks/steps.mjs

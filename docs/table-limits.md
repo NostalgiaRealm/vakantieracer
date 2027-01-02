@@ -31,5 +31,8 @@ The Ferrari is the added car. It is apart everywhere: the menu passes `CAR=5` to
 |---|---|
 | Every value that a bonus script gives to the game was written 4 bytes past its place: the script library and the game were compiled with another size for it. In the original too | one size for both |
 | `FindTraffic` looked at the place behind the last of the traffic before it compared the number | compares first |
+| Behind the last piece of road `FindChunk` gave the number after it, which the camera and the drawing then used; the camera of the finish looked three pieces ahead | the last piece |
 
-After that: no report. The menu is Delphi compiled to JavaScript; an index outside an array stops there with an error, and five careers in each of the three languages had none.
+After that: no report.
+
+The menu is Delphi compiled to JavaScript. `python3 tools/build-menu.py --range` makes one that stops with an error at every index outside an array or a text (its check of the range of whole numbers has to be taken out: the original was built without it, and colors go past it). With that menu all five characters won all six stages in each of the three languages: no error.

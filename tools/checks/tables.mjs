@@ -52,5 +52,5 @@ await Promise.all(Array.from({ length: 4 }, worker));
 await browser.close(); close();
 writeFileSync('build/checks/tables-reports.txt', [...places.values()].map(([, r]) => r).join('\n\n'));
 for (const [at, [n, report]] of places) console.log(`${n} times, ${/^(READ|WRITE)[^\n]*?size \d+/m.exec(report)?.[0] || '?'}: ${at}`);
-console.log(failed ? `${failed} failed` : `${places.size} places read or write outside a table: docs/table-limits.md says which are known`);
-process.exit(failed ? 1 : 0);
+console.log(failed ? `${failed} failed` : `${places.size} places read or write outside a table`);
+process.exit(failed || places.size ? 1 : 0);
